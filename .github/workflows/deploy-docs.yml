@@ -50,7 +50,12 @@ jobs:
         run: pnpm --filter=zkgenomics-docs run type-check
 
       - name: Build Documentation
-        run: pnpm --filter=zkgenomics-docs run build
+        run: |
+          echo "Current directory: $(pwd)"
+          echo "Listing workspace packages:"
+          pnpm list --depth=0
+          echo "Building docs..."
+          pnpm --filter=zkgenomics-docs run build
 
       - name: List build output
         run: |
