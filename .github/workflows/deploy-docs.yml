@@ -47,7 +47,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Type check
-        run: pnpm typecheck --filter=zkgenomics-docs
+        run: pnpm type-check --filter=zkgenomics-docs
 
       - name: Build Documentation
         run: pnpm build --filter=zkgenomics-docs
