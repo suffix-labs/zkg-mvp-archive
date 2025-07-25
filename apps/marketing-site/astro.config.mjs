@@ -1,0 +1,28 @@
+// @ts-check
+import { defineConfig } from "astro/config";
+
+import tailwindcss from "@tailwindcss/vite";
+
+import icon from "astro-icon";
+
+import react from "@astrojs/react";
+
+// https://astro.build/config
+export default defineConfig({
+  integrations: [
+    icon({
+      iconDir: "src/assets/icons",
+    }),
+    react({
+      include: ["**/react/*"],
+    }),
+  ],
+
+  image: {
+    service: { entrypoint: 'astro/assets/services/noop' }
+  },
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

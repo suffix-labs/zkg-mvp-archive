@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import logoImage from '../assets/logo-tagline-transparent.png';
+---
+
+<header class="bg-white shadow-sm border-b border-gray-200">
+    <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <!-- Logo/Brand -->
+            <div class="flex items-center">
+                <a href="/">
+                    <Image 
+                        src={logoImage}
+                        alt="ZK Genomics" 
+                        width={180}
+                        height={44}
+                        class="hover:opacity-90 transition-opacity"
+                    />
+                </a>
+            </div>
+
+            <!-- Navigation -->
+            <!-- <nav class="hidden md:flex items-center space-x-8">
+        <a href="#mission" class="text-gray-700 hover:text-blue-600 transition-colors">Mission</a>
+        <a href="#demo" class="text-gray-700 hover:text-blue-600 transition-colors">Demo</a>
+        <a href="#enterprise" class="text-gray-700 hover:text-blue-600 transition-colors">Enterprise</a>
+        <a href="#blog" class="text-gray-700 hover:text-blue-600 transition-colors">Blog</a>
+      </nav> -->
+
+            <!-- Contact Button -->
+            <div class="flex items-center space-x-4">
+                <a
+                    href="mailto:info@zkgenomics.com"
+                    class="bg-blue-900 hover:bg-blue-800 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+                >
+                    Contact Us
+                </a>
+
+                <!-- Mobile menu button -->
+                <button
+                    class="md:hidden text-gray-700 hover:text-blue-600"
+                    id="mobile-menu-btn"
+                >
+                    <svg
+                        class="w-6 h-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="pt-4 pb-2 space-y-2">
+                <a
+                    href="#mission"
+                    class="block px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors"
+                    >Mission</a
+                >
+                <a
+                    href="#demo"
+                    class="block px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors"
+                    >Demo</a
+                >
+                <a
+                    href="#enterprise"
+                    class="block px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors"
+                    >Enterprise</a
+                >
+                <a
+                    href="#blog"
+                    class="block px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors"
+                    >Blog</a
+                >
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        mobileMenuBtn?.addEventListener("click", () => {
+            mobileMenu?.classList.toggle("hidden");
+        });
+    </script>
+</header>

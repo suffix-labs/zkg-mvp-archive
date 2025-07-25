@@ -1,0 +1,35 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+    class="w-full bg-gray-100 border-t border-gray-200 py-4 px-6 text-sm text-gray-600"
+>
+    <div class="container mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <p>&copy; {currentYear} ZKGenomics. All rights reserved.</p>
+                <p class="text-xs mt-1">
+                    Secure genomic data analysis with zero-knowledge proofs
+                </p>
+            </div>
+            <div
+                class="flex flex-col md:flex-row md:items-center space-y-2 md:space-y-0 md:space-x-6"
+            >
+                <!-- <a href="#" class="hover:text-primary-brand transition-colors"
+                    >Privacy Policy</a
+                > -->
+                <!-- <a href="#" class="hover:text-primary-brand transition-colors"
+                    >Terms of Service</a
+                > -->
+                <!-- <a href="#" class="hover:text-primary-brand transition-colors"
+                    >Data Usage</a
+                > -->
+                <span
+                    class="text-xs bg-primary-background text-white px-2 py-1 rounded"
+                    >beta</span
+                >
+            </div>
+        </div>
+    </div>
+</footer>

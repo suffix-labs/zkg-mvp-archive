@@ -1,0 +1,213 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Join the Beta - ZKGenomics">
+  <Header />
+  
+  <main class="bg-white text-gray-900 min-h-screen">
+    <!-- Beta Signup Section -->
+    <section class="py-16 md:py-24">
+      <div class="container mx-auto px-6">
+        <div class="max-w-2xl mx-auto">
+          <!-- Header -->
+          <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-900 mb-6">
+              Join the Beta
+            </h1>
+            <p class="text-xl text-gray-600">
+              Be among the first to experience the future of genetic data privacy and control.
+            </p>
+          </div>
+
+          <!-- Beta Signup Form -->
+          <div class="bg-gray-50 rounded-2xl p-8 md:p-12 shadow-lg">
+            <form id="beta-form" class="space-y-6">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Your full name"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="your@email.com"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                  Organization (Optional)
+                </label>
+                <input
+                  type="text"
+                  name="organization"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Your organization or company"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                  Primary Interest *
+                </label>
+                <select
+                  name="interest"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  <option value="">Select your primary interest</option>
+                  <option value="research">Academic Research</option>
+                  <option value="clinical">Clinical Applications</option>
+                  <option value="personal">Personal Genomics</option>
+                  <option value="industry">Industry/Biotech</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                  How did you hear about us?
+                </label>
+                <input
+                  type="text"
+                  name="referral"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Conference, social media, colleague, etc."
+                />
+              </div>
+
+              <div class="flex items-start space-x-3">
+                <input
+                  type="checkbox"
+                  name="newsletter"
+                  id="newsletter"
+                  class="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                />
+                <label for="newsletter" class="text-sm text-gray-600">
+                  I'd like to receive updates about ZKGenomics progress, research insights, and beta program announcements
+                </label>
+              </div>
+
+              <div class="pt-4">
+                <button
+                  type="submit"
+                  class="w-full bg-blue-900 hover:bg-blue-800 text-white py-4 px-6 rounded-lg font-semibold text-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                >
+                  Join Beta Waitlist
+                </button>
+              </div>
+            </form>
+
+            <!-- Success Message (Hidden by default) -->
+            <div id="success-message" class="hidden text-center py-8">
+              <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                <div class="flex items-center justify-center mb-4">
+                  <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-green-900 mb-2">Thank you for joining!</h3>
+                <p class="text-green-700">We'll be in touch soon with beta access details.</p>
+                <div class="mt-6">
+                  <a href="/" class="bg-blue-900 hover:bg-blue-800 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                    Back to Home
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Configuration similar to zkgenomics-app
+    const getApiBaseUrl = () => {
+      if (import.meta.env.PUBLIC_API_URL) {
+        return import.meta.env.PUBLIC_API_URL;
+      }
+      return 'http://localhost:8080';
+    };
+
+    const API_CONFIG = {
+      BASE_URL: getApiBaseUrl(),
+      ENDPOINTS: {
+        BETA_SIGNUP: '/api/beta/signup',
+      },
+      HEADERS: {
+        'Content-Type': 'application/json',
+      },
+    };
+
+    // Form submission
+    const form = document.getElementById('beta-form');
+    const successMessage = document.getElementById('success-message');
+    
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      
+      // Prepare data for API
+      const betaData = {
+        name: data.name,
+        email: data.email,
+        organization: data.organization || '',
+        interest: data.interest,
+        referral: data.referral || '',
+        newsletter: data.newsletter === 'on'
+      };
+      
+      try {
+        const url = `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.BETA_SIGNUP}`;
+        
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: API_CONFIG.HEADERS,
+          body: JSON.stringify(betaData)
+        });
+        
+        if (!response.ok) {
+          let errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+          
+          try {
+            const errorData = await response.json();
+            errorMessage = errorData.error || errorData.message || errorMessage;
+          } catch {
+            // Use default error message if JSON parsing fails
+          }
+          
+          throw new Error(errorMessage);
+        }
+        
+        // Success
+        form.style.display = 'none';
+        successMessage.classList.remove('hidden');
+        
+      } catch (error) {
+        console.error('Error submitting form:', error);
+        alert('Error: ' + error.message);
+      }
+    });
+  </script>
+
+  <Footer />
+</Layout>
