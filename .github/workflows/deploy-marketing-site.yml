@@ -46,8 +46,16 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Cache Turbo
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: ${{ runner.os }}-turbo-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-turbo-
+
       - name: Build Marketing Site
-        run: pnpm --filter=zkgenmics-marketing-site run build
+        run: turbo build --filter=zkgenmics-marketing-site
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

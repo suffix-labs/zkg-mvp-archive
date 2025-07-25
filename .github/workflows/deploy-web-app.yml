@@ -48,14 +48,22 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Cache Turbo
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: ${{ runner.os }}-turbo-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-turbo-
+
       - name: Type check
-        run: pnpm --filter=zkgenomics-app run type-check
+        run: turbo type-check --filter=zkgenomics-app
 
       - name: Lint
-        run: pnpm --filter=zkgenomics-app run lint
+        run: turbo lint --filter=zkgenomics-app
 
       - name: Build Web App
-        run: pnpm --filter=zkgenomics-app run build
+        run: turbo build --filter=zkgenomics-app
         env:
           # Add your environment variables here
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
