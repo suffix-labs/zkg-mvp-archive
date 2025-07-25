@@ -1,0 +1,20 @@
+{
+  "name": "zkgenomics-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZKGenomics REST API server",
+  "scripts": {
+    "build": "go build -o bin/api main.go",
+    "dev": "go run main.go",
+    "test": "go test ./...",
+    "clean": "rm -rf bin/",
+    "lint": "golangci-lint run",
+    "format": "gofmt -w ."
+  },
+  "keywords": [
+    "zkgenomics",
+    "api",
+    "go",
+    "backend"
+  ]
+}
