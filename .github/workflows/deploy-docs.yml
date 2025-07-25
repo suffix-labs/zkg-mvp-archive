@@ -44,7 +44,13 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: |
+          pnpm install --frozen-lockfile
+          echo "Verifying workspace setup:"
+          ls -la
+          cat pnpm-workspace.yaml
+          echo "Checking if packages are detected:"
+          pnpm list --recursive --depth=0
 
       - name: Cache Turbo
         uses: actions/cache@v4
@@ -55,10 +61,10 @@ jobs:
             ${{ runner.os }}-turbo-
 
       - name: Type check
-        run: pnpm turbo type-check --filter=zkgenomics-docs
+        run: pnpm type-check --filter=zkgenomics-docs
 
       - name: Build Documentation
-        run: pnpm turbo build --filter=zkgenomics-docs
+        run: pnpm build --filter=zkgenomics-docs
 
       - name: List build output
         run: |
