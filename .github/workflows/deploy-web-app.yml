@@ -49,13 +49,13 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Type check
-        run: pnpm type-check --filter=zkgenomics-app
+        run: pnpm --filter=zkgenomics-app run type-check
 
       - name: Lint
-        run: pnpm lint --filter=zkgenomics-app
+        run: pnpm --filter=zkgenomics-app run lint
 
       - name: Build Web App
-        run: pnpm build --filter=zkgenomics-app
+        run: pnpm --filter=zkgenomics-app run build
         env:
           # Add your environment variables here
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
