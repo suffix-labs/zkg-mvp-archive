@@ -1,7 +1,7 @@
 name: zkgenomics-marketing-site
 region: nyc1
 
-static_sites:
+services:
 - name: marketing-site
   source_dir: /
   github:
@@ -9,14 +9,11 @@ static_sites:
     branch: main
     deploy_on_push: true
   
-  build_command: |
-    corepack enable
-    pnpm install --frozen-lockfile
-    pnpm --filter=zkgenmics-marketing-site build
+  dockerfile_path: apps/marketing-site/Dockerfile
   
-  output_dir: /apps/marketing-site/dist
-  
-  environment_slug: node-js
+  http_port: 80
+  instance_count: 1
+  instance_size_slug: basic-xxs
   
   envs:
   - key: NODE_VERSION

@@ -1,7 +1,7 @@
 name: zkgenomics-web-app
 region: nyc1
 
-static_sites:
+services:
 - name: web-app
   source_dir: /
   github:
@@ -9,14 +9,11 @@ static_sites:
     branch: main
     deploy_on_push: true
   
-  build_command: |
-    corepack enable
-    pnpm install --frozen-lockfile
-    pnpm --filter=zkgenomics-app build
+  dockerfile_path: apps/web-app/Dockerfile
   
-  output_dir: /apps/web-app/dist
-  
-  environment_slug: node-js
+  http_port: 80
+  instance_count: 1
+  instance_size_slug: basic-xxs
   
   envs:
   - key: NODE_VERSION

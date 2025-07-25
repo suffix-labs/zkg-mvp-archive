@@ -1,7 +1,7 @@
 name: zkgenomics-docs
 region: nyc1
 
-static_sites:
+services:
 - name: docs
   source_dir: /
   github:
@@ -9,14 +9,11 @@ static_sites:
     branch: main
     deploy_on_push: true
   
-  build_command: |
-    corepack enable
-    pnpm install --frozen-lockfile
-    pnpm --filter=zkgenomics-docs build
+  dockerfile_path: apps/docs/Dockerfile
   
-  output_dir: /apps/docs/build
-  
-  environment_slug: node-js
+  http_port: 80
+  instance_count: 1
+  instance_size_slug: basic-xxs
   
   envs:
   - key: NODE_VERSION
