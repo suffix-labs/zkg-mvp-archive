@@ -3,7 +3,7 @@ region: nyc1
 
 static_sites:
 - name: web-app
-  source_dir: /apps/web-app
+  source_dir: /
   github:
     repo: ZKGenomics/zkgenomics
     branch: main
@@ -14,7 +14,7 @@ static_sites:
     pnpm install --frozen-lockfile
     pnpm --filter=zkgenomics-app build
   
-  output_dir: /dist
+  output_dir: /apps/web-app/dist
   
   environment_slug: node-js
   
