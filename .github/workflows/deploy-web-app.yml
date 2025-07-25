@@ -96,8 +96,14 @@ jobs:
       - name: Deploy to Digital Ocean App Platform
         run: |
           # Create deployment using App Platform
-          # Replace APP_ID with your actual App Platform app ID
-          doctl apps create-deployment ${{ secrets.DO_WEBAPP_APP_ID }} --wait
+          # Check if app ID is set
+          if [ -z "${{ secrets.DO_WEBAPP_APP_ID }}" ]; then
+            echo "Error: DO_WEBAPP_APP_ID secret is not set"
+            exit 1
+          fi
+          
+          # Create deployment with explicit app ID
+          doctl apps create-deployment --app ${{ secrets.DO_WEBAPP_APP_ID }} --wait
         env:
           DIGITALOCEAN_ACCESS_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
 
