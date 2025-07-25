@@ -27,6 +27,9 @@ services:
     value: "production"
   # DATABASE_DSN should be set as an environment variable in DigitalOcean App Platform console
   # for security reasons - do not commit database credentials to the repository
+  # Additional required environment variables for production:
+  # - JWT_SECRET (32+ character secure random string)
+  # - SERVER_ENV should be set to "production"
   
   health_check:
     http_path: /health
