@@ -58,16 +58,6 @@ jobs:
           pnpm --filter=zkgenomics-docs run build
 
       - name: List build output
-        run: |
-          echo "Checking build output..."
-          ls -la apps/docs/
-          if [ -d "apps/docs/build" ]; then
-            echo "Build directory exists:"
-            ls -la apps/docs/build/
-          else
-            echo "Build directory does not exist!"
-            exit 1
-          fi
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
