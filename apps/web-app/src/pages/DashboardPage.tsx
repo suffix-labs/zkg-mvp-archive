@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 import { AppLayout } from '../components/AppLayout';
 import { QueryDetailsModal } from '../components/query/QueryDetailsModal';
 import { genomicService, type GenomicQuery, getQueryDisplayName } from '../services/genomic';

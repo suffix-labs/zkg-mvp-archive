@@ -62,14 +62,17 @@ export async function apiRequest<T>(
     // Handle HTTP errors
     if (!response.ok) {
       let errorMessage = `HTTP ${response.status}: ${response.statusText}`;
-      let errorData: any = null;
+      let errorData: unknown = null;
       
       try {
         const errorBody = await response.text();
         if (errorBody) {
           try {
             errorData = JSON.parse(errorBody);
-            errorMessage = errorData.message || errorData.error || errorMessage;
+            if (typeof errorData === 'object' && errorData !== null) {
+              const errorObj = errorData as Record<string, unknown>;
+              errorMessage = (errorObj.message as string) || (errorObj.error as string) || errorMessage;
+            }
           } catch {
             errorMessage = errorBody || errorMessage;
           }

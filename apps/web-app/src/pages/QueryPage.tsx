@@ -16,7 +16,7 @@ interface QueryFormData {
   alt?: string;
   // Legacy field
   snp_region: string;
-  parameters?: Record<string, any>;
+  parameters?: Record<string, unknown>;
 }
 
 export const QueryPage: React.FC = () => {

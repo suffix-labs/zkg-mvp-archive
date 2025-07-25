@@ -14,7 +14,7 @@ export interface QuerySubmissionRequest {
   position?: string;
   ref?: string;
   alt?: string;
-  parameters?: Record<string, any>;
+  parameters?: Record<string, unknown>;
 }
 
 export interface QuerySubmissionResponse {
@@ -31,14 +31,14 @@ export interface QueryDetails {
   position?: string;
   ref?: string;
   alt?: string;
-  parameters?: Record<string, any>;
+  parameters?: Record<string, unknown>;
 }
 
 export interface ProofResults {
   proof_id?: string;
   proof_type?: string;
   query_mode: 'trait' | 'dynamic';
-  results?: Record<string, any>;
+  results?: Record<string, unknown>;
   summary?: string;
   generated_at?: string;
 }
@@ -237,7 +237,7 @@ class GenomicService {
   async getQueries(): Promise<GenomicQuery[]> {
     console.log('🔍 Fetching user queries from /query/userQueries...');
     try {
-      const response: any = await protectedApiRequest('/query/userQueries', {
+      const response: { queries: GenomicQuery[] } = await protectedApiRequest('/query/userQueries', {
         method: 'GET',
       }, () => authService.getAuthHeaders());
       console.log('✅ Successfully fetched queries response:', response);

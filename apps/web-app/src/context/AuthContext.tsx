@@ -1,27 +1,19 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { authService } from '../services/auth';
-import type { User, LoginRequest, RegisterRequest } from '../services/auth';
+import type { User, LoginRequest, RegisterRequest, LoginResponse, RegisterResponse } from '../services/auth';
 
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  loginMutation: ReturnType<typeof useMutation<any, Error, LoginRequest>>;
-  registerMutation: ReturnType<typeof useMutation<any, Error, RegisterRequest>>;
+  loginMutation: ReturnType<typeof useMutation<LoginResponse, Error, LoginRequest>>;
+  registerMutation: ReturnType<typeof useMutation<RegisterResponse, Error, RegisterRequest>>;
   logout: () => void;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
-};
+export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 interface AuthProviderProps {
   children: ReactNode;
