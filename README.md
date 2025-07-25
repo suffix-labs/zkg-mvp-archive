@@ -9,20 +9,20 @@ This monorepo consolidates all ZKGenomics repositories into a single workspace w
 ```
 zkg-monorepo/
 ├── apps/                    # Applications
-│   ├── api/                 # Backend API (Go)
-│   ├── cli/                 # CLI tool (Go) 
-│   ├── docs/                # Documentation site (Docusaurus)
-│   ├── marketing-site/      # Marketing website (Astro)
-│   └── web-app/             # Web application (React)
-├── libs/                    # Shared libraries
-│   ├── auth/                # Authentication utilities (Go)
-│   ├── config/              # Configuration management (Go)
-│   └── database/            # Database utilities & migrations (Go)
+│   ├── api/                 # Backend API (Go) - REST API with PostgreSQL
+│   ├── cli/                 # CLI tool (Go) - Command-line interface
+│   ├── docs/                # Documentation site (Docusaurus 3.8)
+│   ├── marketing-site/      # Marketing website (Astro 5.x + React 19)
+│   └── web-app/             # Web application (React 19 + Vite 6.x)
+├── libs/                    # Shared Go libraries
+│   ├── auth/                # Authentication & authorization utilities
+│   ├── config/              # Configuration management
+│   └── database/            # Database utilities, migrations & seeders
 ├── packages/                # Reusable packages
-│   ├── proofs/              # Core ZK proofs library (Go)
-│   └── shared-types/        # TypeScript type definitions
+│   ├── proofs/              # Core ZK proofs library (Go + Consensys Gnark)
+│   └── shared-types/        # TypeScript type definitions (@zkgenomics/shared-types)
 └── tools/                   # Build & deployment tools
-    ├── docker/              # Docker configurations
+    ├── docker/              # Docker configurations (distributed per app)
     └── scripts/             # Build & deployment scripts
 ```
 
@@ -31,9 +31,10 @@ zkg-monorepo/
 ### Prerequisites
 
 - **Node.js**: ≥20.0.0
-- **pnpm**: ≥9.0.0 
+- **pnpm**: ≥9.0.0 (currently using 10.12.4)
 - **Go**: 1.24.4
 - **Docker**: Latest stable version
+- **PostgreSQL**: For API database (if running locally)
 
 ### Installation
 
@@ -57,27 +58,30 @@ go work sync
 
 ### Available Scripts
 
-All scripts use Turborepo for optimal caching and parallelization:
+All scripts use Turborepo 2.5.5 for optimal caching and parallelization:
 
 ```bash
 # Development
 pnpm dev          # Start all applications in development mode
 pnpm build        # Build all applications and packages
 pnpm test         # Run tests across all packages
-pnpm lint         # Lint all code
+pnpm lint         # Lint all code (ESLint 9.x + gofmt)
 pnpm format       # Format all code
 pnpm type-check   # TypeScript type checking
 pnpm clean        # Clean all build artifacts
 ```
 
+**Note**: Turborepo intelligently handles mixed Go/JavaScript builds with proper dependency resolution and caching.
+
 ### Working with Specific Applications
 
-#### Web Application (React)
+#### Web Application (React 19 + Vite 6.x)
 ```bash
 cd apps/web-app
-pnpm dev          # Start development server
-pnpm build        # Build for production
+pnpm dev          # Start development server (typically :5173)
+pnpm build        # Build for production (outputs to dist/)
 pnpm preview      # Preview production build
+pnpm lint         # ESLint with React hooks plugin
 ```
 
 #### API Server (Go)
@@ -95,23 +99,33 @@ go run cmd/main.go --help    # Show CLI help
 go build -o zkgenomics cmd/main.go  # Build CLI binary
 ```
 
-#### Documentation (Docusaurus)
+#### Documentation (Docusaurus 3.8)
 ```bash
 cd apps/docs
-pnpm start        # Start development server
-pnpm build        # Build static site
+pnpm start        # Start development server (typically :3000)
+pnpm build        # Build static site (outputs to build/)
+pnpm serve        # Serve built site locally
+pnpm type-check   # TypeScript checking
 ```
 
-#### Marketing Site (Astro)
+#### Marketing Site (Astro 5.x + React 19)
 ```bash
 cd apps/marketing-site
-pnpm dev          # Start development server
-pnmp build        # Build static site
+pnpm dev          # Start development server (typically :4321)
+pnpm build        # Build static site (outputs to dist/)
+pnpm preview      # Preview production build
+pnpm type-check   # TypeScript checking
 ```
 
 ### Go Workspace Management
 
-This monorepo uses Go workspaces for managing Go modules:
+This monorepo uses Go 1.24.4 workspaces for managing 6 Go modules:
+- `apps/api` - REST API server
+- `apps/cli` - Command-line tool  
+- `libs/auth` - Authentication utilities
+- `libs/config` - Configuration management
+- `libs/database` - Database utilities & migrations
+- `packages/proofs` - Core ZK proofs library
 
 ```bash
 # Sync workspace dependencies
@@ -125,33 +139,45 @@ go build ./...
 
 # Test all Go modules
 go test ./...
+
+# Run specific module
+cd apps/api && go run main.go
+cd apps/cli && go run cmd/main.go
 ```
 
 ## 📦 Package Management
 
-### JavaScript/TypeScript
-- **Package Manager**: pnpm with workspaces
-- **Build System**: Turborepo
-- **Dependencies**: Managed via `pnpm-workspace.yaml`
+### JavaScript/TypeScript (4 projects)
+- **Package Manager**: pnpm 10.12.4 with workspaces
+- **Build System**: Turborepo 2.5.5
+- **Workspace Config**: `pnpm-workspace.yaml` includes `apps/*`, `packages/*`, `libs/*`, `tools/*`
+- **Dependencies**: Centralized lockfile (`pnpm-lock.yaml`) with workspace protocol
+- **Shared Types**: `@zkgenomics/shared-types` consumed via `workspace:*`
 
-### Go
-- **Module Management**: Go workspaces (`go.work`)
-- **Dependencies**: Standard Go modules with `go.mod`
-- **Cross-module**: Handled automatically by workspace
+### Go (6 modules)
+- **Module Management**: Go 1.24.4 workspaces (`go.work`)
+- **Dependencies**: Individual `go.mod` files with shared workspace resolution
+- **Cross-module**: Automatic dependency resolution between internal modules
+- **Shared Libraries**: `libs/*` available to all applications via workspace
 
 ## 🧪 Testing
 
 Run tests across the entire monorepo:
 
 ```bash
-# All tests
+# All tests (Turborepo handles mixed JS/Go intelligently)
 pnpm test
 
-# Go tests only
+# Go tests only (all workspace modules)
 go test ./...
 
-# JavaScript tests only  
-pnpm test --filter="!apps/api" --filter="!apps/cli" --filter="!libs/*" --filter="!packages/proofs"
+# JavaScript/TypeScript tests only
+pnpm test --filter="apps/web-app" --filter="apps/docs" --filter="apps/marketing-site" --filter="packages/shared-types"
+
+# Test specific application
+pnpm test --filter="web-app"  # React app tests
+cd apps/api && go test ./...   # API tests
+cd packages/proofs && go test ./...  # ZK proofs tests
 ```
 
 ## 🏭 Production Build
@@ -172,33 +198,48 @@ For Go applications:
 # Build API server
 cd apps/api && go build -o api main.go
 
-# Build CLI tool
+# Build CLI tool  
 cd apps/cli && go build -o zkgenomics cmd/main.go
+
+# Build ZK proofs library (if needed)
+cd packages/proofs && go build ./...
+
+# Build all Go modules
+go build ./...  # From monorepo root
 ```
 
 ## 🐳 Docker
 
-Docker configurations are centralized in `tools/docker/`:
+Each application has its own Dockerfile:
+- `apps/api/Dockerfile` - Go API server
+- `apps/web-app/Dockerfile` - React application  
+- `apps/docs/Dockerfile` - Docusaurus documentation
+- `apps/marketing-site/Dockerfile` - Astro marketing site
 
 ```bash
-# Start development environment
-docker-compose up -d
+# API server with database
+cd apps/api && docker compose up -d
 
-# Build production images
-docker-compose -f docker-compose.prod.yml build
+# Build individual application
+cd apps/web-app && docker build -t zkgenomics-web .
+cd apps/api && docker build -t zkgenomics-api .
 ```
+
+**Note**: Centralized Docker configurations in `tools/docker/` are planned but not yet implemented.
 
 ## 🔧 Configuration
 
 ### Environment Variables
-- Copy `.env.example` to `.env` in each application directory
+- Copy `.env.example` to `.env` in each application directory (where available)
 - Configure database connections, API keys, and other secrets
 - Never commit `.env` files to version control
 
 ### Application Configs
-- API: `apps/api/config.yaml`
-- CLI: `apps/cli/config.example.json`
-- Web App: Environment variables and `vite.config.ts`
+- **API**: `apps/api/config.yaml` - Server configuration, database settings
+- **CLI**: `apps/cli/config.example.json` - CLI tool configuration template
+- **Web App**: Environment variables and `vite.config.ts` - Vite build configuration
+- **Docs**: `docusaurus.config.ts` - Documentation site configuration
+- **Marketing**: `astro.config.mjs` - Astro build configuration
 
 ## 📁 Project Structure Details
 
@@ -216,8 +257,12 @@ Shared Go libraries used across applications:
 - **database**: Database connections, migrations, and utilities
 
 ### Packages (`packages/`)
-- **proofs**: Core zero-knowledge proof generation and verification
+- **proofs**: Core zero-knowledge proof generation and verification (Go + Consensys Gnark)
+  - Supports BRCA1, eye color, chromosome analysis, and dynamic proofs
+  - VCF file processing capabilities
 - **shared-types**: TypeScript type definitions shared across applications
+  - Comprehensive types for auth, genomic data, API responses, React components
+  - Currently consumed by web-app, available for all TypeScript projects
 
 ## 🤝 Contributing
 
@@ -229,16 +274,18 @@ Shared Go libraries used across applications:
 6. Submit a pull request
 
 ### Code Style
-- JavaScript/TypeScript: ESLint + Prettier
-- Go: `gofmt` + `golint`
-- Commit messages: Conventional Commits format
+- **JavaScript/TypeScript**: ESLint 9.x + TypeScript-ESLint 8.x (Prettier configuration available)
+- **Go**: `gofmt` (automatic formatting) + standard Go conventions
+- **Commit messages**: Conventional Commits format recommended
+- **Linting**: Run `pnpm lint` for comprehensive linting across all projects
 
 ## 📚 Additional Resources
 
-- [Architecture Documentation](./CLAUDE.md)
-- [API Documentation](./apps/docs/)
-- [ZK Proofs Library](./packages/proofs/README.md)
-- [Deployment Guide](./tools/docker/README.md)
+- [Architecture Documentation](./CLAUDE.md) - Detailed monorepo architecture and implementation status
+- [API Documentation](./apps/docs/) - Technical documentation (Docusaurus)
+- [ZK Proofs Library](./packages/proofs/) - Core zero-knowledge proofs implementation
+- [Shared Types](./packages/shared-types/) - TypeScript type definitions
+- [Project Tasks](./TODO.md) - Current development tasks and roadmap
 
 ## 📄 License
 
