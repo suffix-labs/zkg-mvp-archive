@@ -39,8 +39,8 @@ jobs:
       - name: Download Go dependencies
         run: |
           go work sync
+          cd apps/api
           go mod download
-        working-directory: ./apps/api
 
       - name: Run tests
         run: go test ./...
