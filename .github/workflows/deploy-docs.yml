@@ -48,13 +48,13 @@ jobs:
           echo "=== Repository Structure ==="
           ls -la
           echo "=== Apps Directory ==="
-          ls -la apps/
-          echo "=== Docs Directory ==="
-          ls -la apps/docs/
+          ls -la apps/ || echo "Apps directory not found!"
+          echo "=== All subdirectories ==="
+          find . -type d -name "docs" -o -name "*docs*" | head -10
           echo "=== Workspace Configuration ==="
           cat pnpm-workspace.yaml
-          echo "=== Root Package.json ==="
-          cat package.json
+          echo "=== Package.json files ==="
+          find . -name "package.json" | head -10
 
       - name: Install dependencies
         run: |
