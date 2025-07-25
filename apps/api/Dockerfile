@@ -16,7 +16,7 @@ RUN go mod download
 COPY . .
 
 # Build the application with verbose output
-RUN CGO_ENABLED=0 GOOS=linux go build -v -a -installsuffix cgo -o main ./cmd
+RUN CGO_ENABLED=0 GOOS=linux go build -v -a -installsuffix cgo -o main .
 RUN ls -la
 RUN chmod +x main
 
