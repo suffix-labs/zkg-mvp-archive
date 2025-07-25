@@ -36,16 +36,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-go-
 
-      - name: Debug workspace structure
-        run: |
-          echo "=== Repository structure ==="
-          find . -name "go.mod" -type f
-          echo "=== go.work file ==="
-          cat go.work
-          echo "=== Current directory ==="
-          pwd
-          ls -la
-
       - name: Download Go dependencies
         run: |
           go work sync
