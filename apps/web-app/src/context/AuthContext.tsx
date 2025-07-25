@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { authService } from '../services/auth';
+import type { User, LoginRequest, RegisterRequest } from '@zkgenomics/shared-types';
 import type { AuthContextType } from './AuthContext.types';
 import { AuthContext } from './createAuthContext';
 

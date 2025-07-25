@@ -122,9 +122,9 @@ export const getProofResultsSummary = (results: ProofResults): string => {
   
   if (results.results) {
     const res = results.results;
-    if (res.trait && res.confidence) {
+    if (typeof res.trait === 'string' && typeof res.confidence === 'string') {
       return `${res.trait} analysis completed with ${res.confidence} confidence`;
-    } else if (res.allele_frequency) {
+    } else if (typeof res.allele_frequency === 'number') {
       return `Variant frequency: ${(res.allele_frequency * 100).toFixed(1)}%`;
     }
   }
@@ -139,82 +139,91 @@ export const formatProofResults = (results: ProofResults): Array<{key: string, v
   
   const res = results.results;
   
+  // Helper function to safely convert unknown to string
+  const toString = (value: unknown): string => {
+    if (typeof value === 'string') return value;
+    if (typeof value === 'number') return value.toString();
+    if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+    return String(value);
+  };
+  
   // Basic information
-  if (res.trait) {
+  if (typeof res.trait === 'string') {
     formatted.push({key: 'Trait', value: res.trait, category: 'Basic'});
   }
-  if (res.gene) {
+  if (typeof res.gene === 'string') {
     formatted.push({key: 'Gene', value: res.gene, category: 'Basic'});
   }
-  if (res.chromosome) {
+  if (typeof res.chromosome === 'string') {
     formatted.push({key: 'Chromosome', value: res.chromosome, category: 'Basic'});
   }
-  if (res.position || res.genomic_position) {
-    formatted.push({key: 'Position', value: res.position || res.genomic_position, category: 'Basic'});
+  if (typeof res.position === 'string' || typeof res.genomic_position === 'string') {
+    const position = res.position || res.genomic_position;
+    formatted.push({key: 'Position', value: toString(position), category: 'Basic'});
   }
   
   // Genetic information
-  if (res.genotype) {
+  if (typeof res.genotype === 'string') {
     formatted.push({key: 'Genotype', value: res.genotype, category: 'Genetic'});
   }
-  if (res.reference_allele) {
+  if (typeof res.reference_allele === 'string') {
     formatted.push({key: 'Reference Allele', value: res.reference_allele, category: 'Genetic'});
   }
-  if (res.alternative_allele) {
+  if (typeof res.alternative_allele === 'string') {
     formatted.push({key: 'Alternative Allele', value: res.alternative_allele, category: 'Genetic'});
   }
-  if (res.variant_type) {
+  if (typeof res.variant_type === 'string') {
     formatted.push({key: 'Variant Type', value: res.variant_type, category: 'Genetic'});
   }
   
   // Analysis results
-  if (res.allele_frequency !== undefined) {
+  if (typeof res.allele_frequency === 'number') {
     formatted.push({key: 'Allele Frequency', value: `${(res.allele_frequency * 100).toFixed(2)}%`, category: 'Results'});
   }
-  if (res.population_frequency !== undefined) {
+  if (typeof res.population_frequency === 'number') {
     formatted.push({key: 'Population Frequency', value: `${(res.population_frequency * 100).toFixed(2)}%`, category: 'Results'});
   }
-  if (res.confidence) {
+  if (typeof res.confidence === 'string') {
     formatted.push({key: 'Confidence', value: res.confidence, category: 'Results'});
   }
-  if (res.risk_level) {
+  if (typeof res.risk_level === 'string') {
     formatted.push({key: 'Risk Level', value: res.risk_level, category: 'Results'});
   }
-  if (res.predicted_color) {
+  if (typeof res.predicted_color === 'string') {
     formatted.push({key: 'Predicted Color', value: res.predicted_color, category: 'Results'});
   }
-  if (res.phenotype_effect) {
+  if (typeof res.phenotype_effect === 'string') {
     formatted.push({key: 'Phenotype Effect', value: res.phenotype_effect, category: 'Results'});
   }
   
   // Statistical information
-  if (res.total_samples) {
+  if (typeof res.total_samples === 'number') {
     formatted.push({key: 'Total Samples', value: res.total_samples.toString(), category: 'Statistics'});
   }
-  if (res.genotype_count) {
-    const counts = res.genotype_count;
-    if (counts.homozygous_ref !== undefined) {
+  if (res.genotype_count && typeof res.genotype_count === 'object') {
+    const counts = res.genotype_count as Record<string, unknown>;
+    if (typeof counts.homozygous_ref === 'number') {
       formatted.push({key: 'Homozygous Reference', value: counts.homozygous_ref.toString(), category: 'Statistics'});
     }
-    if (counts.heterozygous !== undefined) {
+    if (typeof counts.heterozygous === 'number') {
       formatted.push({key: 'Heterozygous', value: counts.heterozygous.toString(), category: 'Statistics'});
     }
-    if (counts.homozygous_alt !== undefined) {
+    if (typeof counts.homozygous_alt === 'number') {
       formatted.push({key: 'Homozygous Alternative', value: counts.homozygous_alt.toString(), category: 'Statistics'});
     }
   }
   
   // Technical information
-  if (res.variant_detected !== undefined) {
+  if (typeof res.variant_detected === 'boolean') {
     formatted.push({key: 'Variant Detected', value: res.variant_detected ? 'Yes' : 'No', category: 'Technical'});
   }
-  if (res.variant_found !== undefined) {
+  if (typeof res.variant_found === 'boolean') {
     formatted.push({key: 'Variant Found', value: res.variant_found ? 'Yes' : 'No', category: 'Technical'});
   }
-  if (res.proof_verified !== undefined) {
+  if (typeof res.proof_verified === 'boolean') {
     formatted.push({key: 'Proof Verified', value: res.proof_verified ? 'Yes' : 'No', category: 'Technical'});
   }
-  if (res.analysis_timestamp) {
+  if (typeof res.analysis_timestamp === 'string' || typeof res.analysis_timestamp === 'number') {
     formatted.push({key: 'Analysis Time', value: new Date(res.analysis_timestamp).toLocaleString(), category: 'Technical'});
   }
   
