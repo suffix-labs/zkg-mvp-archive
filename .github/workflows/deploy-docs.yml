@@ -43,14 +43,26 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-store-
 
+      - name: Verify repository structure
+        run: |
+          echo "=== Repository Structure ==="
+          ls -la
+          echo "=== Apps Directory ==="
+          ls -la apps/
+          echo "=== Docs Directory ==="
+          ls -la apps/docs/
+          echo "=== Workspace Configuration ==="
+          cat pnpm-workspace.yaml
+          echo "=== Root Package.json ==="
+          cat package.json
+
       - name: Install dependencies
         run: |
           pnpm install --frozen-lockfile
-          echo "Verifying workspace setup:"
-          ls -la
-          cat pnpm-workspace.yaml
-          echo "Checking if packages are detected:"
+          echo "=== Post-Install Workspace Detection ==="
           pnpm list --recursive --depth=0
+          echo "=== Checking specific package ==="
+          cd apps/docs && cat package.json | grep '"name"'
 
       - name: Cache Turbo
         uses: actions/cache@v4
@@ -61,10 +73,24 @@ jobs:
             ${{ runner.os }}-turbo-
 
       - name: Type check
-        run: pnpm type-check --filter=zkgenomics-docs
+        run: |
+          echo "Attempting workspace-aware type-check..."
+          if pnpm type-check --filter=zkgenomics-docs; then
+            echo "Workspace filter succeeded"
+          else
+            echo "Workspace filter failed, using direct approach..."
+            cd apps/docs && pnpm run type-check
+          fi
 
       - name: Build Documentation
-        run: pnpm build --filter=zkgenomics-docs
+        run: |
+          echo "Attempting workspace-aware build..."
+          if pnpm build --filter=zkgenomics-docs; then
+            echo "Workspace filter succeeded"
+          else
+            echo "Workspace filter failed, using direct approach..."
+            cd apps/docs && pnpm run build
+          fi
 
       - name: List build output
         run: |
