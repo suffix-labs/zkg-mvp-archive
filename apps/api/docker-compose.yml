@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    container_name: zkgenomics-postgres
+    environment:
+      POSTGRES_USER: zkgenomics
+      POSTGRES_PASSWORD: zkgenomics_password
+      POSTGRES_DB: zkgenomics
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zkgenomics"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zkgenomics-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      # Explicit DSN
+      DATABASE_DSN: "postgres://zkgenomics:zkgenomics_password@postgres:5432/zkgenomics?sslmode=disable"
+      # Server configuration
+      SERVER_PORT: 8080
+      SERVER_HOST: 0.0.0.0
+      SERVER_ENV: development
+      SERVER_ALLOWED_ORIGINS: "*"
+      # Authentication
+      JWT_SECRET: replace_with_secure_random_string_in_production
+      JWT_EXPIRY: 24h
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

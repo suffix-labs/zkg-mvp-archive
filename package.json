@@ -1,0 +1,33 @@
+{
+  "name": "zkgenomics-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZKGenomics monorepo containing all applications and packages",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@10.12.4",
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "test": "turbo test",
+    "lint": "turbo lint",
+    "format": "turbo format",
+    "clean": "turbo clean",
+    "type-check": "turbo type-check"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "turbo": "^2.5.5",
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "zkgenomics",
+    "monorepo",
+    "zero-knowledge",
+    "genomics",
+    "privacy"
+  ]
+}
