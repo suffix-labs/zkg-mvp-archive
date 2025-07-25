@@ -55,7 +55,7 @@ jobs:
             ${{ runner.os }}-turbo-
 
       - name: Build Marketing Site
-        run: turbo build --filter=zkgenmics-marketing-site
+        run: pnpm turbo build --filter=zkgenmics-marketing-site
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

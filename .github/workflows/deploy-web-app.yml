@@ -57,13 +57,13 @@ jobs:
             ${{ runner.os }}-turbo-
 
       - name: Type check
-        run: turbo type-check --filter=zkgenomics-app
+        run: pnpm turbo type-check --filter=zkgenomics-app
 
       - name: Lint
-        run: turbo lint --filter=zkgenomics-app
+        run: pnpm turbo lint --filter=zkgenomics-app
 
       - name: Build Web App
-        run: turbo build --filter=zkgenomics-app
+        run: pnpm turbo build --filter=zkgenomics-app
         env:
           # Add your environment variables here
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
