@@ -1,0 +1,43 @@
+name: zkgenomics-api
+region: nyc1
+
+services:
+- name: api
+  source_dir: /
+  github:
+    repo: ZKGenomics/zkgenomics
+    branch: main
+    deploy_on_push: true
+  
+  build_command: |
+    cd apps/api
+    go work sync
+    go build -o bin/api main.go
+  
+  run_command: ./apps/api/bin/api
+  
+  environment_slug: go
+  instance_count: 1
+  instance_size_slug: basic-xxs
+  
+  envs:
+  - key: PORT
+    value: "8080"
+  - key: GO_ENV
+    value: "production"
+  - key: DATABASE_URL
+    value: "postgresql://doadmin:AVNS_qe319yAOxt-TPxvwj-l@db-postgresql-nyc3-89221-do-user-18607661-0.h.db.ondigitalocean.com:25060/defaultdb?sslmode=require"
+  
+  health_check:
+    http_path: /health
+  
+  routes:
+  - path: /api
+  
+# Database configuration commented out to avoid create/delete conflicts
+# databases:
+# - name: zkgenomics-db
+#   engine: PG
+#   version: "15"
+#   size: db-s-1vcpu-1gb
+#   num_nodes: 1

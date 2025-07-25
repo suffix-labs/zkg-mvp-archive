@@ -1,0 +1,28 @@
+name: zkgenomics-docs
+region: nyc1
+
+static_sites:
+- name: docs
+  source_dir: /apps/docs
+  github:
+    repo: ZKGenomics/zkgenomics
+    branch: main
+    deploy_on_push: true
+  
+  build_command: |
+    corepack enable
+    pnpm install --frozen-lockfile
+    pnpm --filter=zkgenomics-docs build
+  
+  output_dir: /build
+  
+  environment_slug: node-js
+  
+  envs:
+  - key: NODE_VERSION
+    value: "20"
+  
+  routes:
+  - path: /
+  
+  catchall_document: index.html

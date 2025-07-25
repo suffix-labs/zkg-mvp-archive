@@ -1,0 +1,86 @@
+name: Deploy API
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - 'libs/**'
+      - 'packages/proofs/**'
+      - 'go.work'
+      - 'go.work.sum'
+  workflow_dispatch:
+
+env:
+  GO_VERSION: '1.24.4'
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-go-
+
+      - name: Download Go dependencies
+        run: |
+          go work sync
+          go mod download
+        working-directory: ./apps/api
+
+      - name: Run tests
+        run: go test ./...
+        working-directory: ./apps/api
+
+      - name: Build API
+        run: |
+          go build -o bin/api main.go
+          ls -la bin/
+        working-directory: ./apps/api
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-binary
+          path: apps/api/bin/api
+
+  deploy:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: api-binary
+          path: apps/api/bin/
+
+      - name: Install doctl
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+
+      - name: Deploy to Digital Ocean App Platform
+        run: |
+          # Create deployment using App Platform
+          # Replace APP_ID with your actual App Platform app ID
+          doctl apps create-deployment ${{ secrets.DO_API_APP_ID }} --wait
+        env:
+          DIGITALOCEAN_ACCESS_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
