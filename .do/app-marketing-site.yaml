@@ -22,6 +22,10 @@ static_sites:
   - key: NODE_VERSION
     value: "20"
   
+  domains:
+  - name: zkgenomics.xyz
+    type: PRIMARY
+  
   routes:
   - path: /
   

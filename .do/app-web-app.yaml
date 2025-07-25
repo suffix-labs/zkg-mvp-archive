@@ -25,6 +25,10 @@ static_sites:
   # - key: VITE_API_URL
   #   value: "https://your-api-domain.com"
   
+  domains:
+  - name: app.zkgenomics.xyz
+    type: PRIMARY
+  
   routes:
   - path: /
   

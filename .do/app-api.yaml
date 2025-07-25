@@ -31,6 +31,10 @@ services:
   health_check:
     http_path: /health
   
+  domains:
+  - name: api.zkgenomics.xyz
+    type: PRIMARY
+  
   routes:
   - path: /api
   
