@@ -1,19 +1,9 @@
-import React, { createContext, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { authService } from '../services/auth';
-import type { User, LoginRequest, RegisterRequest, LoginResponse, RegisterResponse } from '../services/auth';
-
-interface AuthContextType {
-  user: User | null;
-  isAuthenticated: boolean;
-  isLoading: boolean;
-  loginMutation: ReturnType<typeof useMutation<LoginResponse, Error, LoginRequest>>;
-  registerMutation: ReturnType<typeof useMutation<RegisterResponse, Error, RegisterRequest>>;
-  logout: () => void;
-}
-
-export const AuthContext = createContext<AuthContextType | undefined>(undefined);
+import type { AuthContextType } from './AuthContext.types';
+import { AuthContext } from './createAuthContext';
 
 interface AuthProviderProps {
   children: ReactNode;
