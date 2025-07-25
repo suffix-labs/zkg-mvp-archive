@@ -102,8 +102,8 @@ jobs:
             exit 1
           fi
           
-          # Create deployment with explicit app ID
-          doctl apps create-deployment --app ${{ secrets.DO_WEBAPP_APP_ID }} --wait
+          # Create deployment with app ID as positional argument
+          doctl apps create-deployment ${{ secrets.DO_WEBAPP_APP_ID }} --wait
         env:
           DIGITALOCEAN_ACCESS_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
 
