@@ -75,7 +75,6 @@ export default [
       'node_modules/**',
       '.expo/**',
       'dist/**',
-      'web-build/**',
       'babel.config.js',
     ],
   },

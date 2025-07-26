@@ -25,7 +25,6 @@ node_modules/
 # Expo
 .expo/
 dist/
-web-build/
 
 # macOS
 .DS_Store

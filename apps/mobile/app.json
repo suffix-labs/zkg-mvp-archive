@@ -25,9 +25,6 @@
       },
       "package": "com.zkgenomics.mobile"
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
     "plugins": [
       "expo-font"
     ],
