@@ -3,7 +3,7 @@ import { createStackNavigator, StackNavigationProp } from '@react-navigation/sta
 import { StatusBar } from 'expo-status-bar';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import { HomeScreen } from './src/app/HomeScreen';
+import { HomeScreen } from './src/screens/HomeScreen';
 
 export type RootStackParamList = {
   Home: undefined;

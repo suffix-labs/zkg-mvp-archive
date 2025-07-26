@@ -1,11 +1,11 @@
-import js from '@eslint/js';
-import globals from 'globals';
-import tseslint from 'typescript-eslint';
-import reactPlugin from 'eslint-plugin-react';
-import reactHooksPlugin from 'eslint-plugin-react-hooks';
-import expoPlugin from 'eslint-plugin-expo';
+const js = require('@eslint/js');
+const globals = require('globals');
+const tseslint = require('typescript-eslint');
+const reactPlugin = require('eslint-plugin-react');
+const reactHooksPlugin = require('eslint-plugin-react-hooks');
+const expoPlugin = require('eslint-plugin-expo');
 
-export default [
+module.exports = [
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   {

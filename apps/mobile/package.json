@@ -2,7 +2,7 @@
   "name": "@zkgenomics/mobile",
   "version": "1.0.0",
   "description": "ZKGenomics Mobile Application",
-  "main": "expo/AppEntry.js",
+  "main": "App.tsx",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
@@ -49,6 +49,5 @@
     "typescript": "~5.6.2",
     "typescript-eslint": "^8.17.0"
   },
-  "private": true,
-  "type": "module"
+  "private": true
 }

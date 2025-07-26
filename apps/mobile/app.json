@@ -3,6 +3,7 @@
     "name": "ZKGenomics",
     "slug": "zkgenomics-mobile",
     "version": "1.0.0",
+    "platforms": ["ios", "android"],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -27,9 +28,6 @@
     },
     "plugins": [
       "expo-font"
-    ],
-    "experiments": {
-      "typedRoutes": true
-    }
+    ]
   }
 }
