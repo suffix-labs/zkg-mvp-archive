@@ -7,7 +7,7 @@ import expoPlugin from 'eslint-plugin-expo';
 
 export default [
   js.configs.recommended,
-  ...tseslint.configs.recommended,
+  ...tseslint.configs.recommendedTypeChecked,
   {
     files: ['**/*.{ts,tsx,js,jsx}'],
     plugins: {
@@ -23,7 +23,9 @@ export default [
         ...globals.node,
         ...globals.es2022,
       },
+      parser: tseslint.parser,
       parserOptions: {
+        project: './tsconfig.json',
         ecmaFeatures: {
           jsx: true,
         },
@@ -40,11 +42,15 @@ export default [
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/prefer-nullish-coalescing': 'error',
+      '@typescript-eslint/prefer-optional-chain': 'error',
       
       // React rules
       'react/react-in-jsx-scope': 'off',
       'react/prop-types': 'off',
       'react/display-name': 'off',
+      'react/jsx-uses-react': 'off',
+      'react/jsx-uses-vars': 'error',
       
       // React Hooks rules
       'react-hooks/rules-of-hooks': 'error',
@@ -52,6 +58,16 @@ export default [
       
       // Expo rules
       'expo/no-env-var-destructuring': 'warn',
+      
+      // General rules
+      'no-console': 'warn',
+      'prefer-const': 'error',
+    },
+  },
+  {
+    files: ['*.config.js', '*.config.ts'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
     },
   },
   {
@@ -60,7 +76,7 @@ export default [
       '.expo/**',
       'dist/**',
       'web-build/**',
-      '*.config.js',
+      'babel.config.js',
     ],
   },
 ];
