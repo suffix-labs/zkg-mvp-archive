@@ -156,7 +156,7 @@ func (db *DB) Ping(ctx context.Context) error {
 	pingCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 
-	err := db.DB.PingContext(pingCtx)
+	err := db.PingContext(pingCtx)
 	if err != nil {
 		db.log.Error("Database ping failed", "error", err)
 	}

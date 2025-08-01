@@ -102,9 +102,9 @@ func RunInTransaction(ctx context.Context, db *bun.DB, fn func(tx bun.Tx) error)
 			_ = tx.Rollback()
 		} else {
 			// Commit if no error or panic
-			if err := tx.Commit(); err != nil {
+			if commitErr := tx.Commit(); commitErr != nil {
 				// Failed to commit - convert to error
-				err = fmt.Errorf("failed to commit transaction: %w", err)
+				err = fmt.Errorf("failed to commit transaction: %w", commitErr)
 			}
 		}
 	}()

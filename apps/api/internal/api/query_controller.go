@@ -148,7 +148,9 @@ func (c *QueryController) NewQuery(ctx *gin.Context) {
 	requestBody, err := json.Marshal(cliRequest)
 	if err != nil {
 		c.log.Error("❌ Failed to marshal CLI request", "error", err, "queryID", queryID)
-		c.queryService.UpdateQueryWithError(ctx, queryID, "Failed to prepare query request")
+		if updateErr := c.queryService.UpdateQueryWithError(ctx, queryID, "Failed to prepare query request"); updateErr != nil {
+			c.log.Error("Failed to update query with error", "error", updateErr, "queryID", queryID)
+		}
 		ctx.JSON(http.StatusInternalServerError, gin.H{
 			"message": "Failed to process query",
 			"status":  "error",
@@ -175,7 +177,11 @@ func (c *QueryController) NewQuery(ctx *gin.Context) {
 		})
 		return
 	}
-	defer resp.Body.Close()
+	defer func() {
+		if closeErr := resp.Body.Close(); closeErr != nil {
+			c.log.Error("Failed to close response body", "error", closeErr)
+		}
+	}()
 
 	c.log.Info("📥 Received response from CLI server", "statusCode", resp.StatusCode, "queryID", queryID)
 
@@ -205,7 +211,9 @@ func (c *QueryController) NewQuery(ctx *gin.Context) {
 		var cliResponse CLIQueryResponse
 		if err := json.Unmarshal(responseBody, &cliResponse); err != nil {
 			c.log.Error("❌ Failed to parse CLI response", "error", err, "queryID", queryID)
-			c.queryService.UpdateQueryWithError(ctx, queryID, "Failed to parse proof response")
+			if updateErr := c.queryService.UpdateQueryWithError(ctx, queryID, "Failed to parse proof response"); updateErr != nil {
+				c.log.Error("Failed to update query with error", "error", updateErr, "queryID", queryID)
+			}
 		} else {
 			// Create proof results from CLI response
 			proofResults := &models.ProofResults{
@@ -229,10 +237,14 @@ func (c *QueryController) NewQuery(ctx *gin.Context) {
 		var cliResponse CLIQueryResponse
 		if err := json.Unmarshal(responseBody, &cliResponse); err != nil {
 			c.log.Error("❌ CLI server returned error and failed to parse response", "statusCode", resp.StatusCode, "queryID", queryID)
-			c.queryService.UpdateQueryWithError(ctx, queryID, "Query processing failed")
+			if updateErr := c.queryService.UpdateQueryWithError(ctx, queryID, "Query processing failed"); updateErr != nil {
+				c.log.Error("Failed to update query with error", "error", updateErr, "queryID", queryID)
+			}
 		} else {
 			c.log.Error("❌ CLI server returned error", "statusCode", resp.StatusCode, "error", cliResponse.Error, "queryID", queryID)
-			c.queryService.UpdateQueryWithError(ctx, queryID, cliResponse.Error)
+			if updateErr := c.queryService.UpdateQueryWithError(ctx, queryID, cliResponse.Error); updateErr != nil {
+				c.log.Error("Failed to update query with error", "error", updateErr, "queryID", queryID)
+			}
 		}
 	}
 

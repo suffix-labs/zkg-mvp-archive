@@ -81,7 +81,11 @@ func TestCompressDecompress_WithBufferedWriter(t *testing.T) {
 			if err != nil {
 				t.Fatalf("Error creating decompressor: %v", err)
 			}
-			defer decompressor.Close()
+			defer func() {
+				if closeErr := decompressor.Close(); closeErr != nil {
+					t.Errorf("Error closing decompressor: %v", closeErr)
+				}
+			}()
 
 			// Create buffered reader for decompressed data
 			var result bytes.Buffer
@@ -132,7 +136,11 @@ func TestCompressDecompress_DirectWrites(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Failed to create decompressor: %v", err)
 	}
-	defer decompressor.Close()
+	defer func() {
+		if closeErr := decompressor.Close(); closeErr != nil {
+			t.Errorf("Error closing decompressor: %v", closeErr)
+		}
+	}()
 
 	result, err := io.ReadAll(decompressor)
 	if err != nil {

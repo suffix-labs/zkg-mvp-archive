@@ -76,7 +76,7 @@ func (l *Logger) WithFields(fields map[string]interface{}) *Logger {
 	for k, v := range fields {
 		attrs = append(attrs, k, v)
 	}
-	return &Logger{Logger: l.Logger.With(attrs...)}
+	return &Logger{Logger: l.With(attrs...)}
 }
 
 // getLevelFromConfig returns the appropriate log level from config
