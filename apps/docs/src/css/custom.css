@@ -138,3 +138,77 @@
 [data-theme='dark'] .navbar {
   background-color: rgba(31, 41, 55, 0.95);
 }
+
+/* Mobile responsiveness fixes */
+@media (max-width: 996px) {
+  .hero__title {
+    font-size: 2rem;
+  }
+  
+  .hero__subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero {
+    padding: 2rem 0;
+  }
+  
+  /* Fix mobile menu */
+  .navbar-sidebar {
+    background-color: var(--ifm-navbar-background-color);
+  }
+  
+  .navbar-sidebar__backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+  
+  /* Ensure mobile menu items are properly styled */
+  .navbar-sidebar .menu__link {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+  
+  .navbar-sidebar .menu__link--active {
+    color: var(--ifm-color-primary);
+    background-color: var(--ifm-color-primary-lightest);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero__title {
+    font-size: 1.75rem;
+  }
+  
+  .hero__subtitle {
+    font-size: 0.9rem;
+  }
+  
+  /* Stack buttons vertically on very small screens */
+  .hero .button {
+    display: block;
+    margin: 0.5rem auto;
+    width: fit-content;
+  }
+  
+  /* Fix homepage features on mobile */
+  .features .col {
+    margin-bottom: 2rem;
+  }
+}
+
+/* Fix navbar logo sizing */
+.navbar__logo img {
+  height: 32px;
+  width: auto;
+}
+
+/* Ensure proper mobile menu overlay */
+.navbar-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+}

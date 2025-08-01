@@ -84,11 +84,11 @@ const config: Config = {
           position: "left",
           label: "Documentation",
         },
-        {
-          to: "/blog",
-          label: "Blog",
-          position: "left",
-        },
+        // {
+        //   to: "/blog",
+        //   label: "Blog",
+        //   position: "left",
+        // },
         {
           href: "https://github.com/zkgenomics",
           label: "GitHub",
@@ -128,10 +128,10 @@ const config: Config = {
               label: "GitHub",
               href: "https://github.com/zkgenomics",
             },
-            {
-              label: "Blog",
-              to: "/blog",
-            },
+            // {
+            //   label: "Blog",
+            //   to: "/blog",
+            // },
           ],
         },
         {
