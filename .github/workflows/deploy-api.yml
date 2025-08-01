@@ -21,35 +21,28 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Go
-        uses: actions/setup-go@v5
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
         with:
-          go-version: ${{ env.GO_VERSION }}
+          nix_path: nixpkgs=channel:nixos-unstable
 
-      - name: Cache Go modules
-        uses: actions/cache@v4
+      - name: Setup Cachix
+        uses: cachix/cachix-action@v14
         with:
-          path: |
-            ~/.cache/go-build
-            ~/go/pkg/mod
-          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-          restore-keys: |
-            ${{ runner.os }}-go-
+          name: zkgenomics
+          skipPush: true
 
       - name: Download Go dependencies
         run: |
-          go work sync
-          cd apps/api
-          go mod download
+          nix develop --command bash -c "go work sync && cd apps/api && go mod download"
 
       - name: Run tests
-        run: go test ./...
+        run: nix develop --command go test ./...
         working-directory: ./apps/api
 
       - name: Build API
         run: |
-          go build -o bin/api main.go
-          ls -la bin/
+          nix develop --command bash -c "go build -o bin/api main.go && ls -la bin/"
         working-directory: ./apps/api
 
       - name: Upload build artifact

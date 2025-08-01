@@ -135,9 +135,53 @@ zkg-monorepo/
 - **Linting & Formatting**: ESLint 9.x, TypeScript-ESLint 8.x, gofmt
 - **Type Checking**: TypeScript 5.6+ across all JS/TS projects
 
-## Current Development Workflow
+## Development Environment
 
-### Quick Start Commands
+### Nix Development Environment (Recommended)
+
+This monorepo uses Nix flakes to provide a reproducible development environment with all required dependencies.
+
+#### Quick Start with Nix
+```bash
+# Enter Nix development shell (installs all dependencies automatically)
+nix develop
+
+# Or use direnv for automatic shell activation (if configured)
+# The .envrc file will automatically activate when entering the directory
+
+# Install JavaScript/TypeScript dependencies
+pnpm install && go work sync
+
+# Start all applications in development
+pnpm dev
+
+# Build everything
+pnpm build
+
+# Run tests across all packages
+pnpm test
+
+# Lint and format code
+pnpm lint && pnpm format
+```
+
+#### What's Included in the Nix Environment
+- **Go 1.24.5** - Backend development
+- **Node.js 20.19.4** - Frontend development
+- **pnpm 10.12.4** - Package management
+- **golangci-lint** - Go linting
+- **Git, curl, jq** - Development utilities
+- **Docker & docker-compose** - Containerization
+
+#### Alternative: Legacy Development Setup
+
+If you prefer not to use Nix, you can install dependencies manually:
+- Go 1.24.4+
+- Node.js 20+
+- pnpm 10.12.4+
+- golangci-lint (for Go linting)
+
+### Development Commands
 ```bash
 # Install all dependencies
 pnpm install && go work sync

@@ -20,45 +20,25 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          nix_path: nixpkgs=channel:nixos-unstable
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Setup Cachix
+        uses: cachix/cachix-action@v14
         with:
-          version: ${{ env.PNPM_VERSION }}
-
-      - name: Get pnpm store directory
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - name: Cache pnpm dependencies
-        uses: actions/cache@v4
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+          name: zkgenomics
+          skipPush: true
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Cache Turbo
-        uses: actions/cache@v4
-        with:
-          path: .turbo
-          key: ${{ runner.os }}-turbo-${{ github.sha }}
-          restore-keys: |
-            ${{ runner.os }}-turbo-
+        run: nix develop --command pnpm install --frozen-lockfile
 
       - name: Type check
-        run: pnpm type-check --filter=zkgenomics-docs
+        run: nix develop --command pnpm type-check --filter=zkgenomics-docs
 
       - name: Build Documentation
-        run: pnpm build --filter=zkgenomics-docs
+        run: nix develop --command pnpm build --filter=zkgenomics-docs
 
       - name: List build output
         run: |
