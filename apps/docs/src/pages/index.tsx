@@ -17,12 +17,14 @@ function HomepageHeader() {
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
         <div className={styles.buttons}>
+          {/* @ts-expect-error - Docusaurus Link component has React 19 type compatibility issues */}
           <Link
             className="button button--secondary button--lg"
             to="/docs/intro"
           >
             Get Started
           </Link>
+          {/* @ts-expect-error - Docusaurus Link component has React 19 type compatibility issues */}
           <Link
             className="button button--outline button--secondary button--lg"
             to="/docs/architecture" 
@@ -36,7 +38,7 @@ function HomepageHeader() {
   );
 }
 
-export default function Home(): ReactNode {
+export default function Home(): JSX.Element {
   const { siteConfig } = useDocusaurusContext();
   return (
     <Layout
