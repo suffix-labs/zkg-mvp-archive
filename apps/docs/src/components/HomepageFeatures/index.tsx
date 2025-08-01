@@ -11,32 +11,32 @@ type FeatureItem = {
 
 const FeatureList: FeatureItem[] = [
   {
-    title: "Easy to Use",
+    title: "Privacy-First Genomics",
     Svg: require("@site/static/img/undraw_docusaurus_mountain.svg").default,
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        Share genomic data securely using zero-knowledge proofs. Maintain complete 
+        privacy while enabling valuable research and personalized medicine.
       </>
     ),
   },
   {
-    title: "Focus on What Matters",
+    title: "Zero-Knowledge Proofs",
     Svg: require("@site/static/img/undraw_docusaurus_tree.svg").default,
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
+        Advanced cryptographic techniques ensure your genetic information stays 
+        private while still enabling meaningful analysis and research contributions.
       </>
     ),
   },
   {
-    title: "Powered by React",
+    title: "Developer-Friendly",
     Svg: require("@site/static/img/undraw_docusaurus_react.svg").default,
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
+        Built with modern tools and clear APIs. Get started with our CLI, 
+        integrate with our Go libraries, or use our REST API endpoints.
       </>
     ),
   },

@@ -1,0 +1,38 @@
+---
+import PartnerCard from './PartnerCard.astro';
+import GersteinLabSvg from "../../public/gerstein-lab.svg";
+import OpenCuresSvg from "../../public/opencures.svg";
+import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
+---
+
+<!-- Partners Section -->
+<section id="partners" class="section-padding">
+    <div class="container">
+        <div class="text-center mb-12">
+            <h2 class="mb-4">Trusted Research Partners</h2>
+            <p class="text-large text-slate-600">
+                Collaborating with leading institutions to advance genomic research
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <PartnerCard 
+                name="Gerstein Lab"
+                description="Computational genomics research at Yale University"
+                svgComponent={GersteinLabSvg}
+            />
+            
+            <PartnerCard 
+                name="OpenCures"
+                description="Open source drug discovery and development platform"
+                svgComponent={OpenCuresSvg}
+            />
+            
+            <PartnerCard 
+                name="Starknet Foundation"
+                description="Supporting zero-knowledge proof technology development"
+                svgComponent={StarknetFoundationSvg}
+            />
+        </div>
+    </div>
+</section>

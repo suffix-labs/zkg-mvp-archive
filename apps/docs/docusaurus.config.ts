@@ -6,7 +6,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 
 const config: Config = {
   title: "ZKGenomics",
-  tagline: "Share private genomic data securely",
+  tagline: "Privacy-Preserving Genomic Data Sharing with Zero-Knowledge Proofs",
   favicon: "img/favicon.ico",
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -15,10 +15,11 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: "https://zkgenomics.xyz",
+  url: "https://docs.zkgenomics.xyz",
   baseUrl: "/",
 
   organizationName: "zkgenomics", // Usually your GitHub org/user name.
+  projectName: "zkgenomics-docs",
 
   onBrokenLinks: "throw",
   onBrokenMarkdownLinks: "warn",
@@ -60,16 +61,30 @@ const config: Config = {
   themeConfig: {
     navbar: {
       title: "ZKGenomics",
+      logo: {
+        alt: "ZKGenomics Logo",
+        src: "img/logo.svg",
+      },
       items: [
         {
           type: "docSidebar",
           sidebarId: "tutorialSidebar",
           position: "left",
-          label: "Tutorial",
+          label: "Documentation",
+        },
+        {
+          to: "/blog",
+          label: "Blog",
+          position: "left",
         },
         {
           href: "https://github.com/zkgenomics",
           label: "GitHub",
+          position: "right",
+        },
+        {
+          href: "https://zkgenomics.xyz",
+          label: "Main Site",
           position: "right",
         },
       ],
@@ -78,20 +93,50 @@ const config: Config = {
       style: "dark",
       links: [
         {
-          title: "Docs",
+          title: "Documentation",
           items: [
             {
-              label: "Tutorial",
+              label: "Getting Started",
               to: "/docs/intro",
+            },
+            {
+              label: "Architecture",
+              to: "/docs/architecture",
+            },
+            {
+              label: "Examples",
+              to: "/docs/examples",
             },
           ],
         },
         {
           title: "Community",
-          items: [],
+          items: [
+            {
+              label: "GitHub",
+              href: "https://github.com/zkgenomics",
+            },
+            {
+              label: "Blog",
+              to: "/blog",
+            },
+          ],
+        },
+        {
+          title: "More",
+          items: [
+            {
+              label: "Main Website",
+              href: "https://zkgenomics.xyz",
+            },
+            {
+              label: "Privacy Policy",
+              href: "https://zkgenomics.xyz/privacy",
+            },
+          ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} ZKGenomics, Inc.`,
+      copyright: `Copyright © ${new Date().getFullYear()} ZKGenomics, Inc. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
