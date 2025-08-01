@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, JSX } from "react";
 import clsx from "clsx";
 import Link from "@docusaurus/Link";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
@@ -17,14 +17,12 @@ function HomepageHeader() {
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
         <div className={styles.buttons}>
-          {/* @ts-expect-error - Docusaurus Link component has React 19 type compatibility issues */}
           <Link
             className="button button--secondary button--lg"
             to="/docs/intro"
           >
             Get Started
           </Link>
-          {/* @ts-expect-error - Docusaurus Link component has React 19 type compatibility issues */}
           <Link
             className="button button--outline button--secondary button--lg"
             to="/docs/architecture" 
