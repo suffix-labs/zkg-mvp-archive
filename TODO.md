@@ -1,6 +1,10 @@
 
 # TODO 
 
+## Marketing Site
+
+- [ ] make it look less shitty 
+
 ## Mobile App
 - [ ] connection to backend
 - [ ] initial zeke persona
