@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import logoImage from '../assets/logo-tagline-transparent.png';
 ---
 
 <header class="bg-white shadow-sm border-b border-gray-200">
@@ -8,14 +6,8 @@ import logoImage from '../assets/logo-tagline-transparent.png';
         <div class="flex items-center justify-between">
             <!-- Logo/Brand -->
             <div class="flex items-center">
-                <a href="/">
-                    <Image 
-                        src={logoImage}
-                        alt="ZK Genomics" 
-                        width={180}
-                        height={44}
-                        class="hover:opacity-90 transition-opacity"
-                    />
+                <a href="/" class="text-2xl font-bold text-blue-900 hover:text-blue-800 transition-colors">
+                    ZKGenomics
                 </a>
             </div>
 
