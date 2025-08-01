@@ -35,7 +35,7 @@ jobs:
         uses: golangci/golangci-lint-action@v6
         with:
           version: latest
-          install-only: true
+          install-mode: binary
 
       - name: Install dependencies
         run: |
