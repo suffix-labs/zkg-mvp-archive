@@ -65,10 +65,8 @@ module.exports = [
     },
   },
   {
-    files: ['*.config.js', '*.config.ts'],
-    rules: {
-      '@typescript-eslint/no-require-imports': 'off',
-    },
+    files: ['*.config.js'],
+    ...js.configs.recommended,
   },
   {
     ignores: [
@@ -76,6 +74,7 @@ module.exports = [
       '.expo/**',
       'dist/**',
       'babel.config.js',
+      'eslint.config.js',
     ],
   },
 ];

@@ -1,9 +1,6 @@
 import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import type { HomeScreenNavigationProp } from '../../App';
 
 export function HomeScreen() {
-  const navigation = useNavigation<HomeScreenNavigationProp>();
 
   return (
     <SafeAreaView style={styles.container}>
