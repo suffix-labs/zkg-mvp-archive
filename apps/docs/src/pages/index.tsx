@@ -21,7 +21,14 @@ function HomepageHeader() {
             className="button button--secondary button--lg"
             to="/docs/intro"
           >
-            Learn More
+            Get Started
+          </Link>
+          <Link
+            className="button button--outline button--secondary button--lg"
+            to="/docs/architecture" 
+            style={{ marginLeft: '1rem' }}
+          >
+            View Architecture
           </Link>
         </div>
       </div>
@@ -33,8 +40,8 @@ export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
   return (
     <Layout
-      title={`Hello from ${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />"
+      title={`${siteConfig.title} Documentation`}
+      description="Privacy-preserving genomic data sharing with zero-knowledge proofs. Secure, private, and developer-friendly genomics platform."
     >
       <HomepageHeader />
     </Layout>

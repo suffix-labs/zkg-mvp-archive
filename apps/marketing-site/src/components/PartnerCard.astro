@@ -1,0 +1,17 @@
+---
+export interface Props {
+    name: string;
+    description: string;
+    svgComponent: any;
+}
+
+const { name, description, svgComponent: SvgComponent } = Astro.props;
+---
+
+<div class="card text-center group hover:shadow-xl transition-all duration-300">
+    <div class="h-16 w-auto flex items-center justify-center mb-4">
+        <SvgComponent class="h-full w-auto opacity-70 group-hover:opacity-100 transition-opacity" />
+    </div>
+    <h3 class="font-semibold text-slate-800 mb-2">{name}</h3>
+    <p class="text-sm text-slate-600">{description}</p>
+</div>

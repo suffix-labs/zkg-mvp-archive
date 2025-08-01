@@ -1,0 +1,27 @@
+---
+import { Icon } from 'astro-icon/components';
+
+export interface Props {
+    icon: string;
+    title: string;
+    description: string;
+    iconColorFrom: string;
+    iconColorTo: string;
+}
+
+const { 
+    icon, 
+    title, 
+    description, 
+    iconColorFrom, 
+    iconColorTo
+} = Astro.props;
+---
+
+<div class="text-center group">
+    <div class={`w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br ${iconColorFrom} ${iconColorTo} flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300`}>
+        <Icon name={icon} class="w-8 h-8" />
+    </div>
+    <h3 class="text-xl font-semibold mb-4">{title}</h3>
+    <p class="text-slate-600">{description}</p>
+</div>
