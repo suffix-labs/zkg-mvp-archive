@@ -6,6 +6,7 @@ import Button from "../components/Button.astro";
 import GersteinLabSvg from "../../public/gerstein-lab.svg";
 import OpenCuresSvg from "../../public/opencures.svg";
 import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
+import { Icon } from 'astro-icon/components';
 ---
 
 <Layout title="ZKGenomics - Take Back Control of Your Genetic Data">
@@ -46,9 +47,7 @@ import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 animate-fadeInUp" style="animation-delay: 0.3s;">
                                 <div class="text-center p-4 rounded-2xl bg-white/60 border border-white/40">
                                     <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                                        </svg>
+                                        <Icon name="lock" class="w-6 h-6" />
                                     </div>
                                     <h3 class="font-semibold text-slate-800 mb-1">Private by Design</h3>
                                     <p class="text-sm text-slate-600">Zero-knowledge proofs ensure your data stays yours</p>
@@ -56,9 +55,7 @@ import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
                                 
                                 <div class="text-center p-4 rounded-2xl bg-white/60 border border-white/40">
                                     <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center text-white">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                                        </svg>
+                                        <Icon name="lightbulb" class="w-6 h-6" />
                                     </div>
                                     <h3 class="font-semibold text-slate-800 mb-1">Advance Science</h3>
                                     <p class="text-sm text-slate-600">Contribute to breakthrough research discoveries</p>
@@ -66,9 +63,7 @@ import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
                                 
                                 <div class="text-center p-4 rounded-2xl bg-white/60 border border-white/40">
                                     <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                                        </svg>
+                                        <Icon name="lightning-bolt" class="w-6 h-6" />
                                     </div>
                                     <h3 class="font-semibold text-slate-800 mb-1">Own Your Data</h3>
                                     <p class="text-sm text-slate-600">Complete control over sharing and permissions</p>
@@ -79,9 +74,7 @@ import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
                             <div class="flex flex-col sm:flex-row gap-4 animate-fadeInUp" style="animation-delay: 0.4s;">
                                 <a href="/beta" class="btn btn-primary text-center">
                                     Join Beta Program
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                    </svg>
+                                    <Icon name="arrow-right" class="w-4 h-4" />
                                 </a>
                                 <a href="#how-it-works" class="btn btn-secondary text-center">
                                     Learn How It Works
@@ -127,9 +120,7 @@ import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div class="text-center group">
                         <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
-                            </svg>
+                            <Icon name="cloud-download" class="w-8 h-8" />
                         </div>
                         <h3 class="text-xl font-semibold mb-4">Upload Your Data</h3>
                         <p class="text-slate-600">Securely upload your genomic data files through our encrypted platform. Your data never leaves your control.</p>
@@ -137,9 +128,7 @@ import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
                     
                     <div class="text-center group">
                         <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
-                            </svg>
+                            <Icon name="shield-check" class="w-8 h-8" />
                         </div>
                         <h3 class="text-xl font-semibold mb-4">Generate Proofs</h3>
                         <p class="text-slate-600">Our ZK technology creates cryptographic proofs of your genomic insights without revealing the underlying data.</p>
@@ -147,9 +136,7 @@ import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
                     
                     <div class="text-center group">
                         <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                            </svg>
+                            <Icon name="users" class="w-8 h-8" />
                         </div>
                         <h3 class="text-xl font-semibold mb-4">Enable Research</h3>
                         <p class="text-slate-600">Researchers can use your proofs to advance science while your genetic information remains completely private.</p>
@@ -207,12 +194,11 @@ import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="/beta" class="btn bg-white text-blue-600 hover:bg-blue-50 shadow-lg">
                             Join Beta Program
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
+                            <Icon name="arrow-right" class="w-4 h-4" />
                         </a>
-                        <a href="mailto:info@zkgenomics.com" class="btn border-2 border-white/80 text-white bg-white/10 hover:bg-white hover:text-blue-600">
+                        <a href="mailto:info@zkgenomics.com" class="btn bg-white text-blue-600 hover:bg-blue-50 shadow-lg">
                             Contact Our Team
+                            <Icon name="arrow-right" class="w-4 h-4" />
                         </a>
                     </div>
                 </div>
