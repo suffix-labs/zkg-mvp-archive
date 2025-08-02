@@ -1,31 +1,22 @@
-# Build stage
-FROM node:20-alpine AS builder
+# Nix builder stage - uses exact same environment as development
+FROM nixos/nix:latest AS nix-builder
 
-WORKDIR /app
+# Copy flake files and source
+COPY flake.nix flake.lock ./
+COPY . /src
+WORKDIR /src
 
-# Enable corepack for pnpm
-RUN corepack enable
+# Enable experimental features for flakes
+RUN echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
 
-# Copy package manager files
-COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
-
-# Copy app-specific package.json
-COPY apps/web-app/package.json ./apps/web-app/
-
-# Install dependencies
-RUN pnpm install --frozen-lockfile
-
-# Copy source code
-COPY . .
-
-# Build the web app
-RUN pnpm --filter=zkgenomics-app build
+# Build using the same Nix environment as development
+RUN nix develop --command bash -c "pnpm install --frozen-lockfile && pnpm turbo build --filter=zkgenomics-app"
 
 # Production stage - serve with nginx
 FROM nginx:alpine
 
 # Copy built web app to nginx html directory
-COPY --from=builder /app/apps/web-app/dist /usr/share/nginx/html
+COPY --from=nix-builder /src/apps/web-app/dist /usr/share/nginx/html
 
 # Copy nginx config for SPA routing
 RUN echo 'server { \
