@@ -24,9 +24,9 @@ const (
 
 var (
 	// Regular expressions for validation
-	uuidRegex     = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
+	uuidRegex      = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
 	proofTypeRegex = regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
-	
+
 	// Valid proof types
 	validProofTypes = map[string]bool{
 		"chromosome": true,
@@ -186,18 +186,18 @@ func ValidateProofType(proofType string) error {
 	}
 
 	if len(proofType) > MaxProofTypeLength {
-		return errors.New(errors.ErrCodeInvalidFormat, 
+		return errors.New(errors.ErrCodeInvalidFormat,
 			fmt.Sprintf("proof_type too long (max %d characters)", MaxProofTypeLength)).WithField("proof_type")
 	}
 
 	proofType = strings.ToLower(strings.TrimSpace(proofType))
 	if !proofTypeRegex.MatchString(proofType) {
-		return errors.New(errors.ErrCodeInvalidFormat, 
+		return errors.New(errors.ErrCodeInvalidFormat,
 			"proof_type must contain only lowercase letters, numbers, and underscores").WithField("proof_type")
 	}
 
 	if !validProofTypes[proofType] {
-		return errors.New(errors.ErrCodeInvalidProofType, 
+		return errors.New(errors.ErrCodeInvalidProofType,
 			fmt.Sprintf("unsupported proof type: %s", proofType)).
 			WithField("proof_type").
 			WithDetails("supported types: chromosome, eye_color, brca1, herc2, dynamic")
@@ -209,12 +209,12 @@ func ValidateProofType(proofType string) error {
 // ValidateProofDataSize validates that proof data is within size limits
 func ValidateProofDataSize(field string, data []byte, minSize, maxSize int) error {
 	if len(data) < minSize {
-		return errors.New(errors.ErrCodeInvalidInput, 
+		return errors.New(errors.ErrCodeInvalidInput,
 			fmt.Sprintf("%s cannot be empty", field)).WithField(field)
 	}
 
 	if len(data) > maxSize {
-		return errors.New(errors.ErrCodeInvalidInput, 
+		return errors.New(errors.ErrCodeInvalidInput,
 			fmt.Sprintf("%s too large (max %d bytes, got %d bytes)", field, maxSize, len(data))).
 			WithField(field)
 	}
@@ -230,7 +230,7 @@ func ValidateQueryMode(mode string) error {
 
 	mode = strings.ToLower(strings.TrimSpace(mode))
 	if mode != "trait" && mode != "dynamic" {
-		return errors.New(errors.ErrCodeInvalidInput, 
+		return errors.New(errors.ErrCodeInvalidInput,
 			"query_mode must be 'trait' or 'dynamic'").WithField("query_mode")
 	}
 
@@ -251,7 +251,7 @@ func ValidateTraitType(trait string) error {
 
 	trait = strings.ToLower(strings.TrimSpace(trait))
 	if !validTraits[trait] {
-		return errors.New(errors.ErrCodeInvalidInput, 
+		return errors.New(errors.ErrCodeInvalidInput,
 			fmt.Sprintf("unsupported trait: %s", trait)).
 			WithField("trait").
 			WithDetails("supported traits: brca1, eye-color, herc2")
@@ -267,28 +267,28 @@ func ValidateGenomicPosition(position string) error {
 	}
 
 	position = strings.TrimSpace(position)
-	
+
 	// Accept formats like "Chr19:45411941" or "19:45411941" or "45411941"
 	parts := strings.Split(position, ":")
 	var posStr string
-	
+
 	if len(parts) == 1 {
 		posStr = parts[0]
 	} else if len(parts) == 2 {
 		chromosome := strings.ToLower(parts[0])
 		if !strings.HasPrefix(chromosome, "chr") && !isValidChromosome(chromosome) {
-			return errors.New(errors.ErrCodeInvalidFormat, 
+			return errors.New(errors.ErrCodeInvalidFormat,
 				"invalid chromosome format").WithField("position")
 		}
 		posStr = parts[1]
 	} else {
-		return errors.New(errors.ErrCodeInvalidFormat, 
+		return errors.New(errors.ErrCodeInvalidFormat,
 			"position format should be 'position' or 'chr:position'").WithField("position")
 	}
 
 	// Validate position is numeric
 	if !isNumeric(posStr) {
-		return errors.New(errors.ErrCodeInvalidFormat, 
+		return errors.New(errors.ErrCodeInvalidFormat,
 			"position must be numeric").WithField("position")
 	}
 
@@ -298,12 +298,12 @@ func ValidateGenomicPosition(position string) error {
 // ValidateNucleotide validates nucleotide sequences
 func ValidateNucleotide(field, nucleotide string) error {
 	if nucleotide == "" {
-		return errors.New(errors.ErrCodeMissingField, 
+		return errors.New(errors.ErrCodeMissingField,
 			fmt.Sprintf("%s is required", field)).WithField(field)
 	}
 
 	nucleotide = strings.ToUpper(strings.TrimSpace(nucleotide))
-	
+
 	// Check if all characters are valid nucleotides
 	validNucleotides := map[rune]bool{
 		'A': true, 'T': true, 'G': true, 'C': true,
@@ -312,14 +312,14 @@ func ValidateNucleotide(field, nucleotide string) error {
 
 	for _, char := range nucleotide {
 		if !validNucleotides[char] {
-			return errors.New(errors.ErrCodeInvalidFormat, 
+			return errors.New(errors.ErrCodeInvalidFormat,
 				fmt.Sprintf("%s contains invalid nucleotide: %c", field, char)).WithField(field)
 		}
 	}
 
 	// Reasonable length limit for nucleotide sequences
 	if len(nucleotide) > 1000 {
-		return errors.New(errors.ErrCodeInvalidFormat, 
+		return errors.New(errors.ErrCodeInvalidFormat,
 			fmt.Sprintf("%s too long (max 1000 characters)", field)).WithField(field)
 	}
 
@@ -369,16 +369,16 @@ func SanitizeInput(input string) string {
 // ValidateAndSanitize validates and sanitizes a string field
 func ValidateAndSanitize(field, value string, maxLength int) (string, error) {
 	sanitized := SanitizeInput(value)
-	
+
 	if sanitized == "" {
-		return "", errors.New(errors.ErrCodeMissingField, 
+		return "", errors.New(errors.ErrCodeMissingField,
 			fmt.Sprintf("%s is required", field)).WithField(field)
 	}
-	
+
 	if len(sanitized) > maxLength {
-		return "", errors.New(errors.ErrCodeInvalidFormat, 
+		return "", errors.New(errors.ErrCodeInvalidFormat,
 			fmt.Sprintf("%s too long (max %d characters)", field, maxLength)).WithField(field)
 	}
-	
+
 	return sanitized, nil
 }

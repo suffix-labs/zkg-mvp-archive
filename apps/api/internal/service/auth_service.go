@@ -27,8 +27,6 @@ type AuthService struct {
 	jwtExpiry time.Duration
 }
 
-
-
 // AuthParams for fx dependency injection
 type AuthParams struct {
 	fx.In

@@ -142,12 +142,12 @@ type UserServiceInterface interface {
 
 // UserStats represents user statistics
 type UserStats struct {
-	TotalProofs   int            `json:"total_proofs"`
-	TotalQueries  int            `json:"total_queries"`
-	ProofsByType  map[string]int `json:"proofs_by_type"`
+	TotalProofs     int            `json:"total_proofs"`
+	TotalQueries    int            `json:"total_queries"`
+	ProofsByType    map[string]int `json:"proofs_by_type"`
 	QueriesByStatus map[string]int `json:"queries_by_status"`
-	LastLoginAt   *string        `json:"last_login_at"`
-	CreatedAt     string         `json:"created_at"`
+	LastLoginAt     *string        `json:"last_login_at"`
+	CreatedAt       string         `json:"created_at"`
 }
 
 // HealthServiceInterface defines the interface for health check operations
@@ -164,11 +164,11 @@ type HealthServiceInterface interface {
 
 // HealthStatus represents the overall health of the system
 type HealthStatus struct {
-	Status      string                      `json:"status"` // "healthy", "degraded", "unhealthy"
-	Timestamp   string                      `json:"timestamp"`
-	Version     string                      `json:"version,omitempty"`
-	Uptime      string                      `json:"uptime,omitempty"`
-	Components  map[string]*ComponentStatus `json:"components"`
+	Status     string                      `json:"status"` // "healthy", "degraded", "unhealthy"
+	Timestamp  string                      `json:"timestamp"`
+	Version    string                      `json:"version,omitempty"`
+	Uptime     string                      `json:"uptime,omitempty"`
+	Components map[string]*ComponentStatus `json:"components"`
 }
 
 // ComponentStatus represents the status of a system component

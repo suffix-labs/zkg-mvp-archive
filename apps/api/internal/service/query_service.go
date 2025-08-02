@@ -207,16 +207,16 @@ func (s *QueryService) UpdateQueryWithError(ctx context.Context, queryID string,
 func (s *QueryService) sanitizeErrorMessage(errorMessage string) string {
 	// Map common technical errors to user-friendly messages
 	userFriendlyErrors := map[string]string{
-		"connection refused":          "Unable to connect to proof generation service. Please try again later.",
-		"timeout":                     "Query processing timed out. Please try again.",
-		"invalid request":             "Invalid query parameters. Please check your input and try again.",
-		"proof generation failed":     "Failed to generate proof for your query. Please try again.",
-		"authentication required":     "Authentication failed. Please log in again.",
-		"insufficient data":           "Insufficient data available for this query.",
-		"unsupported trait":           "The requested trait is not currently supported.",
-		"invalid position format":     "Invalid genomic position format. Please check your input.",
-		"file not found":              "Required data files are not available. Please contact support.",
-		"permission denied":           "You don't have permission to access this data.",
+		"connection refused":      "Unable to connect to proof generation service. Please try again later.",
+		"timeout":                 "Query processing timed out. Please try again.",
+		"invalid request":         "Invalid query parameters. Please check your input and try again.",
+		"proof generation failed": "Failed to generate proof for your query. Please try again.",
+		"authentication required": "Authentication failed. Please log in again.",
+		"insufficient data":       "Insufficient data available for this query.",
+		"unsupported trait":       "The requested trait is not currently supported.",
+		"invalid position format": "Invalid genomic position format. Please check your input.",
+		"file not found":          "Required data files are not available. Please contact support.",
+		"permission denied":       "You don't have permission to access this data.",
 	}
 
 	// Check if the error message contains any known patterns
@@ -232,10 +232,10 @@ func (s *QueryService) sanitizeErrorMessage(errorMessage string) string {
 
 // containsIgnoreCase checks if a string contains a substring (case-insensitive)
 func containsIgnoreCase(text, substr string) bool {
-	return len(text) >= len(substr) && 
-		(text == substr || 
-		 (len(text) > len(substr) && 
-		  (stringContains(strings.ToLower(text), strings.ToLower(substr)))))
+	return len(text) >= len(substr) &&
+		(text == substr ||
+			(len(text) > len(substr) &&
+				(stringContains(strings.ToLower(text), strings.ToLower(substr)))))
 }
 
 // Helper function for string contains check

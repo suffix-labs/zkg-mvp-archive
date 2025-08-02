@@ -53,7 +53,6 @@ func (c *ProofController) RegisterRoutes(router *gin.Engine) {
 	protected.DELETE("/proof/:id", c.DeleteProof)
 }
 
-
 // ProofUploadRequest represents the request structure for proof uploads
 type ProofUploadRequest struct {
 	ProofType string    `json:"proof_type" binding:"required"`
@@ -71,18 +70,18 @@ type ProofData struct {
 // Upload handles uploading a ZK proof for storage
 func (c *ProofController) Upload(ctx *gin.Context) {
 	c.log.Info("Received proof upload request")
-	
+
 	var req ProofUploadRequest
 	if err := ctx.ShouldBindJSON(&req); err != nil {
 		c.log.Error("Failed to bind JSON", "error", err)
 		response.Error(ctx, errors.Wrap(err, errors.ErrCodeInvalidInput, "invalid request format"))
 		return
 	}
-	
-	c.log.Info("Parsed upload request", "proofType", req.ProofType, 
+
+	c.log.Info("Parsed upload request", "proofType", req.ProofType,
 		"queryID", req.QueryID,
-		"proofSize", len(req.ProofData.Proof), 
-		"vkSize", len(req.ProofData.VerifyingKey), 
+		"proofSize", len(req.ProofData.Proof),
+		"vkSize", len(req.ProofData.VerifyingKey),
 		"witnessSize", len(req.ProofData.PublicWitness))
 
 	// Get user ID from context (set by auth middleware)
@@ -92,7 +91,7 @@ func (c *ProofController) Upload(ctx *gin.Context) {
 		response.Unauthorized(ctx, "Authentication required")
 		return
 	}
-	
+
 	// Convert to proofs.ProofData format
 	proofData := &proofs.ProofData{
 		Proof:         req.ProofData.Proof,
@@ -204,7 +203,7 @@ func (c *ProofController) GetUserProofs(ctx *gin.Context) {
 	}
 
 	c.log.Info("Retrieved user proofs successfully", "userID", userID, "count", len(proofs), "total", total)
-	
+
 	pagination := response.CalculatePagination(page, limit, total)
 	response.Paginated(ctx, "Proofs retrieved successfully", map[string]interface{}{
 		"proofs": proofs,
