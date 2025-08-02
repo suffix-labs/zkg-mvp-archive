@@ -38,14 +38,6 @@
             echo "Node.js version: $(node --version)"
             echo "pnpm version: $(pnpm --version)"
             echo "golangci-lint version: $(golangci-lint --version)"
-            echo ""
-            echo "Available commands:"
-            echo "  pnpm dev     - Start all applications in development"
-            echo "  pnpm build   - Build all packages"
-            echo "  pnpm test    - Run all tests"
-            echo "  pnpm lint    - Run linting"
-            echo "  pnpm format  - Format code"
-            echo ""
           '';
 
           # Environment variables
