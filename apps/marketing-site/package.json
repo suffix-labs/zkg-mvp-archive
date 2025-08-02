@@ -9,6 +9,7 @@
     "astro": "astro",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,astro,md}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,astro,md}\"",
+    "test": "echo 'No tests configured for marketing-site yet'",
     "type-check": "tsc"
   },
   "dependencies": {
