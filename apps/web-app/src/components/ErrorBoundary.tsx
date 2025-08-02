@@ -1,8 +1,14 @@
-import React from 'react';
-import type { ErrorBoundaryProps, ErrorBoundaryState } from './ErrorBoundary.types';
-import { DefaultErrorFallback } from './DefaultErrorFallback';
+import React from "react";
+import type {
+  ErrorBoundaryProps,
+  ErrorBoundaryState,
+} from "./ErrorBoundary.types";
+import { DefaultErrorFallback } from "./DefaultErrorFallback";
 
-export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
+export class ErrorBoundary extends React.Component<
+  ErrorBoundaryProps,
+  ErrorBoundaryState
+> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false };
@@ -13,7 +19,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error('ErrorBoundary caught an error:', error, errorInfo);
+    console.error("ErrorBoundary caught an error:", error, errorInfo);
   }
 
   render() {
@@ -25,4 +31,3 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     return this.props.children;
   }
 }
-

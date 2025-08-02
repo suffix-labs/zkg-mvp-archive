@@ -1,40 +1,48 @@
 ---
-import { Icon } from 'astro-icon/components';
+import { Icon } from "astro-icon/components";
 
 export interface Props {
-    icon: string;
-    title: string;
-    description: string;
-    iconColorFrom: string;
-    iconColorTo: string;
-    borderColor: string;
-    tags: string[];
-    tagColorBg: string;
-    tagColorText: string;
+  icon: string;
+  title: string;
+  description: string;
+  iconColorFrom: string;
+  iconColorTo: string;
+  borderColor: string;
+  tags: string[];
+  tagColorBg: string;
+  tagColorText: string;
 }
 
-const { 
-    icon, 
-    title, 
-    description, 
-    iconColorFrom, 
-    iconColorTo, 
-    borderColor,
-    tags,
-    tagColorBg,
-    tagColorText
+const {
+  icon,
+  title,
+  description,
+  iconColorFrom,
+  iconColorTo,
+  borderColor,
+  tags,
+  tagColorBg,
+  tagColorText,
 } = Astro.props;
 ---
 
 <div class="text-center group">
-    <div class={`w-20 h-20 mx-auto mb-6 rounded-3xl bg-gradient-to-br ${iconColorFrom} ${iconColorTo} flex items-center justify-center group-hover:scale-110 transition-all duration-300 border ${borderColor}`}>
-        <Icon name={icon} class="w-10 h-10" />
-    </div>
-    <h3 class="font-semibold text-slate-800 mb-3">{title}</h3>
-    <p class="text-sm text-slate-600 mb-4">{description}</p>
-    <div class="flex flex-wrap gap-1 justify-center">
-        {tags.map(tag => (
-            <span class={`px-2 py-1 ${tagColorBg} ${tagColorText} text-xs rounded-full`}>{tag}</span>
-        ))}
-    </div>
+  <div
+    class={`w-20 h-20 mx-auto mb-6 rounded-3xl bg-gradient-to-br ${iconColorFrom} ${iconColorTo} flex items-center justify-center group-hover:scale-110 transition-all duration-300 border ${borderColor}`}
+  >
+    <Icon name={icon} class="w-10 h-10" />
+  </div>
+  <h3 class="font-semibold text-slate-800 mb-3">{title}</h3>
+  <p class="text-sm text-slate-600 mb-4">{description}</p>
+  <div class="flex flex-wrap gap-1 justify-center">
+    {
+      tags.map((tag) => (
+        <span
+          class={`px-2 py-1 ${tagColorBg} ${tagColorText} text-xs rounded-full`}
+        >
+          {tag}
+        </span>
+      ))
+    }
+  </div>
 </div>

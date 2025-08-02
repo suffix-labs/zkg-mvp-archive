@@ -34,11 +34,28 @@ const config: Config = {
 
   // SEO and metadata
   customFields: {
-    description: "Privacy-preserving genomic data sharing with zero-knowledge proofs. Secure, private, and developer-friendly genomics platform.",
-    keywords: ["genomics", "privacy", "zero-knowledge", "blockchain", "genetics", "bioinformatics", "cryptography"],
+    description:
+      "Privacy-preserving genomic data sharing with zero-knowledge proofs. Secure, private, and developer-friendly genomics platform.",
+    keywords: [
+      "genomics",
+      "privacy",
+      "zero-knowledge",
+      "blockchain",
+      "genetics",
+      "bioinformatics",
+      "cryptography",
+    ],
     metadata: [
-      { name: "keywords", content: "genomics, privacy, zero-knowledge proofs, genetics, bioinformatics, cryptography, blockchain" },
-      { name: "description", content: "Privacy-preserving genomic data sharing with zero-knowledge proofs. Secure, private, and developer-friendly genomics platform." },
+      {
+        name: "keywords",
+        content:
+          "genomics, privacy, zero-knowledge proofs, genetics, bioinformatics, cryptography, blockchain",
+      },
+      {
+        name: "description",
+        content:
+          "Privacy-preserving genomic data sharing with zero-knowledge proofs. Secure, private, and developer-friendly genomics platform.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "ZKGenomics Documentation" },
     ],

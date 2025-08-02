@@ -15,38 +15,32 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
         with:
-          version: '10.12.4'
+          nix_path: nixpkgs=channel:nixos-unstable
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Cachix
+        uses: cachix/cachix-action@v14
         with:
-          node-version: '20'
-
-      - name: Setup Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: '1.24'
-          cache: true
+          name: zkgenomics
+          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
 
       - name: Install dependencies
         run: |
-          pnpm install --frozen-lockfile
-          go work sync
+          nix develop --command bash -c "pnpm install --frozen-lockfile && go work sync"
 
       - name: Type check
-        run: pnpm type-check
+        run: nix develop --command pnpm type-check
 
       - name: Lint
-        run: pnpm lint
+        run: nix develop --command pnpm lint
 
       - name: Format check
-        run: pnpm format --check
+        run: nix develop --command pnpm format:check
 
       - name: Test JavaScript/TypeScript
-        run: pnpm test
+        run: nix develop --command pnpm test:js
 
       - name: Test Go packages
-        run: go test ./... -v
+        run: nix develop --command pnpm test:go

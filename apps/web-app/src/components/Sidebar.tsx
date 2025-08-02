@@ -1,5 +1,5 @@
-import { NavLink } from 'react-router-dom';
-import { useAuth } from '../hooks/useAuth';
+import { NavLink } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 
 export const Sidebar: React.FC = () => {
   const { logout } = useAuth();
@@ -9,9 +9,9 @@ export const Sidebar: React.FC = () => {
   };
 
   const navItems = [
-    { path: '/dashboard', label: 'Home' },
-    { path: '/query', label: 'Query Dashboard' },
-    { path: '/become-provider', label: 'Provider Dashboard' },
+    { path: "/dashboard", label: "Home" },
+    { path: "/query", label: "Query Dashboard" },
+    { path: "/become-provider", label: "Provider Dashboard" },
   ];
 
   return (
@@ -24,7 +24,7 @@ export const Sidebar: React.FC = () => {
               to={item.path}
               className={({ isActive }) =>
                 `text-gray-700 hover:text-gray-900 px-4 py-2 text-sm ${
-                  isActive ? 'bg-gray-200 font-medium' : ''
+                  isActive ? "bg-gray-200 font-medium" : ""
                 }`
               }
             >
@@ -41,4 +41,4 @@ export const Sidebar: React.FC = () => {
       </div>
     </div>
   );
-}; 
+};

@@ -36,6 +36,7 @@ pnpm type-check
 ## Architecture Overview
 
 ### File Structure
+
 ```
 src/
 ├── assets/          # Static assets (images, etc.)
@@ -53,6 +54,7 @@ src/
 ```
 
 ### Key Features
+
 - **Responsive Design**: Mobile-first approach with container max-width of 1200px
 - **Partner Logos**: SVG imports displayed in partners section
 - **Custom Branding**: Primary brand colors defined in CSS variables
@@ -60,18 +62,21 @@ src/
 - **Beta Program**: Dedicated beta signup page
 
 ### Styling Approach
+
 - Uses Tailwind CSS 4.1+ with `@theme` directive for custom variables
 - Global CSS includes responsive typography, mobile touch improvements, and container utilities
 - Primary brand colors: `--color-primary-brand: #1b605e` and `--color-primary-background: #24464a`
 - Blue color scheme throughout UI (blue-900, blue-800, blue-600)
 
 ### Component Patterns
+
 - Astro components use frontmatter for imports and logic
 - React components specifically scoped to `**/react/*` directory pattern
 - Mobile-responsive navigation with JavaScript toggle functionality
 - Image optimization using Astro's Image component with explicit dimensions
 
 ### Content Strategy
+
 - Hero section focuses on genetic data privacy and control
 - Three key value propositions highlighted with bullet points
 - Partner showcase section with SVG logos (Gerstein Lab, OpenCures, Starknet Foundation)

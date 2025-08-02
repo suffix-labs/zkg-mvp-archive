@@ -3,57 +3,102 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer class="bg-slate-900 text-white">
-    <div class="container py-12">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <!-- Brand Section -->
-            <div class="md:col-span-2">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center text-white font-bold text-sm">
-                        ZK
-                    </div>
-                    <span class="text-xl font-bold">ZKGenomics</span>
-                </div>
-                <p class="text-slate-400 mb-4 max-w-md">
-                    The first platform enabling secure genomic research through zero-knowledge proofs. Your data, your control, unlimited possibilities.
-                </p>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600/20 border border-blue-400/30 text-sm text-blue-300">
-                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                    Beta Program Active
-                </div>
-            </div>
-            
-            <!-- Quick Links -->
-            <div>
-                <h3 class="font-semibold mb-4">Platform</h3>
-                <ul class="space-y-2 text-slate-400">
-                    <li><a href="#how-it-works" class="hover:text-white transition-colors">How it Works</a></li>
-                    <li><a href="#privacy" class="hover:text-white transition-colors">Privacy & Security</a></li>
-                    <li><a href="/beta" class="hover:text-white transition-colors">Join Beta</a></li>
-                    <li><a href="#partners" class="hover:text-white transition-colors">Research Partners</a></li>
-                </ul>
-            </div>
-            
-            <!-- Contact -->
-            <div>
-                <h3 class="font-semibold mb-4">Connect</h3>
-                <ul class="space-y-2 text-slate-400">
-                    <li><a href="mailto:info@zkgenomics.com" class="hover:text-white transition-colors">Contact Us</a></li>
-                    <li><a href="mailto:research@zkgenomics.com" class="hover:text-white transition-colors">Research Partnerships</a></li>
-                    <li><a href="mailto:support@zkgenomics.com" class="hover:text-white transition-colors">Support</a></li>
-                </ul>
-            </div>
+  <div class="container py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- Brand Section -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div
+            class="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center text-white font-bold text-sm"
+          >
+            ZK
+          </div>
+          <span class="text-xl font-bold">ZKGenomics</span>
         </div>
-        
-        <!-- Bottom Bar -->
-        <div class="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="text-slate-400 text-sm">
-                <p>&copy; {currentYear} ZKGenomics. All rights reserved.</p>
-            </div>
-            <div class="flex items-center gap-6 text-sm text-slate-400">
-                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
-                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
-                <a href="#" class="hover:text-white transition-colors">Data Guidelines</a>
-            </div>
+        <p class="text-slate-400 mb-4 max-w-md">
+          The first platform enabling secure genomic research through
+          zero-knowledge proofs. Your data, your control, unlimited
+          possibilities.
+        </p>
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600/20 border border-blue-400/30 text-sm text-blue-300"
+        >
+          <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+          Beta Program Active
         </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="font-semibold mb-4">Platform</h3>
+        <ul class="space-y-2 text-slate-400">
+          <li>
+            <a href="#how-it-works" class="hover:text-white transition-colors"
+              >How it Works</a
+            >
+          </li>
+          <li>
+            <a href="#privacy" class="hover:text-white transition-colors"
+              >Privacy & Security</a
+            >
+          </li>
+          <li>
+            <a href="/beta" class="hover:text-white transition-colors"
+              >Join Beta</a
+            >
+          </li>
+          <li>
+            <a href="#partners" class="hover:text-white transition-colors"
+              >Research Partners</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h3 class="font-semibold mb-4">Connect</h3>
+        <ul class="space-y-2 text-slate-400">
+          <li>
+            <a
+              href="mailto:info@zkgenomics.com"
+              class="hover:text-white transition-colors">Contact Us</a
+            >
+          </li>
+          <li>
+            <a
+              href="mailto:research@zkgenomics.com"
+              class="hover:text-white transition-colors"
+              >Research Partnerships</a
+            >
+          </li>
+          <li>
+            <a
+              href="mailto:support@zkgenomics.com"
+              class="hover:text-white transition-colors">Support</a
+            >
+          </li>
+        </ul>
+      </div>
     </div>
+
+    <!-- Bottom Bar -->
+    <div
+      class="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+    >
+      <div class="text-slate-400 text-sm">
+        <p>&copy; {currentYear} ZKGenomics. All rights reserved.</p>
+      </div>
+      <div class="flex items-center gap-6 text-sm text-slate-400">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a
+        >
+        <a href="#" class="hover:text-white transition-colors"
+          >Terms of Service</a
+        >
+        <a href="#" class="hover:text-white transition-colors"
+          >Data Guidelines</a
+        >
+      </div>
+    </div>
+  </div>
 </footer>

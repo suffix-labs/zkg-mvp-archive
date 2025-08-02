@@ -17,15 +17,15 @@ const (
 	ErrCodeInvalidProofType ErrorCode = "INVALID_PROOF_TYPE"
 
 	// Authentication/Authorization errors
-	ErrCodeUnauthorized    ErrorCode = "UNAUTHORIZED"
-	ErrCodeForbidden       ErrorCode = "FORBIDDEN"
-	ErrCodeInvalidToken    ErrorCode = "INVALID_TOKEN"
-	ErrCodeTokenExpired    ErrorCode = "TOKEN_EXPIRED"
+	ErrCodeUnauthorized ErrorCode = "UNAUTHORIZED"
+	ErrCodeForbidden    ErrorCode = "FORBIDDEN"
+	ErrCodeInvalidToken ErrorCode = "INVALID_TOKEN"
+	ErrCodeTokenExpired ErrorCode = "TOKEN_EXPIRED"
 
 	// Database errors
-	ErrCodeDatabaseError    ErrorCode = "DATABASE_ERROR"
-	ErrCodeNotFound         ErrorCode = "NOT_FOUND"
-	ErrCodeDuplicateEntry   ErrorCode = "DUPLICATE_ENTRY"
+	ErrCodeDatabaseError       ErrorCode = "DATABASE_ERROR"
+	ErrCodeNotFound            ErrorCode = "NOT_FOUND"
+	ErrCodeDuplicateEntry      ErrorCode = "DUPLICATE_ENTRY"
 	ErrCodeConstraintViolation ErrorCode = "CONSTRAINT_VIOLATION"
 
 	// Business logic errors
@@ -34,9 +34,9 @@ const (
 	ErrCodeInvalidProofData        ErrorCode = "INVALID_PROOF_DATA"
 
 	// System errors
-	ErrCodeInternalError    ErrorCode = "INTERNAL_ERROR"
+	ErrCodeInternalError      ErrorCode = "INTERNAL_ERROR"
 	ErrCodeServiceUnavailable ErrorCode = "SERVICE_UNAVAILABLE"
-	ErrCodeTimeout          ErrorCode = "TIMEOUT"
+	ErrCodeTimeout            ErrorCode = "TIMEOUT"
 )
 
 // APIError represents a structured API error
@@ -171,12 +171,12 @@ func errorCodeToHTTPStatus(code ErrorCode) int {
 
 // Common validation errors
 var (
-	ErrInvalidUserID    = New(ErrCodeInvalidInput, "invalid user ID format")
-	ErrInvalidProofID   = New(ErrCodeInvalidInput, "invalid proof ID format")
-	ErrEmptyProofType   = New(ErrCodeMissingField, "proof type is required")
-	ErrEmptyProofData   = New(ErrCodeMissingField, "proof data is required")
-	ErrProofNotFound    = New(ErrCodeNotFound, "proof not found")
-	ErrUserNotFound     = New(ErrCodeNotFound, "user not found")
-	ErrUnauthorized     = New(ErrCodeUnauthorized, "authentication required")
-	ErrForbidden        = New(ErrCodeForbidden, "insufficient permissions")
+	ErrInvalidUserID  = New(ErrCodeInvalidInput, "invalid user ID format")
+	ErrInvalidProofID = New(ErrCodeInvalidInput, "invalid proof ID format")
+	ErrEmptyProofType = New(ErrCodeMissingField, "proof type is required")
+	ErrEmptyProofData = New(ErrCodeMissingField, "proof data is required")
+	ErrProofNotFound  = New(ErrCodeNotFound, "proof not found")
+	ErrUserNotFound   = New(ErrCodeNotFound, "user not found")
+	ErrUnauthorized   = New(ErrCodeUnauthorized, "authentication required")
+	ErrForbidden      = New(ErrCodeForbidden, "insufficient permissions")
 )

@@ -11,6 +11,7 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "clean": "rm -rf dist",
+    "test": "echo 'No tests configured for shared-types yet'",
     "type-check": "tsc --noEmit"
   },
   "devDependencies": {

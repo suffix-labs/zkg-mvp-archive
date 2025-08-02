@@ -1,10 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
-import { authService } from '../services/auth';
-import type { User, LoginRequest, RegisterRequest } from '@zkgenomics/shared-types';
-import type { AuthContextType } from './AuthContext.types';
-import { AuthContext } from './createAuthContext';
+import React, { useState, useEffect } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { ReactNode } from "react";
+import { authService } from "../services/auth";
+import type {
+  User,
+  LoginRequest,
+  RegisterRequest,
+} from "@zkgenomics/shared-types";
+import type { AuthContextType } from "./AuthContext.types";
+import { AuthContext } from "./createAuthContext";
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -21,10 +25,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     onSuccess: (data) => {
       setUser(data.user);
       // Invalidate any cached queries that depend on auth state
-      queryClient.invalidateQueries({ queryKey: ['user'] });
+      queryClient.invalidateQueries({ queryKey: ["user"] });
     },
     onError: (error) => {
-      console.error('Login failed:', error);
+      console.error("Login failed:", error);
     },
   });
 
@@ -34,10 +38,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     onSuccess: (data) => {
       setUser(data.user);
       // Invalidate any cached queries that depend on auth state
-      queryClient.invalidateQueries({ queryKey: ['user'] });
+      queryClient.invalidateQueries({ queryKey: ["user"] });
     },
     onError: (error) => {
-      console.error('Registration failed:', error);
+      console.error("Registration failed:", error);
     },
   });
 
@@ -71,4 +75,4 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}; 
+};

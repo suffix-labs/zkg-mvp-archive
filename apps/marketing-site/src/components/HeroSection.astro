@@ -1,120 +1,176 @@
 ---
-import { Icon } from 'astro-icon/components';
-import FeatureCard from './FeatureCard.astro';
+import { Icon } from "astro-icon/components";
+import FeatureCard from "./FeatureCard.astro";
 ---
 
 <!-- Hero Section -->
 <section class="relative overflow-hidden">
-    <!-- Background Elements -->
-    <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-teal-50"></div>
-    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-blue-100/50 to-transparent"></div>
-    <div class="absolute -top-40 -right-40 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
-    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-teal-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float" style="animation-delay: 2s;"></div>
-    
-    <div class="relative section-padding">
-        <div class="container">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center min-h-[80vh]">
-                <!-- Main Content -->
-                <div class="space-y-8 lg:pr-8">
-                    <!-- Badge -->
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-blue-100 text-sm font-medium text-blue-700 animate-fadeInUp">
-                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                        Now in Beta • Join Early Access
-                    </div>
-                    
-                    <h1 class="animate-fadeInUp" style="animation-delay: 0.1s;">
-                        Your health data,
-                        <span class="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
-                            supercharged by AI
-                        </span>
-                    </h1>
-                    
-                    <p class="text-large text-slate-600 animate-fadeInUp" style="animation-delay: 0.2s;">
-                        Upload data from labs, wearables, and health devices to get personalized insights from Zeke, your AI health companion. Plus, contribute to breakthrough research while keeping your data completely private through zero-knowledge proofs.
-                    </p>
-                    
-                    <!-- Feature Grid -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 animate-fadeInUp" style="animation-delay: 0.3s;">
-                        <FeatureCard 
-                            icon="cpu"
-                            title="AI Health Insights"
-                            description="Zeke analyzes your data to provide personalized health recommendations"
-                            iconColorFrom="from-blue-500"
-                            iconColorTo="to-blue-600"
-                            className="p-4 rounded-2xl bg-white/60 border border-white/40"
-                        />
-                        
-                        <FeatureCard 
-                            icon="heart"
-                            title="All Your Health Data"
-                            description="Labs, wearables, genetic data - connect everything in one place"
-                            iconColorFrom="from-teal-500"
-                            iconColorTo="to-teal-600"
-                            className="p-4 rounded-2xl bg-white/60 border border-white/40"
-                        />
-                        
-                        <FeatureCard 
-                            icon="lock"
-                            title="Privacy First"
-                            description="Zero-knowledge proofs keep your data private while enabling research"
-                            iconColorFrom="from-purple-500"
-                            iconColorTo="to-purple-600"
-                            className="p-4 rounded-2xl bg-white/60 border border-white/40"
-                        />
-                    </div>
-                    
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-col sm:flex-row gap-4 animate-fadeInUp" style="animation-delay: 0.4s;">
-                        <a href="/beta" class="btn btn-primary text-center">
-                            Join Beta Program
-                            <Icon name="arrow-right" class="w-4 h-4" />
-                        </a>
-                        <a href="#how-it-works" class="btn btn-secondary text-center">
-                            Learn How It Works
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Zeke AI Section -->
-                <div class="flex items-center justify-center lg:justify-end animate-fadeInUp" style="animation-delay: 0.5s;">
-                    <div class="relative">
-                        <!-- Main Zeke Card -->
-                        <div class="relative z-10 w-full max-w-md">
-                            <div class="card p-8 transform hover:scale-105 transition-transform duration-300">
-                                <div class="text-center mb-4">
-                                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium mb-3">
-                                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                                        AI Powered
-                                    </div>
-                                    <h3 class="text-xl font-bold text-slate-800 mb-2">Meet Zeke</h3>
-                                    <p class="text-slate-600 text-sm">Your personal AI health data companion</p>
-                                </div>
-                                <img 
-                                    src="/zeke-2.png" 
-                                    alt="Zeke - Your AI health data companion" 
-                                    class="w-full h-auto"
-                                />
-                                <div class="mt-4 p-3 bg-slate-50 rounded-lg">
-                                    <p class="text-xs text-slate-600 italic">
-                                        "I analyze your health data from labs, wearables, and genetic tests to provide personalized insights and recommendations."
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Floating Health Data Elements -->
-                        <div class="absolute -top-4 -left-4 w-16 h-16 bg-blue-200 rounded-2xl opacity-60 animate-float flex items-center justify-center" style="animation-delay: 1s;">
-                            <Icon name="heart" class="w-6 h-6 text-blue-600" />
-                        </div>
-                        <div class="absolute -bottom-6 -right-6 w-14 h-14 bg-teal-200 rounded-xl opacity-60 animate-float flex items-center justify-center" style="animation-delay: 3s;">
-                            <Icon name="chart" class="w-5 h-5 text-teal-600" />
-                        </div>
-                        <div class="absolute top-1/2 -right-8 w-12 h-12 bg-purple-200 rounded-full opacity-60 animate-float flex items-center justify-center" style="animation-delay: 4s;">
-                            <Icon name="device-mobile" class="w-4 h-4 text-purple-600" />
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- Background Elements -->
+  <div
+    class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-teal-50"
+  >
+  </div>
+  <div
+    class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-blue-100/50 to-transparent"
+  >
+  </div>
+  <div
+    class="absolute -top-40 -right-40 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"
+  >
+  </div>
+  <div
+    class="absolute -bottom-40 -left-40 w-80 h-80 bg-teal-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"
+    style="animation-delay: 2s;"
+  >
+  </div>
+
+  <div class="relative section-padding">
+    <div class="container">
+      <div
+        class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center min-h-[80vh]"
+      >
+        <!-- Main Content -->
+        <div class="space-y-8 lg:pr-8">
+          <!-- Badge -->
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-blue-100 text-sm font-medium text-blue-700 animate-fadeInUp"
+          >
+            <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+            Now in Beta • Join Early Access
+          </div>
+
+          <h1 class="animate-fadeInUp" style="animation-delay: 0.1s;">
+            Your health data,
+            <span
+              class="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent"
+            >
+              supercharged by AI
+            </span>
+          </h1>
+
+          <p
+            class="text-large text-slate-600 animate-fadeInUp"
+            style="animation-delay: 0.2s;"
+          >
+            Upload data from labs, wearables, and health devices to get
+            personalized insights from Zeke, your AI health companion. Plus,
+            contribute to breakthrough research while keeping your data
+            completely private through zero-knowledge proofs.
+          </p>
+
+          <!-- Feature Grid -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-3 gap-6 animate-fadeInUp"
+            style="animation-delay: 0.3s;"
+          >
+            <FeatureCard
+              icon="cpu"
+              title="AI Health Insights"
+              description="Zeke analyzes your data to provide personalized health recommendations"
+              iconColorFrom="from-blue-500"
+              iconColorTo="to-blue-600"
+              className="p-4 rounded-2xl bg-white/60 border border-white/40"
+            />
+
+            <FeatureCard
+              icon="heart"
+              title="All Your Health Data"
+              description="Labs, wearables, genetic data - connect everything in one place"
+              iconColorFrom="from-teal-500"
+              iconColorTo="to-teal-600"
+              className="p-4 rounded-2xl bg-white/60 border border-white/40"
+            />
+
+            <FeatureCard
+              icon="lock"
+              title="Privacy First"
+              description="Zero-knowledge proofs keep your data private while enabling research"
+              iconColorFrom="from-purple-500"
+              iconColorTo="to-purple-600"
+              className="p-4 rounded-2xl bg-white/60 border border-white/40"
+            />
+          </div>
+
+          <!-- CTA Buttons -->
+          <div
+            class="flex flex-col sm:flex-row gap-4 animate-fadeInUp"
+            style="animation-delay: 0.4s;"
+          >
+            <a href="/beta" class="btn btn-primary text-center">
+              Join Beta Program
+              <Icon name="arrow-right" class="w-4 h-4" />
+            </a>
+            <a href="#how-it-works" class="btn btn-secondary text-center">
+              Learn How It Works
+            </a>
+          </div>
         </div>
+
+        <!-- Zeke AI Section -->
+        <div
+          class="flex items-center justify-center lg:justify-end animate-fadeInUp"
+          style="animation-delay: 0.5s;"
+        >
+          <div class="relative">
+            <!-- Main Zeke Card -->
+            <div class="relative z-10 w-full max-w-md">
+              <div
+                class="card p-8 transform hover:scale-105 transition-transform duration-300"
+              >
+                <div class="text-center mb-4">
+                  <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium mb-3"
+                  >
+                    <div
+                      class="w-2 h-2 bg-green-500 rounded-full animate-pulse"
+                    >
+                    </div>
+                    AI Powered
+                  </div>
+                  <h3 class="text-xl font-bold text-slate-800 mb-2">
+                    Meet Zeke
+                  </h3>
+                  <p class="text-slate-600 text-sm">
+                    Your personal AI health data companion
+                  </p>
+                </div>
+                <img
+                  src="/zeke-2.png"
+                  alt="Zeke - Your AI health data companion"
+                  class="w-full h-auto"
+                />
+                <div class="mt-4 p-3 bg-slate-50 rounded-lg">
+                  <p class="text-xs text-slate-600 italic">
+                    "I analyze your health data from labs, wearables, and
+                    genetic tests to provide personalized insights and
+                    recommendations."
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Health Data Elements -->
+            <div
+              class="absolute -top-4 -left-4 w-16 h-16 bg-blue-200 rounded-2xl opacity-60 animate-float flex items-center justify-center"
+              style="animation-delay: 1s;"
+            >
+              <Icon name="heart" class="w-6 h-6 text-blue-600" />
+            </div>
+            <div
+              class="absolute -bottom-6 -right-6 w-14 h-14 bg-teal-200 rounded-xl opacity-60 animate-float flex items-center justify-center"
+              style="animation-delay: 3s;"
+            >
+              <Icon name="chart" class="w-5 h-5 text-teal-600" />
+            </div>
+            <div
+              class="absolute top-1/2 -right-8 w-12 h-12 bg-purple-200 rounded-full opacity-60 animate-float flex items-center justify-center"
+              style="animation-delay: 4s;"
+            >
+              <Icon name="device-mobile" class="w-4 h-4 text-purple-600" />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 </section>

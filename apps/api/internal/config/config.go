@@ -66,28 +66,28 @@ func New() (*Config, error) {
 	v := viper.New()
 
 	// Set defaults
-		// Set environment-specific defaults
-		setDefaults(v)
+	// Set environment-specific defaults
+	setDefaults(v)
 
-		// Setup config sources
-		configErr := setupConfigSources(v)
+	// Setup config sources
+	configErr := setupConfigSources(v)
 
-		// Read the config
-		if err := v.ReadInConfig(); err != nil {
-			// It's okay if config file doesn't exist
-			if _, ok := err.(viper.ConfigFileNotFoundError); !ok {
-				return nil, fmt.Errorf("error reading config file: %w", err)
-			}
-			// Only log if it's not a file not found error
-			if configErr == nil {
-				log.Info("No config file found, using defaults and environment variables")
-			}
+	// Read the config
+	if err := v.ReadInConfig(); err != nil {
+		// It's okay if config file doesn't exist
+		if _, ok := err.(viper.ConfigFileNotFoundError); !ok {
+			return nil, fmt.Errorf("error reading config file: %w", err)
 		}
-
-		// Validate critical configuration in production
-		if err := validateProductionConfig(v); err != nil {
-			return nil, fmt.Errorf("production configuration validation failed: %w", err)
+		// Only log if it's not a file not found error
+		if configErr == nil {
+			log.Info("No config file found, using defaults and environment variables")
 		}
+	}
+
+	// Validate critical configuration in production
+	if err := validateProductionConfig(v); err != nil {
+		return nil, fmt.Errorf("production configuration validation failed: %w", err)
+	}
 
 	// Override with environment variables
 	v.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
@@ -131,7 +131,7 @@ func setDefaults(v *viper.Viper) {
 		v.SetDefault("database.pool_size", 10)
 		v.SetDefault("database.min_idle_conns", 5)
 	}
-	
+
 	v.SetDefault("database.max_retries", 3)
 	v.SetDefault("database.max_lifetime", 1*time.Hour)
 	v.SetDefault("database.idle_timeout", 10*time.Minute)

@@ -20,7 +20,7 @@
     },
     "test": {
       "dependsOn": ["^build"],
-      "outputs": ["coverage/**"]
+      "outputs": []
     },
     "lint": {
       "dependsOn": ["^build"]
@@ -29,6 +29,9 @@
       "dependsOn": ["^build"]
     },
     "format": {
+      "outputs": []
+    },
+    "format:check": {
       "outputs": []
     },
     "clean": {

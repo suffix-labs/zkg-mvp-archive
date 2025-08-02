@@ -164,7 +164,7 @@ func (c *QueryController) NewQuery(ctx *gin.Context) {
 	resp, err := http.Post("http://localhost:9000/query", "application/json", bytes.NewReader(requestBody))
 	if err != nil {
 		c.log.Error("❌ Failed to make request to CLI server", "error", err, "url", "http://localhost:9000/query")
-		
+
 		// Update query status to failed with user-friendly error
 		updateErr := c.queryService.UpdateQueryWithError(ctx, queryID, err.Error())
 		if updateErr != nil {
@@ -189,7 +189,7 @@ func (c *QueryController) NewQuery(ctx *gin.Context) {
 	responseBody, err := io.ReadAll(resp.Body)
 	if err != nil {
 		c.log.Error("❌ Failed to read response from CLI server", "error", err)
-		
+
 		// Update query status to failed
 		updateErr := c.queryService.UpdateQueryWithError(ctx, queryID, "Failed to read query response")
 		if updateErr != nil {

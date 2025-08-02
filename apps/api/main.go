@@ -38,7 +38,7 @@ func setupRouter(lifecycle fx.Lifecycle, authController *api.AuthController, pro
 	r.Use(func(c *gin.Context) {
 		origin := c.Request.Header.Get("Origin")
 		allowedOrigins := cfg.Server.AllowedOrigins
-		
+
 		// Handle wildcard for development
 		if allowedOrigins == "*" {
 			c.Writer.Header().Set("Access-Control-Allow-Origin", "*")
@@ -52,7 +52,7 @@ func setupRouter(lifecycle fx.Lifecycle, authController *api.AuthController, pro
 				}
 			}
 		}
-		
+
 		c.Writer.Header().Set("Access-Control-Allow-Credentials", "true")
 		c.Writer.Header().Set("Access-Control-Allow-Headers", "Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With")
 		c.Writer.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS, GET, PUT, DELETE")

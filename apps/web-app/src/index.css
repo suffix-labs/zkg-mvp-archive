@@ -1,16 +1,28 @@
 @import "tailwindcss";
 
 /* Additional global styles for ZKGenomics */
-html, body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+html,
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Roboto",
+    "Oxygen",
+    "Ubuntu",
+    "Cantarell",
+    "Fira Sans",
+    "Droid Sans",
+    "Helvetica Neue",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', Consolas, 'Ubuntu Mono', monospace;
+  font-family:
+    "JetBrains Mono", "Fira Code", "Monaco", Consolas, "Ubuntu Mono", monospace;
 }
 
 /* Custom scrollbar */

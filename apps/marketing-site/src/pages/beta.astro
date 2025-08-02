@@ -2,12 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { Icon } from 'astro-icon/components';
+import { Icon } from "astro-icon/components";
 ---
 
 <Layout title="Join the Beta - ZKGenomics">
   <Header />
-  
+
   <main class="bg-white text-gray-900 min-h-screen">
     <!-- Beta Signup Section -->
     <section class="py-16 md:py-24">
@@ -19,7 +19,8 @@ import { Icon } from 'astro-icon/components';
               Join the Beta
             </h1>
             <p class="text-xl text-gray-600">
-              Be among the first to experience the future of genetic data privacy and control.
+              Be among the first to experience the future of genetic data
+              privacy and control.
             </p>
           </div>
 
@@ -102,7 +103,8 @@ import { Icon } from 'astro-icon/components';
                   class="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                 />
                 <label for="newsletter" class="text-sm text-gray-600">
-                  I'd like to receive updates about ZKGenomics progress, research insights, and beta program announcements
+                  I'd like to receive updates about ZKGenomics progress,
+                  research insights, and beta program announcements
                 </label>
               </div>
 
@@ -122,10 +124,17 @@ import { Icon } from 'astro-icon/components';
                 <div class="flex items-center justify-center mb-4">
                   <Icon name="check" class="w-8 h-8 text-green-500" />
                 </div>
-                <h3 class="text-lg font-semibold text-green-900 mb-2">Thank you for joining!</h3>
-                <p class="text-green-700">We'll be in touch soon with beta access details.</p>
+                <h3 class="text-lg font-semibold text-green-900 mb-2">
+                  Thank you for joining!
+                </h3>
+                <p class="text-green-700">
+                  We'll be in touch soon with beta access details.
+                </p>
                 <div class="mt-6">
-                  <a href="/" class="bg-blue-900 hover:bg-blue-800 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                  <a
+                    href="/"
+                    class="bg-blue-900 hover:bg-blue-800 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+                  >
                     Back to Home
                   </a>
                 </div>
@@ -143,67 +152,66 @@ import { Icon } from 'astro-icon/components';
       if (import.meta.env.PUBLIC_API_URL) {
         return import.meta.env.PUBLIC_API_URL;
       }
-      return 'http://localhost:8080';
+      return "http://localhost:8080";
     };
 
     const API_CONFIG = {
       BASE_URL: getApiBaseUrl(),
       ENDPOINTS: {
-        BETA_SIGNUP: '/api/beta/signup',
+        BETA_SIGNUP: "/api/beta/signup",
       },
       HEADERS: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
     };
 
     // Form submission
-    const form = document.getElementById('beta-form');
-    const successMessage = document.getElementById('success-message');
-    
-    form?.addEventListener('submit', async (e) => {
+    const form = document.getElementById("beta-form");
+    const successMessage = document.getElementById("success-message");
+
+    form?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
-      
+
       // Prepare data for API
       const betaData = {
         name: data.name,
         email: data.email,
-        organization: data.organization || '',
+        organization: data.organization || "",
         interest: data.interest,
-        referral: data.referral || '',
-        newsletter: data.newsletter === 'on'
+        referral: data.referral || "",
+        newsletter: data.newsletter === "on",
       };
-      
+
       try {
         const url = `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.BETA_SIGNUP}`;
-        
+
         const response = await fetch(url, {
-          method: 'POST',
+          method: "POST",
           headers: API_CONFIG.HEADERS,
-          body: JSON.stringify(betaData)
+          body: JSON.stringify(betaData),
         });
-        
+
         if (!response.ok) {
           let errorMessage = `HTTP ${response.status}: ${response.statusText}`;
-          
+
           try {
             const errorData = await response.json();
             errorMessage = errorData.error || errorData.message || errorMessage;
           } catch {
             // Use default error message if JSON parsing fails
           }
-          
+
           throw new Error(errorMessage);
         }
-        
+
         // Success
-        form.style.display = 'none';
-        successMessage.classList.remove('hidden');
-        
+        form.style.display = "none";
+        successMessage.classList.remove("hidden");
       } catch (error) {
-        console.error('Error submitting form:', error);
-        alert('Error: ' + error.message);
+        console.error("Error submitting form:", error);
+        alert("Error: " + error.message);
       }
     });
   </script>

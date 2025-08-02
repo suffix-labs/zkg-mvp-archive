@@ -28,16 +28,56 @@ zkg-monorepo/
 
 ## 🚀 Quick Start
 
-### Prerequisites
+### Nix Development Environment (Recommended)
 
+This monorepo uses **Nix flakes** to provide a reproducible development environment with all required dependencies pre-installed.
+
+#### 1. Using Nix (Fastest Setup)
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd zkg-monorepo
+
+# Enter Nix development shell (installs all dependencies automatically)
+nix develop
+
+# Install JavaScript/TypeScript dependencies  
+pnpm install && go work sync
+
+# Start all applications
+pnpm dev
+```
+
+**What's included in the Nix environment:**
+- **Go 1.24.5** - Backend development
+- **Node.js 20.19.4** - Frontend development
+- **pnpm 10.12.4** - Package management
+- **golangci-lint** - Go linting
+- **Git, curl, jq** - Development utilities
+- **Docker & docker-compose** - Containerization
+
+#### 2. Optional: direnv Integration
+
+For automatic shell activation when entering the directory:
+```bash
+# Install direnv (if not already installed)
+# The .envrc file will automatically activate the Nix environment
+```
+
+### Alternative: Manual Installation
+
+If you prefer not to use Nix, install dependencies manually:
+
+#### Prerequisites
 - **Node.js**: ≥20.0.0
 - **pnpm**: ≥9.0.0 (currently using 10.12.4)
-- **Go**: 1.24.4
+- **Go**: 1.24.4+
+- **golangci-lint**: Latest stable version
 - **Docker**: Latest stable version
 - **PostgreSQL**: For API database (if running locally)
 
-### Installation
-
+#### Installation Steps
 1. Clone the repository:
 ```bash
 git clone <repository-url>
@@ -58,18 +98,26 @@ go work sync
 
 ### Available Scripts
 
-All scripts use Turborepo 2.5.5 for optimal caching and parallelization:
+All scripts use Turborepo 2.5.5 for optimal caching and parallelization. **Run these commands within the Nix environment** (`nix develop`) for best results:
 
 ```bash
-# Development
+# Development (in Nix environment)
+nix develop       # Enter reproducible development environment
 pnpm dev          # Start all applications in development mode
 pnpm build        # Build all applications and packages
 pnpm test         # Run tests across all packages
-pnpm lint         # Lint all code (ESLint 9.x + gofmt)
-pnpm format       # Format all code
+pnpm lint         # Lint all code (ESLint 9.x + golangci-lint)
+pnpm format       # Format all code (prettier + gofmt)
+pnpm format:check # Check code formatting (used in CI)
 pnpm type-check   # TypeScript type checking
 pnpm clean        # Clean all build artifacts
 ```
+
+**Benefits of Nix environment:**
+- ✅ **Reproducible builds** - Same environment locally and in CI
+- ✅ **No version conflicts** - Exact dependency versions guaranteed
+- ✅ **Fast setup** - Dependencies cached and shared across team
+- ✅ **CI/Local parity** - GitHub Actions uses identical environment
 
 **Note**: Turborepo intelligently handles mixed Go/JavaScript builds with proper dependency resolution and caching.
 
@@ -227,6 +275,33 @@ cd apps/api && docker build -t zkgenomics-api .
 
 **Note**: Centralized Docker configurations in `tools/docker/` are planned but not yet implemented.
 
+## 🚀 CI/CD with Nix
+
+### GitHub Actions Integration
+
+All CI/CD workflows use the same Nix environment as local development:
+
+```yaml
+# .github/workflows/pr-checks.yml
+- name: Install Nix
+  uses: cachix/install-nix-action@v31
+- name: Setup Cachix
+  uses: cachix/cachix-action@v14
+  with:
+    name: zkgenomics
+    authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+```
+
+**Benefits:**
+- ✅ **Reproducible CI** - Exact same environment as local development
+- ✅ **Fast builds** - Binary caching with Cachix (zkgenomics.cachix.org)
+- ✅ **Simplified workflows** - Single Nix setup replaces multiple tool installations
+- ✅ **No tool version drift** - CI always uses exact versions from flake.nix
+
+### Deployment Workflows
+
+All deployment workflows (API, web app, docs, marketing site) use Nix for consistent builds across environments.
+
 ## 🔧 Configuration
 
 ### Environment Variables
@@ -266,18 +341,38 @@ Shared Go libraries used across applications:
 
 ## 🤝 Contributing
 
-1. Create a feature branch from `main`
-2. Make your changes
-3. Run tests: `pnpm test`
-4. Run linting: `pnpm lint`
-5. Build to ensure no breakages: `pnpm build`
-6. Submit a pull request
+### Development Workflow (Nix-based)
 
-### Code Style
-- **JavaScript/TypeScript**: ESLint 9.x + TypeScript-ESLint 8.x (Prettier configuration available)
-- **Go**: `gofmt` (automatic formatting) + standard Go conventions
+1. **Setup environment**: `nix develop` (or use direnv for automatic activation)
+2. **Create a feature branch** from `main`
+3. **Install dependencies**: `pnpm install && go work sync`
+4. **Make your changes**
+5. **Run quality checks**:
+   ```bash
+   pnpm lint          # Lint all code
+   pnpm format:check  # Check code formatting
+   pnpm type-check    # TypeScript type checking
+   pnpm test          # Run all tests
+   pnpm build         # Build to ensure no breakages
+   ```
+6. **Submit a pull request**
+
+**Benefits of Nix workflow:**
+- ✅ Same environment as CI - no "works on my machine" issues
+- ✅ All required tools automatically available
+- ✅ Reproducible builds and consistent formatting
+
+### Code Style & Quality
+
+All code formatting and linting is enforced via CI:
+
+- **JavaScript/TypeScript**: ESLint 9.x + TypeScript-ESLint 8.x + Prettier 3.3.3
+- **Go**: golangci-lint + gofmt (automatic formatting)
+- **Astro**: Prettier with astro plugin
+- **Markdown/MDX**: Prettier formatting
 - **Commit messages**: Conventional Commits format recommended
-- **Linting**: Run `pnpm lint` for comprehensive linting across all projects
+
+**Important**: CI will fail if code is not properly formatted. Run `pnpm format` to fix formatting issues.
 
 ## 📚 Additional Resources
 

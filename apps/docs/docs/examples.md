@@ -9,6 +9,7 @@ sidebar_position: 3
 **The Problem:** A researcher wants to study how the APOE4 gene variant affects cognitive decline, but participants are reluctant to share full genomic data due to privacy concerns about insurance discrimination.
 
 ### Traditional Approach Issues:
+
 - Participants must share complete genetic files
 - Risk of data breaches exposing entire genome
 - Insurance/employment discrimination fears
