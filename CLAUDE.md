@@ -113,27 +113,37 @@ zkg-monorepo/
 
 ## Technology Stack Summary
 
+### Development Environment
+- **Nix Flakes**: Reproducible development environment with all dependencies
+- **Go 1.24.5**: Backend development (managed by Nix)
+- **Node.js 20.19.4**: Frontend development (managed by Nix)
+- **pnpm 10.12.4**: Package management (managed by Nix)
+- **golangci-lint**: Go linting (managed by Nix)
+- **Docker & docker-compose**: Containerization (managed by Nix)
+
 ### Frontend Applications
 - **Web App**: React 19 + Vite 6.x + TypeScript 5.8 + Tailwind CSS 4.x
 - **Marketing Site**: Astro 5.x + React 19 + Tailwind CSS 4.x
 - **Documentation**: Docusaurus 3.8 + React 19 + TypeScript 5.6
 
 ### Backend Services
-- **API**: Go 1.24.4 + Database integration + RESTful endpoints
-- **CLI**: Go 1.24.4 + Command-line interface + Configuration management
+- **API**: Go 1.24.5 + Database integration + RESTful endpoints
+- **CLI**: Go 1.24.5 + Command-line interface + Configuration management
 
 ### Shared Libraries & Packages
-- **ZK Proofs**: Go 1.24.4 + Consensys Gnark + VCF processing
+- **ZK Proofs**: Go 1.24.5 + Consensys Gnark + VCF processing
 - **Shared Types**: TypeScript 5.6 + React 19 peer dependencies
-- **Auth Library**: Go 1.24.4 + Authentication utilities
-- **Database Library**: Go 1.24.4 + Migration system + Seeders
-- **Config Library**: Go 1.24.4 + Configuration management
+- **Auth Library**: Go 1.24.5 + Authentication utilities
+- **Database Library**: Go 1.24.5 + Migration system + Seeders
+- **Config Library**: Go 1.24.5 + Configuration management
 
 ### Development Tools
+- **Environment Management**: Nix flakes with reproducible shell
 - **Package Management**: pnpm 10.12.4 (JS/TS), Go workspaces (Go)
 - **Build System**: Turborepo 2.5.5 with comprehensive task configuration
-- **Linting & Formatting**: ESLint 9.x, TypeScript-ESLint 8.x, gofmt
+- **Linting & Formatting**: ESLint 9.x, TypeScript-ESLint 8.x, Prettier 3.3.3, golangci-lint
 - **Type Checking**: TypeScript 5.6+ across all JS/TS projects
+- **CI/CD**: GitHub Actions with Nix + Cachix binary caching
 
 ## Development Environment
 
