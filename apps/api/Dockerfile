@@ -1,26 +1,22 @@
-# Build stage
-FROM golang:1.24-alpine AS builder
+# Nix builder stage - uses exact same environment as development
+FROM nixos/nix:latest AS nix-builder
 
-WORKDIR /app
+# Copy flake files and source
+COPY flake.nix flake.lock ./
+COPY . /src
+WORKDIR /src
 
-# Install required dependencies
-RUN apk add --no-cache git
+# Enable experimental features for flakes
+RUN echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
 
-# Copy go mod and sum files
-COPY go.mod go.sum ./
+# Build in development environment to ensure exact same tools
+RUN nix develop --command bash -c "cd apps/api && go build -o bin/api main.go"
 
-# Download dependencies
-RUN go mod download
+# Copy binary and calculate runtime dependencies
+RUN mkdir -p /tmp/nix-closure
+RUN cp /src/apps/api/bin/api /tmp/nix-closure/
 
-# Copy source code
-COPY . .
-
-# Build the application with verbose output
-RUN CGO_ENABLED=0 GOOS=linux go build -v -a -installsuffix cgo -o main .
-RUN ls -la
-RUN chmod +x main
-
-# Final stage
+# Production stage - minimal runtime
 FROM alpine:3.18
 
 WORKDIR /app
@@ -28,9 +24,9 @@ WORKDIR /app
 # Add necessary runtime packages
 RUN apk add --no-cache ca-certificates tzdata
 
-# Copy the binary from the builder stage
-COPY --from=builder /app/main /app/main
-RUN ls -la /app && chmod +x /app/main
+# Copy the binary from the nix builder stage
+COPY --from=nix-builder /tmp/nix-closure/api /app/api
+RUN chmod +x /app/api
 
-# Run the application with full path
-CMD ["/app/main"]
+# Run the application
+CMD ["/app/api"]
