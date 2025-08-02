@@ -1,79 +1,83 @@
 ---
-import { Icon } from 'astro-icon/components';
-import HealthDataCard from './HealthDataCard.astro';
+import { Icon } from "astro-icon/components";
+import HealthDataCard from "./HealthDataCard.astro";
 ---
 
 <!-- Health Data Sources Section -->
 <section class="section-padding bg-white">
-    <div class="container">
-        <div class="text-center mb-16">
-            <h2 class="mb-6">Connect All Your Health Data</h2>
-            <p class="text-large text-slate-600 max-w-3xl mx-auto">
-                From lab results to wearable data, Zeke helps you make sense of your complete health picture. Upload data from any source and get AI-powered insights.
-            </p>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <!-- Lab Data -->
-            <HealthDataCard 
-                icon="chart"
-                title="Lab Results"
-                description="Blood panels, biomarkers, hormone levels, and comprehensive lab work"
-                iconColorFrom="from-red-100"
-                iconColorTo="to-red-200"
-                borderColor="border-red-200"
-                tags={["Blood work", "Hormones", "Biomarkers"]}
-                tagColorBg="bg-red-50"
-                tagColorText="text-red-600"
-            />
-            
-            <!-- Wearables -->
-            <HealthDataCard 
-                icon="heart"
-                title="Wearable Devices"
-                description="Heart rate, sleep, activity, and recovery data from your favorite devices"
-                iconColorFrom="from-blue-100"
-                iconColorTo="to-blue-200"
-                borderColor="border-blue-200"
-                tags={["Whoop", "Oura Ring", "Apple Watch"]}
-                tagColorBg="bg-blue-50"
-                tagColorText="text-blue-600"
-            />
-            
-            <!-- Genetic Data -->
-            <HealthDataCard 
-                icon="cpu"
-                title="Genetic Data"
-                description="Raw genetic data, polygenic scores, and genomic insights"
-                iconColorFrom="from-green-100"
-                iconColorTo="to-green-200"
-                borderColor="border-green-200"
-                tags={["23andMe", "AncestryDNA", "Raw data"]}
-                tagColorBg="bg-green-50"
-                tagColorText="text-green-600"
-            />
-            
-            <!-- Custom Data -->
-            <HealthDataCard 
-                icon="device-mobile"
-                title="Custom Tracking"
-                description="Symptoms, medications, lifestyle factors, and personal metrics"
-                iconColorFrom="from-purple-100"
-                iconColorTo="to-purple-200"
-                borderColor="border-purple-200"
-                tags={["Symptoms", "Medications", "Lifestyle"]}
-                tagColorBg="bg-purple-50"
-                tagColorText="text-purple-600"
-            />
-        </div>
-        
-        <!-- CTA -->
-        <div class="text-center mt-12">
-            <p class="text-slate-600 mb-6">Ready to connect your health data and meet Zeke?</p>
-            <a href="/beta" class="btn btn-primary">
-                Start Your Health Journey
-                <Icon name="arrow-right" class="w-4 h-4" />
-            </a>
-        </div>
+  <div class="container">
+    <div class="text-center mb-16">
+      <h2 class="mb-6">Connect All Your Health Data</h2>
+      <p class="text-large text-slate-600 max-w-3xl mx-auto">
+        From lab results to wearable data, Zeke helps you make sense of your
+        complete health picture. Upload data from any source and get AI-powered
+        insights.
+      </p>
     </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Lab Data -->
+      <HealthDataCard
+        icon="chart"
+        title="Lab Results"
+        description="Blood panels, biomarkers, hormone levels, and comprehensive lab work"
+        iconColorFrom="from-red-100"
+        iconColorTo="to-red-200"
+        borderColor="border-red-200"
+        tags={["Blood work", "Hormones", "Biomarkers"]}
+        tagColorBg="bg-red-50"
+        tagColorText="text-red-600"
+      />
+
+      <!-- Wearables -->
+      <HealthDataCard
+        icon="heart"
+        title="Wearable Devices"
+        description="Heart rate, sleep, activity, and recovery data from your favorite devices"
+        iconColorFrom="from-blue-100"
+        iconColorTo="to-blue-200"
+        borderColor="border-blue-200"
+        tags={["Whoop", "Oura Ring", "Apple Watch"]}
+        tagColorBg="bg-blue-50"
+        tagColorText="text-blue-600"
+      />
+
+      <!-- Genetic Data -->
+      <HealthDataCard
+        icon="cpu"
+        title="Genetic Data"
+        description="Raw genetic data, polygenic scores, and genomic insights"
+        iconColorFrom="from-green-100"
+        iconColorTo="to-green-200"
+        borderColor="border-green-200"
+        tags={["23andMe", "AncestryDNA", "Raw data"]}
+        tagColorBg="bg-green-50"
+        tagColorText="text-green-600"
+      />
+
+      <!-- Custom Data -->
+      <HealthDataCard
+        icon="device-mobile"
+        title="Custom Tracking"
+        description="Symptoms, medications, lifestyle factors, and personal metrics"
+        iconColorFrom="from-purple-100"
+        iconColorTo="to-purple-200"
+        borderColor="border-purple-200"
+        tags={["Symptoms", "Medications", "Lifestyle"]}
+        tagColorBg="bg-purple-50"
+        tagColorText="text-purple-600"
+      />
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-12">
+      <p class="text-slate-600 mb-6">
+        Ready to connect your health data and meet Zeke?
+      </p>
+      <a href="/beta" class="btn btn-primary">
+        Start Your Health Journey
+        <Icon name="arrow-right" class="w-4 h-4" />
+      </a>
+    </div>
+  </div>
 </section>

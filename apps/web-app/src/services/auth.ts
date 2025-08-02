@@ -1,4 +1,4 @@
-import { apiRequest, API_CONFIG } from '../utils/api';
+import { apiRequest, API_CONFIG } from "../utils/api";
 import type {
   LoginRequest,
   RegisterRequest,
@@ -6,8 +6,8 @@ import type {
   AuthResponse,
   LoginResponse,
   RegisterResponse,
-  AuthError
-} from '@zkgenomics/shared-types';
+  AuthError,
+} from "@zkgenomics/shared-types";
 
 // Re-export types for consumers
 export type {
@@ -16,8 +16,8 @@ export type {
   User,
   AuthResponse,
   LoginResponse,
-  RegisterResponse,  
-  AuthError
+  RegisterResponse,
+  AuthError,
 };
 
 // Authentication service class
@@ -34,14 +34,14 @@ export class AuthService {
   async login(credentials: LoginRequest): Promise<LoginResponse> {
     try {
       const data = await apiRequest<LoginResponse>(API_CONFIG.ENDPOINTS.LOGIN, {
-        method: 'POST',
+        method: "POST",
         body: JSON.stringify(credentials),
       });
-      
+
       // Store token in localStorage for persistence
       if (data.token) {
-        localStorage.setItem('auth_token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
+        localStorage.setItem("auth_token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
       }
 
       return data;
@@ -49,7 +49,7 @@ export class AuthService {
       if (error instanceof Error) {
         throw error;
       }
-      throw new Error('Network error occurred during authentication');
+      throw new Error("Network error occurred during authentication");
     }
   }
 
@@ -60,15 +60,18 @@ export class AuthService {
    */
   async register(userData: RegisterRequest): Promise<RegisterResponse> {
     try {
-      const data = await apiRequest<RegisterResponse>(API_CONFIG.ENDPOINTS.REGISTER, {
-        method: 'POST',
-        body: JSON.stringify(userData),
-      });
-      
+      const data = await apiRequest<RegisterResponse>(
+        API_CONFIG.ENDPOINTS.REGISTER,
+        {
+          method: "POST",
+          body: JSON.stringify(userData),
+        },
+      );
+
       // Store token in localStorage for persistence (auto-login after registration)
       if (data.token) {
-        localStorage.setItem('auth_token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
+        localStorage.setItem("auth_token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
       }
 
       return data;
@@ -76,7 +79,7 @@ export class AuthService {
       if (error instanceof Error) {
         throw error;
       }
-      throw new Error('Network error occurred during registration');
+      throw new Error("Network error occurred during registration");
     }
   }
 
@@ -85,8 +88,8 @@ export class AuthService {
    * @returns JWT token or null if not found
    */
   getToken(): string | null {
-    if (typeof window === 'undefined') return null;
-    return localStorage.getItem('auth_token');
+    if (typeof window === "undefined") return null;
+    return localStorage.getItem("auth_token");
   }
 
   /**
@@ -94,10 +97,10 @@ export class AuthService {
    * @returns User object or null if not found
    */
   getUser(): User | null {
-    if (typeof window === 'undefined') return null;
-    const userStr = localStorage.getItem('user');
+    if (typeof window === "undefined") return null;
+    const userStr = localStorage.getItem("user");
     if (!userStr) return null;
-    
+
     try {
       return JSON.parse(userStr);
     } catch {
@@ -117,9 +120,9 @@ export class AuthService {
    * Logout user by clearing stored data
    */
   logout(): void {
-    if (typeof window === 'undefined') return;
-    localStorage.removeItem('auth_token');
-    localStorage.removeItem('user');
+    if (typeof window === "undefined") return;
+    localStorage.removeItem("auth_token");
+    localStorage.removeItem("user");
   }
 
   /**
@@ -133,4 +136,4 @@ export class AuthService {
 }
 
 // Export singleton instance
-export const authService = new AuthService(); 
+export const authService = new AuthService();

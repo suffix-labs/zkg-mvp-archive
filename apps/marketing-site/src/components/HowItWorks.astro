@@ -1,49 +1,51 @@
 ---
-import StepCard from './StepCard.astro';
+import StepCard from "./StepCard.astro";
 ---
 
 <!-- How It Works Section -->
 <section id="how-it-works" class="section-padding bg-slate-50">
-    <div class="container">
-        <div class="text-center mb-16">
-            <h2 class="mb-6">How ZKGenomics Works</h2>
-            <p class="text-large text-slate-600 max-w-3xl mx-auto">
-                Upload your health data, get personalized insights from Zeke, and contribute to groundbreaking research - all while maintaining complete privacy through zero-knowledge proofs.
-            </p>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <StepCard 
-                icon="cloud-download"
-                title="1. Upload Data"
-                description="Connect labs, wearables, genetic data - everything goes into your secure, private health vault."
-                iconColorFrom="from-blue-500"
-                iconColorTo="to-blue-600"
-            />
-            
-            <StepCard 
-                icon="cpu"
-                title="2. Meet Zeke"
-                description="Your AI companion analyzes patterns across all your health data to provide personalized insights and recommendations."
-                iconColorFrom="from-green-500"
-                iconColorTo="to-green-600"
-            />
-            
-            <StepCard 
-                icon="shield-check"
-                title="3. Generate Proofs"
-                description="Zero-knowledge proofs create cryptographic evidence of your health insights without revealing your raw data."
-                iconColorFrom="from-teal-500"
-                iconColorTo="to-teal-600"
-            />
-            
-            <StepCard 
-                icon="users"
-                title="4. Advance Science"
-                description="Researchers use your proofs to make breakthroughs while your personal health data stays completely private."
-                iconColorFrom="from-purple-500"
-                iconColorTo="to-purple-600"
-            />
-        </div>
+  <div class="container">
+    <div class="text-center mb-16">
+      <h2 class="mb-6">How ZKGenomics Works</h2>
+      <p class="text-large text-slate-600 max-w-3xl mx-auto">
+        Upload your health data, get personalized insights from Zeke, and
+        contribute to groundbreaking research - all while maintaining complete
+        privacy through zero-knowledge proofs.
+      </p>
     </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <StepCard
+        icon="cloud-download"
+        title="1. Upload Data"
+        description="Connect labs, wearables, genetic data - everything goes into your secure, private health vault."
+        iconColorFrom="from-blue-500"
+        iconColorTo="to-blue-600"
+      />
+
+      <StepCard
+        icon="cpu"
+        title="2. Meet Zeke"
+        description="Your AI companion analyzes patterns across all your health data to provide personalized insights and recommendations."
+        iconColorFrom="from-green-500"
+        iconColorTo="to-green-600"
+      />
+
+      <StepCard
+        icon="shield-check"
+        title="3. Generate Proofs"
+        description="Zero-knowledge proofs create cryptographic evidence of your health insights without revealing your raw data."
+        iconColorFrom="from-teal-500"
+        iconColorTo="to-teal-600"
+      />
+
+      <StepCard
+        icon="users"
+        title="4. Advance Science"
+        description="Researchers use your proofs to make breakthroughs while your personal health data stays completely private."
+        iconColorFrom="from-purple-500"
+        iconColorTo="to-purple-600"
+      />
+    </div>
+  </div>
 </section>

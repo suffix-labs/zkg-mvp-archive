@@ -25,8 +25,8 @@ function HomepageHeader() {
           </Link>
           <Link
             className="button button--outline button--secondary button--lg"
-            to="/docs/architecture" 
-            style={{ marginLeft: '1rem' }}
+            to="/docs/architecture"
+            style={{ marginLeft: "1rem" }}
           >
             View Architecture
           </Link>

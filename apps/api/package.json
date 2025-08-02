@@ -9,7 +9,8 @@
     "test": "go test ./...",
     "clean": "rm -rf bin/",
     "lint": "golangci-lint run",
-    "format": "gofmt -w ."
+    "format": "gofmt -w .",
+    "format:check": "! gofmt -d . | grep -q ."
   },
   "keywords": [
     "zkgenomics",

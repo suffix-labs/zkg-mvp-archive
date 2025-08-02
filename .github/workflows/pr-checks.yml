@@ -37,7 +37,7 @@ jobs:
         run: nix develop --command pnpm lint
 
       - name: Format check
-        run: nix develop --command pnpm format --check
+        run: nix develop --command pnpm format:check
 
       - name: Test JavaScript/TypeScript
         run: nix develop --command pnpm test

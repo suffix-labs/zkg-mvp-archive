@@ -1,31 +1,33 @@
 ---
-import { Icon } from 'astro-icon/components';
+import { Icon } from "astro-icon/components";
 
 export interface Props {
-    icon: string;
-    title: string;
-    description: string;
-    iconColorFrom: string;
-    iconColorTo: string;
-    iconSize?: string;
-    className?: string;
+  icon: string;
+  title: string;
+  description: string;
+  iconColorFrom: string;
+  iconColorTo: string;
+  iconSize?: string;
+  className?: string;
 }
 
-const { 
-    icon, 
-    title, 
-    description, 
-    iconColorFrom, 
-    iconColorTo, 
-    iconSize = "w-6 h-6",
-    className = ""
+const {
+  icon,
+  title,
+  description,
+  iconColorFrom,
+  iconColorTo,
+  iconSize = "w-6 h-6",
+  className = "",
 } = Astro.props;
 ---
 
 <div class={`text-center group ${className}`}>
-    <div class={`w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br ${iconColorFrom} ${iconColorTo} flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300`}>
-        <Icon name={icon} class={iconSize} />
-    </div>
-    <h3 class="font-semibold text-slate-800 mb-1">{title}</h3>
-    <p class="text-sm text-slate-600">{description}</p>
+  <div
+    class={`w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br ${iconColorFrom} ${iconColorTo} flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300`}
+  >
+    <Icon name={icon} class={iconSize} />
+  </div>
+  <h3 class="font-semibold text-slate-800 mb-1">{title}</h3>
+  <p class="text-sm text-slate-600">{description}</p>
 </div>
