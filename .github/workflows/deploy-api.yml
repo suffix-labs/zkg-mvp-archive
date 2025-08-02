@@ -36,7 +36,7 @@ jobs:
         run: |
           nix develop --command bash -c "go work sync && cd apps/api && go mod download"
 
-      - name: Run tests
+      - name: Run API tests
         run: nix develop --command go test ./...
         working-directory: ./apps/api
 

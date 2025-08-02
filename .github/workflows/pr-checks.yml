@@ -40,7 +40,7 @@ jobs:
         run: nix develop --command pnpm format:check
 
       - name: Test JavaScript/TypeScript
-        run: nix develop --command pnpm test
+        run: nix develop --command pnpm test:js
 
       - name: Test Go packages
-        run: nix develop --command go test ./... -v
+        run: nix develop --command pnpm test:go

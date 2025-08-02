@@ -42,6 +42,9 @@ jobs:
       - name: Lint
         run: nix develop --command pnpm turbo lint --filter=zkgenomics-app
 
+      - name: Test Web App
+        run: nix develop --command pnpm turbo test --filter=zkgenomics-app
+
       - name: Build Web App
         run: nix develop --command pnpm turbo build --filter=zkgenomics-app
         env:

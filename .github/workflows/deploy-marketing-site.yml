@@ -34,6 +34,12 @@ jobs:
       - name: Install dependencies
         run: nix develop --command pnpm install --frozen-lockfile
 
+      - name: Type check
+        run: nix develop --command pnpm turbo type-check --filter=zkgenmics-marketing-site
+
+      - name: Test Marketing Site
+        run: nix develop --command pnpm turbo test --filter=zkgenmics-marketing-site
+
       - name: Build Marketing Site
         run: nix develop --command pnpm turbo build --filter=zkgenmics-marketing-site
 
