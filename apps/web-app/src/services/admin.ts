@@ -134,6 +134,25 @@ class AdminService {
     document.body.removeChild(a);
     window.URL.revokeObjectURL(url);
   }
+
+  // Send email to selected users
+  async sendEmail(userIds: string[], subject: string, body: string): Promise<void> {
+    const payload = {
+      user_ids: userIds,
+      subject,
+      body,
+    };
+
+    return protectedApiRequest<void>(
+      "/api/admin/send-email",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json" },
+      },
+      this.getAuthHeaders
+    );
+  }
 }
 
 export const adminService = new AdminService();
