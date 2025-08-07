@@ -9,7 +9,7 @@ export interface QuerySubmissionRequest {
   position?: string;
   ref?: string;
   alt?: string;
-  parameters?: Record<string, any>;
+  parameters?: Record<string, unknown>;
 }
 
 export interface QuerySubmissionResponse {
@@ -26,14 +26,14 @@ export interface QueryDetails {
   position?: string;
   ref?: string;
   alt?: string;
-  parameters?: Record<string, any>;
+  parameters?: Record<string, unknown>;
 }
 
 export interface ProofResults {
   proof_id?: string;
   proof_type?: string;
   query_mode: 'trait' | 'dynamic';
-  results?: Record<string, any>;
+  results?: Record<string, unknown>;
   summary?: string;
   generated_at?: string;
 }
@@ -119,5 +119,5 @@ export interface QueryFormData {
   ref?: string;
   alt?: string;
   snp_region: string;
-  parameters?: Record<string, any>;
+  parameters?: Record<string, unknown>;
 }

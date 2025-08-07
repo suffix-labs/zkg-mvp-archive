@@ -22,9 +22,9 @@ export interface AuthResponse {
   user: User;
 }
 
-export interface LoginResponse extends AuthResponse {}
+export type LoginResponse = AuthResponse;
 
-export interface RegisterResponse extends AuthResponse {}
+export type RegisterResponse = AuthResponse;
 
 export interface AuthError {
   message: string;

@@ -27,7 +27,7 @@ export class ApiError extends Error {
   }
 }
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   data?: T;
   status: string;
   message?: string;
