@@ -164,10 +164,10 @@ func (s *BetaService) GetBetaSignups(ctx context.Context, filter BetaSignupFilte
 	// Convert to BetaSignupWithStats
 	result := make([]BetaSignupWithStats, len(signups))
 	now := time.Now()
-	
+
 	for i, signup := range signups {
 		daysAgo := int(now.Sub(signup.CreatedAt).Hours() / 24)
-		
+
 		result[i] = BetaSignupWithStats{
 			ID:           signup.ID,
 			Name:         signup.Name,
@@ -281,7 +281,7 @@ func (s *BetaService) GetBetaSignupStats(ctx context.Context) (*BetaSignupStats,
 	if err != nil {
 		return nil, err
 	}
-	
+
 	stats.TopOrganizations = make([]OrganizationStat, len(orgStats))
 	for i, org := range orgStats {
 		stats.TopOrganizations[i] = OrganizationStat(org)
@@ -319,13 +319,13 @@ func (s *BetaService) GetBetaSignupStats(ctx context.Context) (*BetaSignupStats,
 		ColumnExpr("DATE(created_at) as date").
 		ColumnExpr("COUNT(*) as count").
 		Where("created_at >= ?", time.Now().AddDate(0, 0, -30)).
-		Group("DATE(created_at)").
+		Group("1").
 		Order("date ASC").
 		Scan(ctx, &dailyStats)
 	if err != nil {
 		return nil, err
 	}
-	
+
 	stats.SignupTrend = make([]DailySignupTrend, len(dailyStats))
 	for i, daily := range dailyStats {
 		stats.SignupTrend[i] = DailySignupTrend(daily)
@@ -340,7 +340,7 @@ func (s *BetaService) ExportBetaSignups(ctx context.Context, filter BetaSignupFi
 	// Remove pagination for export
 	filter.Limit = 0
 	filter.Offset = 0
-	
+
 	signups, _, err := s.GetBetaSignups(ctx, filter)
 	if err != nil {
 		return nil, err
@@ -363,7 +363,7 @@ func (s *BetaService) exportToCSV(signups []BetaSignupWithStats) ([]byte, error)
 
 	// Write header
 	header := []string{
-		"ID", "Name", "Email", "Organization", "Interest", 
+		"ID", "Name", "Email", "Organization", "Interest",
 		"Referral", "Newsletter", "Days Ago", "Created At", "Updated At",
 	}
 	if err := writer.Write(header); err != nil {
