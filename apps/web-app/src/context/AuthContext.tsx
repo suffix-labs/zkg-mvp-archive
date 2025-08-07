@@ -6,7 +6,7 @@ import type {
   User,
   LoginRequest,
   RegisterRequest,
-} from "@zkgenomics/shared-types";
+} from "../types";
 import type { AuthContextType } from "./AuthContext.types";
 import { AuthContext } from "./createAuthContext";
 

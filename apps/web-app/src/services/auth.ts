@@ -7,7 +7,7 @@ import type {
   LoginResponse,
   RegisterResponse,
   AuthError,
-} from "@zkgenomics/shared-types";
+} from "../types";
 
 // Re-export types for consumers
 export type {
