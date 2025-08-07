@@ -284,10 +284,7 @@ func (s *BetaService) GetBetaSignupStats(ctx context.Context) (*BetaSignupStats,
 	
 	stats.TopOrganizations = make([]OrganizationStat, len(orgStats))
 	for i, org := range orgStats {
-		stats.TopOrganizations[i] = OrganizationStat{
-			Organization: org.Organization,
-			Count:        org.Count,
-		}
+		stats.TopOrganizations[i] = OrganizationStat(org)
 		stats.ByOrganization[org.Organization] = org.Count
 	}
 
@@ -331,10 +328,7 @@ func (s *BetaService) GetBetaSignupStats(ctx context.Context) (*BetaSignupStats,
 	
 	stats.SignupTrend = make([]DailySignupTrend, len(dailyStats))
 	for i, daily := range dailyStats {
-		stats.SignupTrend[i] = DailySignupTrend{
-			Date:  daily.Date,
-			Count: daily.Count,
-		}
+		stats.SignupTrend[i] = DailySignupTrend(daily)
 		stats.DailySignups[daily.Date] = daily.Count
 	}
 

@@ -4,11 +4,10 @@ import { AppLayout } from "../components/AppLayout";
 import {
   adminService,
   type BetaSignupFilter,
-  type BetaSignup,
 } from "../services/admin";
 
 export const AdminDashboardPage: React.FC = () => {
-  const [filter, setFilter] = useState<BetaSignupFilter>({
+  const [filter] = useState<BetaSignupFilter>({
     limit: 100,
     offset: 0,
   });
@@ -48,12 +47,6 @@ export const AdminDashboardPage: React.FC = () => {
 
   const formatDate = (dateString: string): string => {
     return new Date(dateString).toLocaleDateString();
-  };
-
-  const getDaysAgoText = (daysAgo: number): string => {
-    if (daysAgo === 0) return "Today";
-    if (daysAgo === 1) return "Yesterday";
-    return `${daysAgo} days ago`;
   };
 
   const handleUserSelect = (userId: string) => {
