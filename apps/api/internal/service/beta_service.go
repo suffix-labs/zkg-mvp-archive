@@ -2,8 +2,12 @@ package service
 
 import (
 	"context"
+	"encoding/csv"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
+	"time"
 
 	"github.com/zkgenomics/zkgenomics-api/internal/database"
 	"github.com/zkgenomics/zkgenomics-api/internal/models"
@@ -110,4 +114,296 @@ func (s *BetaService) validateSignupRequest(req BetaSignupRequest) error {
 	}
 
 	return nil
+}
+
+// GetBetaSignups retrieves beta signups with filtering and pagination
+func (s *BetaService) GetBetaSignups(ctx context.Context, filter BetaSignupFilter) ([]BetaSignupWithStats, int, error) {
+	query := s.db.NewSelect().Model((*models.BetaSignup)(nil))
+
+	// Apply filters
+	if filter.Email != nil {
+		query = query.Where("email ILIKE ?", "%"+*filter.Email+"%")
+	}
+	if filter.Interest != nil {
+		query = query.Where("interest = ?", *filter.Interest)
+	}
+	if filter.Organization != nil {
+		query = query.Where("organization ILIKE ?", "%"+*filter.Organization+"%")
+	}
+	if filter.Newsletter != nil {
+		query = query.Where("newsletter = ?", *filter.Newsletter)
+	}
+	if filter.StartDate != nil {
+		query = query.Where("created_at >= ?", *filter.StartDate)
+	}
+	if filter.EndDate != nil {
+		query = query.Where("created_at <= ?", *filter.EndDate)
+	}
+
+	// Get total count
+	totalCount, err := query.Count(ctx)
+	if err != nil {
+		return nil, 0, err
+	}
+
+	// Apply pagination and ordering
+	query = query.Order("created_at DESC")
+	if filter.Limit > 0 {
+		query = query.Limit(filter.Limit)
+	}
+	if filter.Offset > 0 {
+		query = query.Offset(filter.Offset)
+	}
+
+	var signups []models.BetaSignup
+	err = query.Scan(ctx, &signups)
+	if err != nil {
+		return nil, 0, err
+	}
+
+	// Convert to BetaSignupWithStats
+	result := make([]BetaSignupWithStats, len(signups))
+	now := time.Now()
+	
+	for i, signup := range signups {
+		daysAgo := int(now.Sub(signup.CreatedAt).Hours() / 24)
+		
+		result[i] = BetaSignupWithStats{
+			ID:           signup.ID,
+			Name:         signup.Name,
+			Email:        signup.Email,
+			Organization: signup.Organization,
+			Interest:     signup.Interest,
+			Referral:     signup.Referral,
+			Newsletter:   signup.Newsletter,
+			CreatedAt:    signup.CreatedAt.Format(time.RFC3339),
+			UpdatedAt:    signup.UpdatedAt.Format(time.RFC3339),
+			DaysAgo:      daysAgo,
+		}
+	}
+
+	return result, totalCount, nil
+}
+
+// GetBetaSignupStats returns aggregated statistics for beta signups
+func (s *BetaService) GetBetaSignupStats(ctx context.Context) (*BetaSignupStats, error) {
+	stats := &BetaSignupStats{
+		ByInterest:     make(map[string]int),
+		ByOrganization: make(map[string]int),
+		ByReferral:     make(map[string]int),
+		DailySignups:   make(map[string]int),
+	}
+
+	// Get total count
+	total, err := s.db.NewSelect().Model((*models.BetaSignup)(nil)).Count(ctx)
+	if err != nil {
+		return nil, err
+	}
+	stats.Total = total
+
+	// Get recent signups (last 7 days)
+	recentCount, err := s.db.NewSelect().
+		Model((*models.BetaSignup)(nil)).
+		Where("created_at >= ?", time.Now().AddDate(0, 0, -7)).
+		Count(ctx)
+	if err != nil {
+		return nil, err
+	}
+	stats.Recent = recentCount
+
+	// Get this month's signups
+	startOfMonth := time.Now().AddDate(0, 0, -time.Now().Day()+1)
+	thisMonthCount, err := s.db.NewSelect().
+		Model((*models.BetaSignup)(nil)).
+		Where("created_at >= ?", startOfMonth).
+		Count(ctx)
+	if err != nil {
+		return nil, err
+	}
+	stats.ThisMonth = thisMonthCount
+
+	// Get last month's signups
+	startOfLastMonth := startOfMonth.AddDate(0, -1, 0)
+	endOfLastMonth := startOfMonth.AddDate(0, 0, -1)
+	lastMonthCount, err := s.db.NewSelect().
+		Model((*models.BetaSignup)(nil)).
+		Where("created_at >= ? AND created_at <= ?", startOfLastMonth, endOfLastMonth).
+		Count(ctx)
+	if err != nil {
+		return nil, err
+	}
+	stats.LastMonth = lastMonthCount
+
+	// Get newsletter opt-in count
+	newsletterCount, err := s.db.NewSelect().
+		Model((*models.BetaSignup)(nil)).
+		Where("newsletter = true").
+		Count(ctx)
+	if err != nil {
+		return nil, err
+	}
+	stats.NewsletterOptIn = newsletterCount
+
+	// Get stats by interest
+	type interestCount struct {
+		Interest string `bun:"interest"`
+		Count    int    `bun:"count"`
+	}
+	var interestStats []interestCount
+	err = s.db.NewSelect().
+		Model((*models.BetaSignup)(nil)).
+		Column("interest").
+		ColumnExpr("COUNT(*) as count").
+		Group("interest").
+		Scan(ctx, &interestStats)
+	if err != nil {
+		return nil, err
+	}
+	for _, stat := range interestStats {
+		stats.ByInterest[stat.Interest] = stat.Count
+	}
+
+	// Get top organizations
+	type orgCount struct {
+		Organization string `bun:"organization"`
+		Count        int    `bun:"count"`
+	}
+	var orgStats []orgCount
+	err = s.db.NewSelect().
+		Model((*models.BetaSignup)(nil)).
+		Column("organization").
+		ColumnExpr("COUNT(*) as count").
+		Where("organization != ''").
+		Group("organization").
+		Order("count DESC").
+		Limit(10).
+		Scan(ctx, &orgStats)
+	if err != nil {
+		return nil, err
+	}
+	
+	stats.TopOrganizations = make([]OrganizationStat, len(orgStats))
+	for i, org := range orgStats {
+		stats.TopOrganizations[i] = OrganizationStat{
+			Organization: org.Organization,
+			Count:        org.Count,
+		}
+		stats.ByOrganization[org.Organization] = org.Count
+	}
+
+	// Get referral stats
+	type referralCount struct {
+		Referral string `bun:"referral"`
+		Count    int    `bun:"count"`
+	}
+	var referralStats []referralCount
+	err = s.db.NewSelect().
+		Model((*models.BetaSignup)(nil)).
+		Column("referral").
+		ColumnExpr("COUNT(*) as count").
+		Where("referral != ''").
+		Group("referral").
+		Scan(ctx, &referralStats)
+	if err != nil {
+		return nil, err
+	}
+	for _, stat := range referralStats {
+		stats.ByReferral[stat.Referral] = stat.Count
+	}
+
+	// Get daily signup trends for last 30 days
+	type dailyCount struct {
+		Date  string `bun:"date"`
+		Count int    `bun:"count"`
+	}
+	var dailyStats []dailyCount
+	err = s.db.NewSelect().
+		Model((*models.BetaSignup)(nil)).
+		ColumnExpr("DATE(created_at) as date").
+		ColumnExpr("COUNT(*) as count").
+		Where("created_at >= ?", time.Now().AddDate(0, 0, -30)).
+		Group("DATE(created_at)").
+		Order("date ASC").
+		Scan(ctx, &dailyStats)
+	if err != nil {
+		return nil, err
+	}
+	
+	stats.SignupTrend = make([]DailySignupTrend, len(dailyStats))
+	for i, daily := range dailyStats {
+		stats.SignupTrend[i] = DailySignupTrend{
+			Date:  daily.Date,
+			Count: daily.Count,
+		}
+		stats.DailySignups[daily.Date] = daily.Count
+	}
+
+	return stats, nil
+}
+
+// ExportBetaSignups exports beta signups in the specified format
+func (s *BetaService) ExportBetaSignups(ctx context.Context, filter BetaSignupFilter, format string) ([]byte, error) {
+	// Remove pagination for export
+	filter.Limit = 0
+	filter.Offset = 0
+	
+	signups, _, err := s.GetBetaSignups(ctx, filter)
+	if err != nil {
+		return nil, err
+	}
+
+	switch strings.ToLower(format) {
+	case "csv":
+		return s.exportToCSV(signups)
+	case "json":
+		return s.exportToJSON(signups)
+	default:
+		return nil, errors.New("unsupported export format")
+	}
+}
+
+// exportToCSV converts signups to CSV format
+func (s *BetaService) exportToCSV(signups []BetaSignupWithStats) ([]byte, error) {
+	var result strings.Builder
+	writer := csv.NewWriter(&result)
+
+	// Write header
+	header := []string{
+		"ID", "Name", "Email", "Organization", "Interest", 
+		"Referral", "Newsletter", "Days Ago", "Created At", "Updated At",
+	}
+	if err := writer.Write(header); err != nil {
+		return nil, err
+	}
+
+	// Write data
+	for _, signup := range signups {
+		record := []string{
+			signup.ID,
+			signup.Name,
+			signup.Email,
+			signup.Organization,
+			signup.Interest,
+			signup.Referral,
+			fmt.Sprintf("%t", signup.Newsletter),
+			fmt.Sprintf("%d", signup.DaysAgo),
+			signup.CreatedAt,
+			signup.UpdatedAt,
+		}
+		if err := writer.Write(record); err != nil {
+			return nil, err
+		}
+	}
+
+	writer.Flush()
+	if err := writer.Error(); err != nil {
+		return nil, err
+	}
+
+	return []byte(result.String()), nil
+}
+
+// exportToJSON converts signups to JSON format
+func (s *BetaService) exportToJSON(signups []BetaSignupWithStats) ([]byte, error) {
+	return json.MarshalIndent(signups, "", "  ")
 }

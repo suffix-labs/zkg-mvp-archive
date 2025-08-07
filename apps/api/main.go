@@ -22,7 +22,7 @@ import (
 )
 
 // setupRouter initializes the Gin router with middleware and routes
-func setupRouter(lifecycle fx.Lifecycle, authController *api.AuthController, proofController *api.ProofController, queryController *api.QueryController, betaController *api.BetaController, db *database.DB, cfg *config.Config, log *logger.Logger) *gin.Engine {
+func setupRouter(lifecycle fx.Lifecycle, authController *api.AuthController, proofController *api.ProofController, queryController *api.QueryController, betaController *api.BetaController, adminController *api.AdminController, db *database.DB, cfg *config.Config, log *logger.Logger) *gin.Engine {
 	// Set Gin mode based on environment
 	if cfg.Server.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
@@ -70,6 +70,7 @@ func setupRouter(lifecycle fx.Lifecycle, authController *api.AuthController, pro
 	proofController.RegisterRoutes(r)
 	queryController.RegisterRoutes(r)
 	betaController.RegisterRoutes(r)
+	adminController.RegisterRoutes(r)
 
 	// Health check endpoint with database connection check
 	r.GET("/health", func(c *gin.Context) {
@@ -187,6 +188,7 @@ func main() {
 			api.NewProofController,
 			api.NewQueryController,
 			api.NewBetaController,
+			api.NewAdminController,
 			setupRouter,
 		),
 		// Register lifecycle hooks

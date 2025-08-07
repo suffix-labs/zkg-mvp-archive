@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS proofs (
     verifying_key BYTEA NOT NULL,
     public_witness BYTEA NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Add index on user_id for faster lookups

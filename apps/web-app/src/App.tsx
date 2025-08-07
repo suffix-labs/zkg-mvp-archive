@@ -8,6 +8,7 @@ import { RegisterPage } from "./pages/RegisterPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { BecomeProviderPage } from "./pages/BecomeProviderPage";
 import { QueryPage } from "./pages/QueryPage";
+import { AdminDashboardPage } from "./pages/AdminDashboardPage";
 
 // Create a client for TanStack Query
 const queryClient = new QueryClient({
@@ -55,6 +56,14 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <QueryPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute>
+                    <AdminDashboardPage />
                   </ProtectedRoute>
                 }
               />

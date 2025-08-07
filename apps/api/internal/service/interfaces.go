@@ -231,6 +231,15 @@ type AuditLog struct {
 type BetaServiceInterface interface {
 	// SignUp creates a new beta signup
 	SignUp(ctx context.Context, req BetaSignupRequest) (*BetaSignupResponse, error)
+
+	// GetBetaSignups retrieves beta signups with filtering and pagination
+	GetBetaSignups(ctx context.Context, filter BetaSignupFilter) ([]BetaSignupWithStats, int, error)
+
+	// GetBetaSignupStats returns aggregated statistics for beta signups
+	GetBetaSignupStats(ctx context.Context) (*BetaSignupStats, error)
+
+	// ExportBetaSignups exports beta signups in the specified format
+	ExportBetaSignups(ctx context.Context, filter BetaSignupFilter, format string) ([]byte, error)
 }
 
 // BetaSignupRequest contains data needed for beta signup
@@ -247,4 +256,57 @@ type BetaSignupRequest struct {
 type BetaSignupResponse struct {
 	ID      string `json:"id"`
 	Message string `json:"message"`
+}
+
+// BetaSignupFilter contains filtering options for beta signups
+type BetaSignupFilter struct {
+	Email        *string `json:"email,omitempty"`
+	Interest     *string `json:"interest,omitempty"`
+	Organization *string `json:"organization,omitempty"`
+	Newsletter   *bool   `json:"newsletter,omitempty"`
+	StartDate    *string `json:"start_date,omitempty"`
+	EndDate      *string `json:"end_date,omitempty"`
+	Limit        int     `json:"limit"`
+	Offset       int     `json:"offset"`
+}
+
+// BetaSignupWithStats extends BetaSignup with additional metadata
+type BetaSignupWithStats struct {
+	ID           string `json:"id"`
+	Name         string `json:"name"`
+	Email        string `json:"email"`
+	Organization string `json:"organization"`
+	Interest     string `json:"interest"`
+	Referral     string `json:"referral"`
+	Newsletter   bool   `json:"newsletter"`
+	CreatedAt    string `json:"created_at"`
+	UpdatedAt    string `json:"updated_at"`
+	DaysAgo      int    `json:"days_ago"`
+}
+
+// BetaSignupStats contains aggregated statistics for beta signups
+type BetaSignupStats struct {
+	Total            int                `json:"total"`
+	Recent           int                `json:"recent"` // Last 7 days
+	ThisMonth        int                `json:"this_month"`
+	LastMonth        int                `json:"last_month"`
+	NewsletterOptIn  int                `json:"newsletter_opt_in"`
+	ByInterest       map[string]int     `json:"by_interest"`
+	ByOrganization   map[string]int     `json:"by_organization"`
+	ByReferral       map[string]int     `json:"by_referral"`
+	DailySignups     map[string]int     `json:"daily_signups"` // Last 30 days
+	TopOrganizations []OrganizationStat `json:"top_organizations"`
+	SignupTrend      []DailySignupTrend `json:"signup_trend"` // Last 30 days
+}
+
+// OrganizationStat represents signup count by organization
+type OrganizationStat struct {
+	Organization string `json:"organization"`
+	Count        int    `json:"count"`
+}
+
+// DailySignupTrend represents daily signup trends
+type DailySignupTrend struct {
+	Date  string `json:"date"`
+	Count int    `json:"count"`
 }
