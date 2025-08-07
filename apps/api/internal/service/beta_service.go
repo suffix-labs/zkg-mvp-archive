@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 
@@ -309,28 +310,38 @@ func (s *BetaService) GetBetaSignupStats(ctx context.Context) (*BetaSignupStats,
 	}
 
 	// Get daily signup trends for last 30 days
-	type dailyCount struct {
-		Date  string `bun:"date"`
-		Count int    `bun:"count"`
-	}
-	var dailyStats []dailyCount
+	// We'll fetch all records and group them in Go for better compatibility
+	var recentSignups []models.BetaSignup
 	err = s.db.NewSelect().
-		Model((*models.BetaSignup)(nil)).
-		ColumnExpr("DATE(created_at) as date").
-		ColumnExpr("COUNT(*) as count").
+		Model(&recentSignups).
 		Where("created_at >= ?", time.Now().AddDate(0, 0, -30)).
-		Group("1").
-		Order("date ASC").
-		Scan(ctx, &dailyStats)
+		Order("created_at ASC").
+		Scan(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	stats.SignupTrend = make([]DailySignupTrend, len(dailyStats))
-	for i, daily := range dailyStats {
-		stats.SignupTrend[i] = DailySignupTrend(daily)
-		stats.DailySignups[daily.Date] = daily.Count
+	// Group by date in Go
+	dailyMap := make(map[string]int)
+	for _, signup := range recentSignups {
+		dateStr := signup.CreatedAt.Format("2006-01-02")
+		dailyMap[dateStr]++
 	}
+
+	// Convert map to sorted slice
+	stats.SignupTrend = make([]DailySignupTrend, 0, len(dailyMap))
+	for date, count := range dailyMap {
+		stats.SignupTrend = append(stats.SignupTrend, DailySignupTrend{
+			Date:  date,
+			Count: count,
+		})
+		stats.DailySignups[date] = count
+	}
+
+	// Sort by date
+	sort.Slice(stats.SignupTrend, func(i, j int) bool {
+		return stats.SignupTrend[i].Date < stats.SignupTrend[j].Date
+	})
 
 	return stats, nil
 }
