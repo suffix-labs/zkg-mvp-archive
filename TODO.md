@@ -1,9 +1,13 @@
 
-# TODO 
+# TODO
 
-## Marketing Site
+## Web App
+- [ ] onboarding flow
+  - [ ] survey for user needs
+- [ ] recommendations based on user needs
 
-- [ ] make it look less shitty 
+## Agent
+- [ ] fetch and cite publications
 
 ## Mobile App
 - [ ] connection to backend
@@ -12,3 +16,4 @@
 
 ## Backend
 - [ ] ability to query insights
+- [ ] risc zero zkvm support for proving aspects of genetic data
