@@ -37,11 +37,11 @@ func (c *AdminController) RegisterRoutes(router *gin.Engine) {
 	api := router.Group("/api")
 	{
 		admin := api.Group("/admin")
-		
+
 		// Apply auth middleware and admin middleware
 		protected := middleware.RequireAuth(admin, c.authService)
 		protected.Use(c.adminMiddleware())
-		
+
 		// Beta signup management
 		beta := protected.Group("/beta-signups")
 		{
@@ -76,8 +76,8 @@ func (c *AdminController) adminMiddleware() gin.HandlerFunc {
 
 		// Admin emails - in production, store this in database or environment
 		adminEmails := []string{
-			"admin@zkgenomics.com",
-			"support@zkgenomics.com",
+			"admin@zkgenomics.xyz",
+			"support@zkgenomics.xyz",
 			"thomas@zkgenomics.xyz",
 			"catherine@zkgenomics.xyz",
 			// Add more admin emails as needed

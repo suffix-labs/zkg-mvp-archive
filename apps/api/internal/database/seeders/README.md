@@ -18,9 +18,9 @@ Creates test users with hashed passwords for authentication testing.
 
 **Test Users Created:**
 - `test@example.com` / `password123` - Basic test user
-- `admin@zkgenomics.com` / `admin123` - Admin user
-- `researcher@zkgenomics.com` / `research123` - Research user  
-- `demo@zkgenomics.com` / `demo123` - Demo user
+- `admin@zkgenomics.xyz` / `admin123` - Admin user
+- `researcher@zkgenomics.xyz` / `research123` - Research user
+- `demo@zkgenomics.xyz` / `demo123` - Demo user
 
 ## Usage
 
@@ -100,7 +100,7 @@ func (s *GenomicDataSeeder) Seed(ctx context.Context) error {
 }
 
 func (s *GenomicDataSeeder) Clear(ctx context.Context) error {
-    // Implementation here  
+    // Implementation here
     return nil
 }
 ```

@@ -32,17 +32,17 @@ func (s *UserSeeder) Seed(ctx context.Context) error {
 			password: "password123",
 		},
 		{
-			email:    "admin@zkgenomics.com",
+			email:    "admin@zkgenomics.xyz",
 			name:     "Admin User",
 			password: "admin123",
 		},
 		{
-			email:    "researcher@zkgenomics.com",
+			email:    "researcher@zkgenomics.xyz",
 			name:     "Research User",
 			password: "research123",
 		},
 		{
-			email:    "demo@zkgenomics.com",
+			email:    "demo@zkgenomics.xyz",
 			name:     "Demo User",
 			password: "demo123",
 		},
@@ -94,9 +94,9 @@ func (s *UserSeeder) Seed(ctx context.Context) error {
 func (s *UserSeeder) Clear(ctx context.Context) error {
 	testEmails := []string{
 		"test@example.com",
-		"admin@zkgenomics.com",
-		"researcher@zkgenomics.com",
-		"demo@zkgenomics.com",
+		"admin@zkgenomics.xyz",
+		"researcher@zkgenomics.xyz",
+		"demo@zkgenomics.xyz",
 	}
 
 	for _, email := range testEmails {

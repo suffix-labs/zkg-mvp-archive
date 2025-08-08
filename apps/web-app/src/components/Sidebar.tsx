@@ -9,8 +9,9 @@ export const Sidebar: React.FC = () => {
   };
 
   // Check if user is admin (simple email check for now)
-  const isAdmin = user?.email === "admin@zkgenomics.com" || 
-                  user?.email === "support@zkgenomics.com";
+  const isAdmin =
+    user?.email === "admin@zkgenomics.xyz" ||
+    user?.email === "support@zkgenomics.xyz";
 
   const baseNavItems = [
     { path: "/dashboard", label: "Home" },
@@ -18,7 +19,7 @@ export const Sidebar: React.FC = () => {
     { path: "/become-provider", label: "Provider Dashboard" },
   ];
 
-  const navItems = isAdmin 
+  const navItems = isAdmin
     ? [...baseNavItems, { path: "/admin", label: "Admin Dashboard" }]
     : baseNavItems;
 

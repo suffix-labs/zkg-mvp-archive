@@ -95,7 +95,7 @@ The CLI automatically manages configuration in `~/.zkgenomics/config.json`. This
 
 ```json
 {
-  "api_base_url": "https://api.zkgenomics.com"
+  "api_base_url": "https://api.zkgenomics.xyz"
 }
 ```
 
@@ -103,7 +103,7 @@ The CLI automatically manages configuration in `~/.zkgenomics/config.json`. This
 
 ```json
 {
-  "api_base_url": "https://api.zkgenomics.com",
+  "api_base_url": "https://api.zkgenomics.xyz",
   "auth_token": "your-jwt-token",
   "user": {
     "id": "user-id",
@@ -136,7 +136,7 @@ The CLI includes a comprehensive API client package (`pkg/api/`) with the follow
 ```go
 import "github.com/zkgenomics/zkgenomics-cli/pkg/api"
 
-client := api.NewClient("https://api.zkgenomics.com")
+client := api.NewClient("https://api.zkgenomics.xyz")
 loginResp, err := client.Login("user@example.com", "password")
 if err != nil {
     log.Fatal(err)
@@ -268,6 +268,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## Support
 
 For support, please contact:
-- Email: support@zkgenomics.com
-- Documentation: https://docs.zkgenomics.com
+- Email: support@zkgenomics.xyz
+- Documentation: https://docs.zkgenomics.xyz
 - Issues: https://github.com/zkgenomics/zkgenomics-cli/issues

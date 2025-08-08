@@ -87,4 +87,4 @@ src/
 - The site uses a noop image service, so images are served as-is without optimization
 - Mobile menu functionality requires client-side JavaScript
 - Partner SVGs are imported directly from public directory
-- Contact information points to info@zkgenomics.com
+- Contact information points to info@zkgenomics.xyz
