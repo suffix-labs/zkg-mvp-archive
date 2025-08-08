@@ -1,6 +1,6 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { adminService } from '../../services/admin';
-import { queryKeys } from '../keys';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { adminService } from "../../services/admin";
+import { queryKeys } from "../keys";
 
 /**
  * Mutation for sending emails to beta signups
@@ -23,7 +23,7 @@ export const useSendEmailMutation = () => {
       // queryClient.invalidateQueries({ queryKey: queryKeys.admin.betaSignups.all() });
     },
     onError: (error) => {
-      console.error('Failed to send email:', error);
+      console.error("Failed to send email:", error);
     },
   });
 };
@@ -39,11 +39,11 @@ export const useDeleteBetaSignupMutation = () => {
     onSuccess: () => {
       // Invalidate all beta signup queries
       queryClient.invalidateQueries({
-        queryKey: queryKeys.admin.betaSignups.all()
+        queryKey: queryKeys.admin.betaSignups.all(),
       });
     },
     onError: (error) => {
-      console.error('Failed to delete signup:', error);
+      console.error("Failed to delete signup:", error);
     },
   });
 };
@@ -55,15 +55,16 @@ export const useDeleteBetaSignupsMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (signupIds: string[]) => adminService.deleteBetaSignups(signupIds),
+    mutationFn: (signupIds: string[]) =>
+      adminService.deleteBetaSignups(signupIds),
     onSuccess: () => {
       // Invalidate all beta signup queries
       queryClient.invalidateQueries({
-        queryKey: queryKeys.admin.betaSignups.all()
+        queryKey: queryKeys.admin.betaSignups.all(),
       });
     },
     onError: (error) => {
-      console.error('Failed to delete signups:', error);
+      console.error("Failed to delete signups:", error);
     },
   });
 };
@@ -78,17 +79,17 @@ export const useExportBetaSignupsMutation = () => {
       filter,
       filename,
     }: {
-      format: 'csv' | 'json';
+      format: "csv" | "json";
       filter?: Parameters<typeof adminService.exportBetaSignups>[1];
       filename?: string;
     }) => {
       const blob = await adminService.exportBetaSignups(format, filter);
-      const defaultFilename = `beta-signups-${new Date().toISOString().split('T')[0]}.${format}`;
+      const defaultFilename = `beta-signups-${new Date().toISOString().split("T")[0]}.${format}`;
       adminService.downloadExport(blob, filename || defaultFilename);
       return blob;
     },
     onError: (error) => {
-      console.error('Failed to export signups:', error);
+      console.error("Failed to export signups:", error);
     },
   });
 };

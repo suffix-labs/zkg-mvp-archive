@@ -1,10 +1,14 @@
-import { useQuery, useInfiniteQuery, useSuspenseQuery } from '@tanstack/react-query';
-import type { BetaSignupFilter } from '../../services/admin';
+import {
+  useQuery,
+  useInfiniteQuery,
+  useSuspenseQuery,
+} from "@tanstack/react-query";
+import type { BetaSignupFilter } from "../../services/admin";
 import {
   betaSignupsQueryOptions,
   betaSignupStatsQueryOptions,
   betaSignupsInfiniteQueryOptions,
-} from './betaSignups.queries';
+} from "./betaSignups.queries";
 
 /**
  * Hook to fetch beta signups list
@@ -24,8 +28,8 @@ export const useBetaSignupStats = () => {
  * Hook for infinite scrolling beta signups
  */
 export const useBetaSignupsInfinite = (
-  baseFilter: Omit<BetaSignupFilter, 'limit' | 'offset'> = {},
-  limit = 20
+  baseFilter: Omit<BetaSignupFilter, "limit" | "offset"> = {},
+  limit = 20,
 ) => {
   return useInfiniteQuery(betaSignupsInfiniteQueryOptions(baseFilter, limit));
 };

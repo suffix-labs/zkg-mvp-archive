@@ -1,5 +1,8 @@
-import { QueryClient } from '@tanstack/react-query';
-import { betaSignupsQueryOptions, betaSignupStatsQueryOptions } from './betaSignups.queries';
+import { QueryClient } from "@tanstack/react-query";
+import {
+  betaSignupsQueryOptions,
+  betaSignupStatsQueryOptions,
+} from "./betaSignups.queries";
 
 /**
  * Prefetch admin dashboard data
@@ -8,7 +11,9 @@ import { betaSignupsQueryOptions, betaSignupStatsQueryOptions } from './betaSign
 export const prefetchAdminDashboard = async (queryClient: QueryClient) => {
   // Prefetch both queries in parallel
   await Promise.all([
-    queryClient.prefetchQuery(betaSignupsQueryOptions({ limit: 100, offset: 0 })),
+    queryClient.prefetchQuery(
+      betaSignupsQueryOptions({ limit: 100, offset: 0 }),
+    ),
     queryClient.prefetchQuery(betaSignupStatsQueryOptions()),
   ]);
 };
@@ -18,7 +23,7 @@ export const prefetchAdminDashboard = async (queryClient: QueryClient) => {
  */
 export const prefetchBetaSignups = async (
   queryClient: QueryClient,
-  filter: Parameters<typeof betaSignupsQueryOptions>[0] = {}
+  filter: Parameters<typeof betaSignupsQueryOptions>[0] = {},
 ) => {
   return queryClient.prefetchQuery(betaSignupsQueryOptions(filter));
 };
@@ -36,8 +41,8 @@ export const prefetchBetaSignupStats = async (queryClient: QueryClient) => {
  */
 export const ensureFreshAdminData = async (queryClient: QueryClient) => {
   await queryClient.invalidateQueries({
-    queryKey: ['queries', 'admin'],
-    refetchType: 'all',
+    queryKey: ["queries", "admin"],
+    refetchType: "all",
   });
 };
 

@@ -1,6 +1,6 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { adminService, type BetaSignup } from '../../services/admin';
-import { queryKeys } from '../keys';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { adminService, type BetaSignup } from "../../services/admin";
+import { queryKeys } from "../keys";
 
 /**
  * Mutation with optimistic updates for deleting beta signups
@@ -16,12 +16,12 @@ export const useOptimisticDeleteBetaSignup = () => {
     onMutate: async (signupId) => {
       // Cancel any outgoing refetches
       await queryClient.cancelQueries({
-        queryKey: queryKeys.admin.betaSignups.all()
+        queryKey: queryKeys.admin.betaSignups.all(),
       });
 
       // Snapshot the previous value
       const previousSignups = queryClient.getQueryData(
-        queryKeys.admin.betaSignups.list()
+        queryKeys.admin.betaSignups.list(),
       );
 
       // Optimistically update to the new value
@@ -31,10 +31,12 @@ export const useOptimisticDeleteBetaSignup = () => {
           if (!old) return old;
           return {
             ...old,
-            data: old.data.filter((signup: BetaSignup) => signup.id !== signupId),
+            data: old.data.filter(
+              (signup: BetaSignup) => signup.id !== signupId,
+            ),
             total: old.total - 1,
           };
-        }
+        },
       );
 
       // Return a context object with the snapshotted value
@@ -46,7 +48,7 @@ export const useOptimisticDeleteBetaSignup = () => {
       if (context?.previousSignups) {
         queryClient.setQueryData(
           queryKeys.admin.betaSignups.list(),
-          context.previousSignups
+          context.previousSignups,
         );
       }
     },
@@ -54,7 +56,7 @@ export const useOptimisticDeleteBetaSignup = () => {
     // Always refetch after error or success
     onSettled: () => {
       queryClient.invalidateQueries({
-        queryKey: queryKeys.admin.betaSignups.all()
+        queryKey: queryKeys.admin.betaSignups.all(),
       });
     },
   });
@@ -68,20 +70,21 @@ export const useOptimisticDeleteBetaSignups = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (signupIds: string[]) => adminService.deleteBetaSignups(signupIds),
+    mutationFn: (signupIds: string[]) =>
+      adminService.deleteBetaSignups(signupIds),
 
     onMutate: async (signupIds) => {
       // Cancel any outgoing refetches
       await queryClient.cancelQueries({
-        queryKey: queryKeys.admin.betaSignups.all()
+        queryKey: queryKeys.admin.betaSignups.all(),
       });
 
       // Snapshot the previous values
       const previousSignups = queryClient.getQueryData(
-        queryKeys.admin.betaSignups.list()
+        queryKeys.admin.betaSignups.list(),
       );
       const previousStats = queryClient.getQueryData(
-        queryKeys.admin.betaSignups.stats()
+        queryKeys.admin.betaSignups.stats(),
       );
 
       // Optimistically update the list
@@ -92,10 +95,12 @@ export const useOptimisticDeleteBetaSignups = () => {
           const idsToDelete = new Set(signupIds);
           return {
             ...old,
-            data: old.data.filter((signup: BetaSignup) => !idsToDelete.has(signup.id)),
+            data: old.data.filter(
+              (signup: BetaSignup) => !idsToDelete.has(signup.id),
+            ),
             total: old.total - signupIds.length,
           };
-        }
+        },
       );
 
       // Optimistically update the stats
@@ -107,7 +112,7 @@ export const useOptimisticDeleteBetaSignups = () => {
             ...old,
             total: Math.max(0, old.total - signupIds.length),
           };
-        }
+        },
       );
 
       // Return a context object with the snapshotted values
@@ -119,13 +124,13 @@ export const useOptimisticDeleteBetaSignups = () => {
       if (context?.previousSignups) {
         queryClient.setQueryData(
           queryKeys.admin.betaSignups.list(),
-          context.previousSignups
+          context.previousSignups,
         );
       }
       if (context?.previousStats) {
         queryClient.setQueryData(
           queryKeys.admin.betaSignups.stats(),
-          context.previousStats
+          context.previousStats,
         );
       }
     },
@@ -133,7 +138,7 @@ export const useOptimisticDeleteBetaSignups = () => {
     // Always refetch after error or success to ensure consistency
     onSettled: () => {
       queryClient.invalidateQueries({
-        queryKey: queryKeys.admin.betaSignups.all()
+        queryKey: queryKeys.admin.betaSignups.all(),
       });
     },
   });

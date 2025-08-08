@@ -4,10 +4,10 @@
  */
 
 // Query keys factory - centralized query key management
-export { queryKeys } from './keys';
+export { queryKeys } from "./keys";
 
 // Admin queries, hooks, and mutations
-export * from './admin';
+export * from "./admin";
 
 // Re-export commonly used React Query hooks for convenience
 // This allows importing from a single location: import { useQuery, useMutation } from '@/queries'
@@ -22,7 +22,7 @@ export {
   useMutationState,
   useIsFetching,
   useIsMutating,
-} from '@tanstack/react-query';
+} from "@tanstack/react-query";
 
 // Re-export query utilities
 export {
@@ -30,7 +30,7 @@ export {
   infiniteQueryOptions,
   QueryClient,
   QueryClientProvider,
-} from '@tanstack/react-query';
+} from "@tanstack/react-query";
 
 // Re-export types that are commonly used
 export type {
@@ -42,4 +42,4 @@ export type {
   QueryFunction,
   MutationFunction,
   QueryClientConfig,
-} from '@tanstack/react-query';
+} from "@tanstack/react-query";

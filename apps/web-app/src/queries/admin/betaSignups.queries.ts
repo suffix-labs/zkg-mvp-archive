@@ -1,6 +1,6 @@
-import { queryOptions, infiniteQueryOptions } from '@tanstack/react-query';
-import { adminService, type BetaSignupFilter } from '../../services/admin';
-import { queryKeys } from '../keys';
+import { queryOptions, infiniteQueryOptions } from "@tanstack/react-query";
+import { adminService, type BetaSignupFilter } from "../../services/admin";
+import { queryKeys } from "../keys";
 
 /**
  * Query options for beta signups list
@@ -28,11 +28,14 @@ export const betaSignupStatsQueryOptions = () =>
  * Infinite query for paginated beta signups
  */
 export const betaSignupsInfiniteQueryOptions = (
-  baseFilter: Omit<BetaSignupFilter, 'limit' | 'offset'> = {},
-  limit = 20
+  baseFilter: Omit<BetaSignupFilter, "limit" | "offset"> = {},
+  limit = 20,
 ) =>
   infiniteQueryOptions({
-    queryKey: queryKeys.admin.betaSignups.list({ ...baseFilter, infinite: true }),
+    queryKey: queryKeys.admin.betaSignups.list({
+      ...baseFilter,
+      infinite: true,
+    }),
     queryFn: ({ pageParam = 0 }) =>
       adminService.getBetaSignups({
         ...baseFilter,
