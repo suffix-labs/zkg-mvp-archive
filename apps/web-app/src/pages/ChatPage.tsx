@@ -4,7 +4,7 @@ import { useSearchParams, Link } from "react-router-dom";
 import { AppLayout } from "../components/AppLayout";
 import { ChatInterface } from "../components/ChatInterface";
 import { healthDataService } from "../services/health";
-import type { ChatSession } from "../types/health";
+import type { ChatSession, PDFReport, CSVFile, TXTFile } from "../types/health";
 
 export const ChatPage: React.FC = () => {
   const queryClient = useQueryClient();
@@ -121,7 +121,7 @@ export const ChatPage: React.FC = () => {
             </div>
             <h2 className="text-2xl font-bold text-gray-900 mb-4">No Data Available for Chat</h2>
             <p className="text-gray-600 mb-8">
-              You need to upload and process VCF files before you can start chatting with your data.
+              You need to upload and process health data files (VCF, PDF, CSV, TXT) before you can start chatting.
             </p>
             <Link
               to="/upload"
@@ -137,7 +137,7 @@ export const ChatPage: React.FC = () => {
                   />
                 </svg>
               </div>
-              Upload VCF Files
+              Upload Health Data
             </Link>
           </div>
         </div>
@@ -154,7 +154,7 @@ export const ChatPage: React.FC = () => {
           <div className="p-4 border-b border-gray-200">
             <h2 className="text-lg font-semibold text-gray-900">AI Chat</h2>
             <p className="text-sm text-gray-600 mt-1">
-              Ask questions about your genetic data
+              Ask questions about your health data
             </p>
           </div>
 
@@ -185,7 +185,16 @@ export const ChatPage: React.FC = () => {
                         {file.name}
                       </p>
                       <p className="text-xs text-gray-500">
-                        {file.sampleCount ? `${file.sampleCount} samples` : "Ready"}
+                        {file.fileType === 'vcf' && file.sampleCount 
+                          ? `${file.sampleCount} samples` 
+                          : file.fileType === 'pdf' && (file as PDFReport).pageCount
+                            ? `${(file as PDFReport).pageCount} pages`
+                            : file.fileType === 'csv' && (file as CSVFile).rowCount
+                            ? `${(file as CSVFile).rowCount} rows`
+                            : file.fileType === 'txt' && (file as TXTFile).lineCount
+                            ? `${(file as TXTFile).lineCount} lines`
+                            : "Ready"
+                        }
                       </p>
                     </div>
                   </label>
@@ -272,7 +281,7 @@ export const ChatPage: React.FC = () => {
                   Ready to analyze your data?
                 </h3>
                 <p className="text-gray-600 mb-6">
-                  Select files from the sidebar and start a new chat to begin asking questions about your genetic data.
+                  Select files from the sidebar and start a new chat to begin asking questions about your health data.
                 </p>
                 {selectedFileIds.length > 0 && (
                   <button

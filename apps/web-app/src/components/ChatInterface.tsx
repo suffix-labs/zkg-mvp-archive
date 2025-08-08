@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
-import type { ChatMessage, ChatSession, VCFFile } from "../types/health";
+import type { ChatMessage, ChatSession, HealthDocument } from "../types/health";
 import { healthDataService } from "../services/health";
 
 interface ChatInterfaceProps {
   session: ChatSession;
-  availableFiles: VCFFile[];
+  availableFiles: HealthDocument[];
   onSessionUpdate: (session: ChatSession) => void;
   className?: string;
 }
@@ -106,7 +106,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
             <h2 className="text-lg font-semibold text-gray-900">{session.name}</h2>
             {session.activeFiles.length > 0 && (
               <div className="mt-1 text-sm text-gray-500">
-                <span className="mr-2">📄</span>
+                <span className="mr-2">📊</span>
                 Analyzing: {getActiveFileNames().join(", ")}
               </div>
             )}
@@ -133,7 +133,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
             </div>
             <p className="text-gray-500 mb-2">Start a conversation about your data</p>
             <p className="text-sm text-gray-400">
-              Ask questions like "What variants do I have?" or "Explain my genetic data"
+              Ask questions like "What does my lab report show?" or "Explain my health data"
             </p>
           </div>
         ) : (
@@ -233,7 +233,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
         {session.activeFiles.length === 0 && (
           <p className="text-xs text-gray-500 mt-2">
-            💡 Upload a VCF file to start analyzing your genetic data
+            💡 Upload health data files to start analyzing with AI
           </p>
         )}
       </div>

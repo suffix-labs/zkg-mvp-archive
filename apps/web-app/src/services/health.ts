@@ -1,16 +1,26 @@
 import { protectedApiRequest } from "../utils/api";
 import { authService } from "./auth";
+import { PDFProcessor } from "../utils/pdfProcessing";
+import { TextProcessor } from "../utils/textProcessing";
 import type {
-  VCFFile,
+  HealthDocument,
   VCFUploadRequest,
+  TextDocumentUploadRequest,
+  PDFUploadRequest,
   VCFUploadResponse,
+  TextDocumentUploadResponse,
+  PDFUploadResponse,
   ChatSession,
   ChatRequest,
   ChatResponse,
+  TextProcessingResult,
+  PDFProcessingResult,
+  CSVProcessingResult,
+  TXTProcessingResult,
 } from "../types/health";
 
 class HealthDataService {
-  // VCF File Operations
+  // File Operations
 
   async uploadVCFFile(request: VCFUploadRequest): Promise<VCFUploadResponse> {
     const formData = new FormData();
@@ -30,9 +40,53 @@ class HealthDataService {
     );
   }
 
-  async getUploadedFiles(): Promise<VCFFile[]> {
+  async uploadTextDocument(request: TextDocumentUploadRequest): Promise<TextDocumentUploadResponse> {
+    const formData = new FormData();
+    formData.append("file", request.file);
+    formData.append("documentType", request.documentType);
+    
+    if (request.metadata) {
+      formData.append("metadata", JSON.stringify(request.metadata));
+    }
+
+    // Process document client-side for immediate feedback
     try {
-      const response: { files: VCFFile[] } = await protectedApiRequest(
+      const filename = request.file.name.toLowerCase();
+      let processingResult: TextProcessingResult;
+      
+      if (filename.endsWith('.pdf')) {
+        processingResult = await PDFProcessor.extractTextFromPDF(request.file);
+      } else if (filename.endsWith('.csv')) {
+        processingResult = await TextProcessor.processCSV(request.file);
+      } else if (filename.endsWith('.txt')) {
+        processingResult = await TextProcessor.processTXT(request.file);
+      } else {
+        throw new Error('Unsupported file type');
+      }
+      
+      formData.append("processingResult", JSON.stringify(processingResult));
+    } catch (error) {
+      console.warn("Client-side document processing failed, will rely on server-side processing:", error);
+    }
+
+    return protectedApiRequest(
+      "/health/upload-document",
+      {
+        method: "POST",
+        body: formData,
+      },
+      () => authService.getAuthHeaders()
+    );
+  }
+
+  // Legacy method for compatibility
+  async uploadPDFReport(request: PDFUploadRequest): Promise<PDFUploadResponse> {
+    return this.uploadTextDocument(request);
+  }
+
+  async getUploadedFiles(): Promise<HealthDocument[]> {
+    try {
+      const response: { files: HealthDocument[] } = await protectedApiRequest(
         "/health/files",
         {
           method: "GET",
@@ -46,9 +100,9 @@ class HealthDataService {
     }
   }
 
-  async getFileDetails(fileId: string): Promise<VCFFile> {
+  async getFileDetails(fileId: string): Promise<HealthDocument> {
     try {
-      const response: { file: VCFFile } = await protectedApiRequest(
+      const response: { file: HealthDocument } = await protectedApiRequest(
         `/health/files/${fileId}`,
         {
           method: "GET",
@@ -187,12 +241,96 @@ class HealthDataService {
     return { valid: true };
   }
 
+  async validatePDFFile(file: File): Promise<{ valid: boolean; error?: string }> {
+    return PDFProcessor.validatePDF(file);
+  }
+
+  async validateTextFile(file: File): Promise<{ valid: boolean; error?: string; fileType?: 'csv' | 'txt' }> {
+    return TextProcessor.validateTextFile(file);
+  }
+
+  async validateHealthDocument(file: File): Promise<{ valid: boolean; error?: string; fileType?: 'vcf' | 'pdf' | 'csv' | 'txt' }> {
+    const filename = file.name.toLowerCase();
+    
+    if (filename.endsWith('.vcf') || filename.endsWith('.vcf.gz')) {
+      const result = this.validateVCFFile(file);
+      return { ...result, fileType: 'vcf' };
+    }
+    
+    if (filename.endsWith('.pdf')) {
+      const result = await this.validatePDFFile(file);
+      return { ...result, fileType: 'pdf' };
+    }
+    
+    if (filename.endsWith('.csv') || filename.endsWith('.txt')) {
+      const result = await this.validateTextFile(file);
+      return { ...result };
+    }
+
+    return { 
+      valid: false, 
+      error: "File must be VCF (.vcf, .vcf.gz), PDF (.pdf), CSV (.csv), or TXT (.txt)" 
+    };
+  }
+
+  // Document processing utilities
+
+  async processTextDocument(file: File): Promise<TextProcessingResult> {
+    const filename = file.name.toLowerCase();
+    
+    if (filename.endsWith('.pdf')) {
+      return PDFProcessor.extractTextFromPDF(file);
+    } else if (filename.endsWith('.csv')) {
+      return TextProcessor.processCSV(file);
+    } else if (filename.endsWith('.txt')) {
+      return TextProcessor.processTXT(file);
+    }
+    
+    throw new Error('Unsupported file type for text processing');
+  }
+
+  async generatePDFPreview(file: File): Promise<string> {
+    return PDFProcessor.generatePreviewUrl(file);
+  }
+
+  detectDocumentType(text: string, filename: string, fileType?: 'pdf' | 'csv' | 'txt'): string {
+    if (!fileType) {
+      const lower = filename.toLowerCase();
+      if (lower.endsWith('.pdf')) fileType = 'pdf';
+      else if (lower.endsWith('.csv')) fileType = 'csv';
+      else if (lower.endsWith('.txt')) fileType = 'txt';
+      else return 'other';
+    }
+    
+    if (fileType === 'pdf') {
+      return PDFProcessor.detectDocumentType(text, filename);
+    } else if (fileType === 'csv' || fileType === 'txt') {
+      return TextProcessor.detectDocumentType(text, filename, fileType);
+    }
+    
+    return 'other';
+  }
+
+  // Legacy PDF-specific methods for compatibility
+  async processPDFFile(file: File): Promise<PDFProcessingResult> {
+    return PDFProcessor.extractTextFromPDF(file);
+  }
+
   formatFileSize(bytes: number): string {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  }
+
+  // Additional text processing methods
+  async processCSVFile(file: File): Promise<CSVProcessingResult> {
+    return TextProcessor.processCSV(file);
+  }
+
+  async processTXTFile(file: File): Promise<TXTProcessingResult> {
+    return TextProcessor.processTXT(file);
   }
 }
 

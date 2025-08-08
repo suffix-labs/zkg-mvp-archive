@@ -4,6 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../hooks/useAuth";
 import { AppLayout } from "../components/AppLayout";
 import { healthDataService } from "../services/health";
+import { DOCUMENT_TYPES } from "../utils/textProcessing";
+import type { TextBasedDocument, PDFReport, CSVFile, TXTFile } from "../types/health";
 
 export const DashboardPage: React.FC = () => {
   const { user } = useAuth();
@@ -23,7 +25,6 @@ export const DashboardPage: React.FC = () => {
   });
 
   const readyFiles = uploadedFiles.filter(f => f.status === "ready");
-  const processingFiles = uploadedFiles.filter(f => f.status === "processing");
   const recentChats = chatSessions.slice(0, 3);
 
   const formatDate = (dateString: string): string => {
@@ -45,59 +46,6 @@ export const DashboardPage: React.FC = () => {
           <p className="text-gray-600 mt-2">
             Upload your health data and chat with AI to understand your genetic information
           </p>
-        </div>
-
-        {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
-            <h3 className="text-gray-500 text-sm uppercase font-semibold">
-              Files Uploaded
-            </h3>
-            {isLoadingFiles ? (
-              <div className="animate-pulse">
-                <div className="h-8 bg-gray-200 rounded w-16 mb-2"></div>
-                <div className="h-4 bg-gray-200 rounded w-24"></div>
-              </div>
-            ) : (
-              <>
-                <p className="text-3xl font-bold">{uploadedFiles.length}</p>
-                <p className="text-gray-600 text-sm mt-2">
-                  {readyFiles.length} ready, {processingFiles.length} processing
-                </p>
-              </>
-            )}
-          </div>
-
-          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
-            <h3 className="text-gray-500 text-sm uppercase font-semibold">
-              Chat Sessions
-            </h3>
-            {isLoadingSessions ? (
-              <div className="animate-pulse">
-                <div className="h-8 bg-gray-200 rounded w-16 mb-2"></div>
-                <div className="h-4 bg-gray-200 rounded w-24"></div>
-              </div>
-            ) : (
-              <>
-                <p className="text-3xl font-bold">{chatSessions.length}</p>
-                <p className="text-gray-600 text-sm mt-2">
-                  {chatSessions.reduce((acc, session) => acc + session.messages.length, 0)} total messages
-                </p>
-              </>
-            )}
-          </div>
-
-          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500">
-            <h3 className="text-gray-500 text-sm uppercase font-semibold">
-              Data Ready
-            </h3>
-            <p className="text-3xl font-bold">
-              {readyFiles.reduce((acc, file) => acc + (file.variantCount || 0), 0).toLocaleString()}
-            </p>
-            <p className="text-gray-600 text-sm mt-2">
-              Genetic variants available for analysis
-            </p>
-          </div>
         </div>
 
         {/* Main Content Grid */}
@@ -163,9 +111,37 @@ export const DashboardPage: React.FC = () => {
                         <p className="text-xs text-gray-500 mt-1">
                           {formatFileSize(file.size)} • {formatDate(file.uploadDate)}
                         </p>
-                        {file.variantCount && (
+                        {file.fileType === 'vcf' && file.variantCount && (
                           <p className="text-xs text-gray-400">
                             {file.variantCount.toLocaleString()} variants
+                          </p>
+                        )}
+                        {(file.fileType === 'pdf' || file.fileType === 'csv' || file.fileType === 'txt') && (
+                          <p className="text-xs text-gray-400">
+                            {(() => {
+                              const textFile = file as TextBasedDocument;
+                              const docTypeInfo = DOCUMENT_TYPES[textFile.documentType];
+                              let details = '';
+                              
+                              if (file.fileType === 'pdf') {
+                                const pdfFile = file as PDFReport;
+                                details = pdfFile.pageCount ? ` • ${pdfFile.pageCount} pages` : '';
+                              } else if (file.fileType === 'csv') {
+                                const csvFile = file as CSVFile;
+                                details = csvFile.rowCount ? ` • ${csvFile.rowCount} rows` : '';
+                              } else if (file.fileType === 'txt') {
+                                const txtFile = file as TXTFile;
+                                details = txtFile.lineCount ? ` • ${txtFile.lineCount} lines` : '';
+                              }
+                              
+                              return (
+                                <>
+                                  {docTypeInfo?.icon}{' '}
+                                  {docTypeInfo?.label || `${file.fileType.toUpperCase()} Document`}
+                                  {details}
+                                </>
+                              );
+                            })()}
                           </p>
                         )}
                       </div>
@@ -323,7 +299,7 @@ export const DashboardPage: React.FC = () => {
             </div>
             <h3 className="font-semibold text-gray-800">Upload Data</h3>
             <p className="text-sm text-gray-600">
-              Upload VCF files to analyze your genetic information
+              Upload VCF, PDF, CSV, or TXT files with your health data
             </p>
           </Link>
 
@@ -399,10 +375,10 @@ export const DashboardPage: React.FC = () => {
                 </p>
                 <ul className="mt-2 ml-4 list-disc space-y-1">
                   <li>
-                    <strong>Upload VCF files</strong> - Your genetic data in standard format
+                    <strong>Upload Health Data</strong> - VCF files, medical PDFs, lab results (CSV/TXT)
                   </li>
                   <li>
-                    <strong>AI Analysis</strong> - Get insights and answers about your genetics
+                    <strong>AI Analysis</strong> - Get insights and answers about your health data
                   </li>
                   <li>
                     <strong>Privacy First</strong> - Your data stays secure and private

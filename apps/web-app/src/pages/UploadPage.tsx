@@ -4,7 +4,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { AppLayout } from "../components/AppLayout";
 import { FileUpload } from "../components/FileUpload";
 import { healthDataService } from "../services/health";
-import type { VCFFile } from "../types/health";
+import { DOCUMENT_TYPES } from "../utils/textProcessing";
+import type { HealthDocument, TextBasedDocument, PDFReport, CSVFile, TXTFile } from "../types/health";
 
 export const UploadPage: React.FC = () => {
   const navigate = useNavigate();
@@ -27,7 +28,7 @@ export const UploadPage: React.FC = () => {
     },
   });
 
-  const handleUploadSuccess = (file: VCFFile) => {
+  const handleUploadSuccess = (file: HealthDocument) => {
     setUploadError(null);
     setUploadSuccess(`Successfully uploaded ${file.name}`);
     refetch();
@@ -44,7 +45,7 @@ export const UploadPage: React.FC = () => {
     setTimeout(() => setUploadError(null), 5000);
   };
 
-  const handleDeleteFile = async (file: VCFFile) => {
+  const handleDeleteFile = async (file: HealthDocument) => {
     if (!confirm(`Are you sure you want to delete ${file.name}?`)) return;
     
     try {
@@ -54,7 +55,7 @@ export const UploadPage: React.FC = () => {
     }
   };
 
-  const handleStartChat = (file: VCFFile) => {
+  const handleStartChat = (file: HealthDocument) => {
     // Navigate to chat with this file pre-selected
     navigate(`/chat?file=${file.id}`);
   };
@@ -71,6 +72,7 @@ export const UploadPage: React.FC = () => {
     const statusStyles = {
       uploading: "bg-blue-100 text-blue-800",
       processing: "bg-yellow-100 text-yellow-800",
+      extracting: "bg-orange-100 text-orange-800",
       ready: "bg-green-100 text-green-800",
       failed: "bg-red-100 text-red-800",
     };
@@ -93,7 +95,7 @@ export const UploadPage: React.FC = () => {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Upload Health Data</h1>
           <p className="mt-2 text-gray-600">
-            Upload your VCF files to start analyzing your genetic data with AI
+            Upload your health data files (VCF, PDF, CSV, TXT) to start analyzing with AI
           </p>
         </div>
 
@@ -198,7 +200,7 @@ export const UploadPage: React.FC = () => {
                 </svg>
               </div>
               <h3 className="text-lg font-medium text-gray-900 mb-2">No files uploaded yet</h3>
-              <p className="text-gray-500">Upload your first VCF file to get started</p>
+              <p className="text-gray-500">Upload your first health data file to get started</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -214,11 +216,36 @@ export const UploadPage: React.FC = () => {
                         <div className="flex items-center space-x-4">
                           <span>📁 {formatFileSize(file.size)}</span>
                           <span>📅 {formatDate(file.uploadDate)}</span>
-                          {file.sampleCount && (
+                          {file.fileType === 'vcf' && file.sampleCount && (
                             <span>👥 {file.sampleCount} samples</span>
                           )}
-                          {file.variantCount && (
+                          {file.fileType === 'vcf' && file.variantCount && (
                             <span>🧬 {file.variantCount.toLocaleString()} variants</span>
+                          )}
+                          {(file.fileType === 'pdf' || file.fileType === 'csv' || file.fileType === 'txt') && (
+                            <>
+                              <span>
+                                {(() => {
+                                  const textFile = file as TextBasedDocument;
+                                  const docType = DOCUMENT_TYPES[textFile.documentType];
+                                  return (
+                                    <>
+                                      {docType?.icon}{' '}
+                                      {docType?.label || `${file.fileType.toUpperCase()} Document`}
+                                    </>
+                                  );
+                                })()}
+                              </span>
+                              {file.fileType === 'pdf' && (file as PDFReport).pageCount && (
+                                <span>📄 {(file as PDFReport).pageCount} pages</span>
+                              )}
+                              {file.fileType === 'csv' && (file as CSVFile).rowCount && (
+                                <span>📊 {(file as CSVFile).rowCount} rows</span>
+                              )}
+                              {file.fileType === 'txt' && (file as TXTFile).lineCount && (
+                                <span>📝 {(file as TXTFile).lineCount} lines</span>
+                              )}
+                            </>
                           )}
                         </div>
                       </div>
@@ -245,7 +272,7 @@ export const UploadPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {file.status === "processing" && (
+                  {(file.status === "processing" || file.status === "extracting") && (
                     <div className="mt-4">
                       <div className="flex items-center text-sm text-gray-600 mb-2">
                         <div className="w-4 h-4 animate-spin mr-2">
@@ -258,7 +285,10 @@ export const UploadPage: React.FC = () => {
                             />
                           </svg>
                         </div>
-                        Processing file...
+                        {file.status === "extracting" 
+                          ? "Extracting text from PDF..." 
+                          : "Processing file..."
+                        }
                       </div>
                       {file.progress && (
                         <div className="w-full bg-gray-200 rounded-full h-2">
