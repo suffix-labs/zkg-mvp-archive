@@ -102,11 +102,13 @@ export const AdminDashboardPage: React.FC = () => {
     setIsDeleting(true);
     try {
       await adminService.deleteBetaSignups(Array.from(selectedUsers));
-      
+
       // Refresh the data
       await queryClient.invalidateQueries({ queryKey: ["admin-beta-signups"] });
-      await queryClient.invalidateQueries({ queryKey: ["admin-beta-signup-stats"] });
-      
+      await queryClient.invalidateQueries({
+        queryKey: ["admin-beta-signup-stats"],
+      });
+
       alert(`Successfully deleted ${selectedUsers.size} users!`);
       setSelectedUsers(new Set());
       setShowDeleteModal(false);
@@ -119,17 +121,23 @@ export const AdminDashboardPage: React.FC = () => {
   };
 
   const handleDeleteSingleUser = async (userId: string, userName: string) => {
-    if (!confirm(`Are you sure you want to delete ${userName}? This action cannot be undone.`)) {
+    if (
+      !confirm(
+        `Are you sure you want to delete ${userName}? This action cannot be undone.`,
+      )
+    ) {
       return;
     }
 
     try {
       await adminService.deleteBetaSignup(userId);
-      
+
       // Refresh the data
       await queryClient.invalidateQueries({ queryKey: ["admin-beta-signups"] });
-      await queryClient.invalidateQueries({ queryKey: ["admin-beta-signup-stats"] });
-      
+      await queryClient.invalidateQueries({
+        queryKey: ["admin-beta-signup-stats"],
+      });
+
       alert(`Successfully deleted ${userName}!`);
     } catch (error) {
       console.error("Delete failed:", error);
@@ -284,7 +292,9 @@ export const AdminDashboardPage: React.FC = () => {
                       </td>
                       <td className="px-4 py-3">
                         <button
-                          onClick={() => handleDeleteSingleUser(signup.id, signup.name)}
+                          onClick={() =>
+                            handleDeleteSingleUser(signup.id, signup.name)
+                          }
                           className="text-red-600 hover:text-red-800 text-sm font-medium"
                           title={`Delete ${signup.name}`}
                         >
@@ -304,7 +314,9 @@ export const AdminDashboardPage: React.FC = () => {
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
             <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-lg font-medium text-red-600">Delete Users</h3>
+                <h3 className="text-lg font-medium text-red-600">
+                  Delete Users
+                </h3>
                 <button
                   onClick={() => setShowDeleteModal(false)}
                   className="text-gray-400 hover:text-gray-600"
@@ -316,7 +328,8 @@ export const AdminDashboardPage: React.FC = () => {
 
               <div className="mb-6">
                 <p className="text-sm text-gray-600 mb-2">
-                  Are you sure you want to delete {selectedUsers.size} selected users?
+                  Are you sure you want to delete {selectedUsers.size} selected
+                  users?
                 </p>
                 <p className="text-sm text-red-600 font-medium">
                   This action cannot be undone.
