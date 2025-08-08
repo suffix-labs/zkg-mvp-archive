@@ -85,7 +85,7 @@ export const AdminDashboardPage: React.FC = () => {
       setSelectedUsers(new Set());
       setEmailSubject("");
       setEmailBody("");
-    } catch (error) {
+    } catch {
       alert("Failed to send email. Please try again.");
     }
   };
@@ -101,7 +101,7 @@ export const AdminDashboardPage: React.FC = () => {
       alert(`Successfully deleted ${selectedUsers.size} users!`);
       setSelectedUsers(new Set());
       setShowDeleteModal(false);
-    } catch (error) {
+    } catch {
       alert("Failed to delete users. Please try again.");
     }
   };
@@ -118,7 +118,7 @@ export const AdminDashboardPage: React.FC = () => {
     try {
       await deleteSignupMutation.mutateAsync(userId);
       alert(`Successfully deleted ${userName}!`);
-    } catch (error) {
+    } catch {
       alert("Failed to delete user. Please try again.");
     }
   };

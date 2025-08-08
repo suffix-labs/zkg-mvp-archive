@@ -6,8 +6,6 @@ import { queryKeys } from "../keys";
  * Mutation for sending emails to beta signups
  */
 export const useSendEmailMutation = () => {
-  const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: ({
       userIds,

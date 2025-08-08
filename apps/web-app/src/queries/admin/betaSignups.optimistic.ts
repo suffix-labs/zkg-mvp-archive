@@ -1,5 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { adminService, type BetaSignup } from "../../services/admin";
+import {
+  adminService,
+  type BetaSignup,
+  type BetaSignupsResponse,
+  type BetaSignupStats,
+} from "../../services/admin";
 import { queryKeys } from "../keys";
 
 /**
@@ -27,7 +32,7 @@ export const useOptimisticDeleteBetaSignup = () => {
       // Optimistically update to the new value
       queryClient.setQueryData(
         queryKeys.admin.betaSignups.list(),
-        (old: any) => {
+        (old: BetaSignupsResponse | undefined) => {
           if (!old) return old;
           return {
             ...old,
@@ -90,7 +95,7 @@ export const useOptimisticDeleteBetaSignups = () => {
       // Optimistically update the list
       queryClient.setQueryData(
         queryKeys.admin.betaSignups.list(),
-        (old: any) => {
+        (old: BetaSignupsResponse | undefined) => {
           if (!old) return old;
           const idsToDelete = new Set(signupIds);
           return {
@@ -106,7 +111,7 @@ export const useOptimisticDeleteBetaSignups = () => {
       // Optimistically update the stats
       queryClient.setQueryData(
         queryKeys.admin.betaSignups.stats(),
-        (old: any) => {
+        (old: BetaSignupStats | undefined) => {
           if (!old) return old;
           return {
             ...old,
