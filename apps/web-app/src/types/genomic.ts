@@ -1,7 +1,7 @@
 export interface QuerySubmissionRequest {
   dataset: string;
   query_type: string;
-  query_mode: 'trait' | 'dynamic';
+  query_mode: "trait" | "dynamic";
   snp_region: string;
   // For trait queries
   trait?: string;
@@ -20,7 +20,7 @@ export interface QuerySubmissionResponse {
 export interface QueryDetails {
   dataset: string;
   query_type: string;
-  query_mode: 'trait' | 'dynamic';
+  query_mode: "trait" | "dynamic";
   snp_region: string;
   trait?: string;
   position?: string;
@@ -32,7 +32,7 @@ export interface QueryDetails {
 export interface ProofResults {
   proof_id?: string;
   proof_type?: string;
-  query_mode: 'trait' | 'dynamic';
+  query_mode: "trait" | "dynamic";
   results?: Record<string, unknown>;
   summary?: string;
   generated_at?: string;
@@ -42,7 +42,7 @@ export interface GenomicQuery {
   ID: string;
   Provider: string;
   Type: string;
-  Status: 'completed' | 'processing' | 'failed' | 'requested';
+  Status: "completed" | "processing" | "failed" | "requested";
   QueryDetails?: QueryDetails;
   ProofResults?: ProofResults;
   ErrorMessage?: string;
@@ -79,7 +79,7 @@ export interface ProofUpload {
   id: string;
   dataset_name: string;
   upload_date: string;
-  status: 'generating' | 'uploading' | 'processing' | 'uploaded' | 'failed';
+  status: "generating" | "uploading" | "processing" | "uploaded" | "failed";
   query_count?: number;
   file_size?: number;
   proof_hash?: string;

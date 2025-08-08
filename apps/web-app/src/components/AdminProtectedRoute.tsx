@@ -7,7 +7,9 @@ interface AdminProtectedRouteProps {
   children: ReactNode;
 }
 
-export const AdminProtectedRoute: React.FC<AdminProtectedRouteProps> = ({ children }) => {
+export const AdminProtectedRoute: React.FC<AdminProtectedRouteProps> = ({
+  children,
+}) => {
   const { user, isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
 
@@ -50,8 +52,9 @@ export const AdminProtectedRoute: React.FC<AdminProtectedRouteProps> = ({ childr
               Access Denied
             </h3>
             <p className="text-sm text-gray-500 mb-6">
-              You don't have administrator privileges to access this page. 
-              If you believe you should have access, please contact an administrator.
+              You don't have administrator privileges to access this page. If
+              you believe you should have access, please contact an
+              administrator.
             </p>
             <div className="space-y-3">
               <button

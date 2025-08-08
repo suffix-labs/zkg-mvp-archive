@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { GenomicQuery } from './genomic';
+import type { ReactNode } from "react";
+import type { GenomicQuery } from "./genomic";
 
 export interface QueryDetailsModalProps {
   query: GenomicQuery;

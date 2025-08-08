@@ -1,11 +1,11 @@
 // Authentication types
-export * from './auth';
+export * from "./auth";
 
 // Genomic and proof types
-export * from './genomic';
+export * from "./genomic";
 
 // API utility types
-export * from './api';
+export * from "./api";
 
 // Component prop types
-export * from './components';
+export * from "./components";

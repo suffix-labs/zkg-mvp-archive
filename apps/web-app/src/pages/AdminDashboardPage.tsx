@@ -1,10 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { AppLayout } from "../components/AppLayout";
-import {
-  adminService,
-  type BetaSignupFilter,
-} from "../services/admin";
+import { adminService, type BetaSignupFilter } from "../services/admin";
 
 export const AdminDashboardPage: React.FC = () => {
   const [filter] = useState<BetaSignupFilter>({
@@ -77,7 +74,7 @@ export const AdminDashboardPage: React.FC = () => {
       await adminService.sendEmail(
         Array.from(selectedUsers),
         emailSubject,
-        emailBody
+        emailBody,
       );
 
       alert(`Email sent successfully to ${selectedUsers.size} users!`);
@@ -97,30 +94,46 @@ export const AdminDashboardPage: React.FC = () => {
       <div className="p-6 bg-gray-50 min-h-full">
         {/* Simple Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-800 mb-1">Admin Dashboard</h1>
+          <h1 className="text-2xl font-bold text-gray-800 mb-1">
+            Admin Dashboard
+          </h1>
           <p className="text-gray-600 text-sm">User management and overview</p>
         </div>
 
         {/* Simple Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div className="bg-white p-4 rounded-lg shadow-sm">
-            <h3 className="text-gray-500 text-xs uppercase font-medium">Total Users</h3>
-            <p className="text-2xl font-bold mt-1">{isLoadingStats ? "..." : stats?.total || 0}</p>
+            <h3 className="text-gray-500 text-xs uppercase font-medium">
+              Total Users
+            </h3>
+            <p className="text-2xl font-bold mt-1">
+              {isLoadingStats ? "..." : stats?.total || 0}
+            </p>
           </div>
           <div className="bg-white p-4 rounded-lg shadow-sm">
-            <h3 className="text-gray-500 text-xs uppercase font-medium">This Week</h3>
-            <p className="text-2xl font-bold mt-1">{isLoadingStats ? "..." : stats?.recent || 0}</p>
+            <h3 className="text-gray-500 text-xs uppercase font-medium">
+              This Week
+            </h3>
+            <p className="text-2xl font-bold mt-1">
+              {isLoadingStats ? "..." : stats?.recent || 0}
+            </p>
           </div>
           <div className="bg-white p-4 rounded-lg shadow-sm">
-            <h3 className="text-gray-500 text-xs uppercase font-medium">Newsletter</h3>
-            <p className="text-2xl font-bold mt-1">{isLoadingStats ? "..." : stats?.newsletter_opt_in || 0}</p>
+            <h3 className="text-gray-500 text-xs uppercase font-medium">
+              Newsletter
+            </h3>
+            <p className="text-2xl font-bold mt-1">
+              {isLoadingStats ? "..." : stats?.newsletter_opt_in || 0}
+            </p>
           </div>
         </div>
 
         {/* User Management */}
         <div className="bg-white rounded-lg shadow-sm">
           <div className="p-4 border-b border-gray-200 flex justify-between items-center">
-            <h2 className="text-lg font-medium">Users ({filteredSignups.length})</h2>
+            <h2 className="text-lg font-medium">
+              Users ({filteredSignups.length})
+            </h2>
             <div className="flex items-center space-x-3">
               {selectedUsers.size > 0 && (
                 <button
@@ -141,7 +154,9 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {isLoadingSignups ? (
-            <div className="p-8 text-center text-gray-500">Loading users...</div>
+            <div className="p-8 text-center text-gray-500">
+              Loading users...
+            </div>
           ) : filteredSignups.length === 0 ? (
             <div className="p-8 text-center text-gray-500">No users found.</div>
           ) : (
@@ -152,15 +167,26 @@ export const AdminDashboardPage: React.FC = () => {
                     <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                       <input
                         type="checkbox"
-                        checked={selectedUsers.size === filteredSignups.length && filteredSignups.length > 0}
+                        checked={
+                          selectedUsers.size === filteredSignups.length &&
+                          filteredSignups.length > 0
+                        }
                         onChange={handleSelectAll}
                         className="rounded border-gray-300"
                       />
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Organization</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Interest</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Joined</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      User
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Organization
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Interest
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Joined
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
@@ -176,8 +202,12 @@ export const AdminDashboardPage: React.FC = () => {
                       </td>
                       <td className="px-4 py-3">
                         <div>
-                          <div className="text-sm font-medium text-gray-900">{signup.name}</div>
-                          <div className="text-xs text-gray-500">{signup.email}</div>
+                          <div className="text-sm font-medium text-gray-900">
+                            {signup.name}
+                          </div>
+                          <div className="text-xs text-gray-500">
+                            {signup.email}
+                          </div>
                         </div>
                       </td>
                       <td className="px-4 py-3 text-sm text-gray-900">
@@ -219,7 +249,9 @@ export const AdminDashboardPage: React.FC = () => {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Subject
+                  </label>
                   <input
                     type="text"
                     value={emailSubject}
@@ -230,7 +262,9 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Message
+                  </label>
                   <textarea
                     value={emailBody}
                     onChange={(e) => setEmailBody(e.target.value)}
