@@ -227,12 +227,7 @@ export const DashboardPage: React.FC = () => {
             ) : safeQueries.length === 0 ? (
               <div className="p-6 text-center">
                 <p className="text-gray-500 mb-3">No queries yet</p>
-                <Link
-                  to="/query"
-                  className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
-                >
-                  Create First Query
-                </Link>
+                <p className="text-sm text-gray-400">Query functionality coming soon</p>
               </div>
             ) : (
               <div className="p-4">
@@ -269,12 +264,9 @@ export const DashboardPage: React.FC = () => {
                 </div>
                 {safeQueries.length > 3 && (
                   <div className="mt-3 text-center">
-                    <Link
-                      to="/queries"
-                      className="text-blue-600 hover:underline text-sm"
-                    >
-                      View all {safeQueries.length} queries
-                    </Link>
+                    <span className="text-gray-400 text-sm">
+                      Showing {Math.min(3, safeQueries.length)} of {safeQueries.length} queries
+                    </span>
                   </div>
                 )}
               </div>
@@ -302,12 +294,7 @@ export const DashboardPage: React.FC = () => {
             ) : !Array.isArray(proofs) || proofs.length === 0 ? (
               <div className="p-6 text-center">
                 <p className="text-gray-500 mb-3">No proofs provided yet</p>
-                <Link
-                  to="/become-provider"
-                  className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-purple-600 hover:bg-purple-700"
-                >
-                  Start Providing Proofs
-                </Link>
+                <p className="text-sm text-gray-400">Provider functionality coming soon</p>
               </div>
             ) : (
               <div className="p-4">
@@ -340,12 +327,9 @@ export const DashboardPage: React.FC = () => {
                 </div>
                 {proofs.length > 3 && (
                   <div className="mt-3 text-center">
-                    <Link
-                      to="/become-provider"
-                      className="text-purple-600 hover:underline text-sm"
-                    >
-                      View all {proofs.length} proofs
-                    </Link>
+                    <span className="text-gray-400 text-sm">
+                      Showing {Math.min(3, proofs.length)} of {proofs.length} proofs
+                    </span>
                   </div>
                 )}
               </div>
@@ -355,11 +339,8 @@ export const DashboardPage: React.FC = () => {
 
         {/* Quick Actions */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Link
-            to="/query"
-            className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-2 border-transparent hover:border-blue-500"
-          >
-            <div className="text-blue-600 mb-3">
+          <div className="bg-white p-6 rounded-lg shadow-md border-2 border-gray-200">
+            <div className="text-gray-400 mb-3">
               <svg
                 className="w-8 h-8"
                 fill="none"
@@ -374,17 +355,14 @@ export const DashboardPage: React.FC = () => {
                 />
               </svg>
             </div>
-            <h3 className="font-semibold text-gray-800">Query Data</h3>
-            <p className="text-sm text-gray-600">
-              Search genomic datasets with zero-knowledge proofs
+            <h3 className="font-semibold text-gray-500">Query Data</h3>
+            <p className="text-sm text-gray-400">
+              Coming soon - Search genomic datasets with zero-knowledge proofs
             </p>
-          </Link>
+          </div>
 
-          <Link
-            to="/become-provider"
-            className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-2 border-transparent hover:border-purple-500"
-          >
-            <div className="text-purple-600 mb-3">
+          <div className="bg-white p-6 rounded-lg shadow-md border-2 border-gray-200">
+            <div className="text-gray-400 mb-3">
               <svg
                 className="w-8 h-8"
                 fill="none"
@@ -399,11 +377,11 @@ export const DashboardPage: React.FC = () => {
                 />
               </svg>
             </div>
-            <h3 className="font-semibold text-gray-800">Provide Data</h3>
-            <p className="text-sm text-gray-600">
-              Provide genomic proofs and earn from queries
+            <h3 className="font-semibold text-gray-500">Provide Data</h3>
+            <p className="text-sm text-gray-400">
+              Coming soon - Provide genomic proofs and earn from queries
             </p>
-          </Link>
+          </div>
 
           <div className="bg-white p-6 rounded-lg shadow-md">
             <div className="text-gray-600 mb-3">

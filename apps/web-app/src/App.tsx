@@ -7,8 +7,6 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { DashboardPage } from "./pages/DashboardPage";
-import { BecomeProviderPage } from "./pages/BecomeProviderPage";
-import { QueryPage } from "./pages/QueryPage";
 import { AdminDashboardPage } from "./pages/AdminDashboardPage";
 
 // Create a client for TanStack Query
@@ -39,24 +37,6 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <DashboardPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/become-provider"
-                element={
-                  <ProtectedRoute>
-                    <ErrorBoundary>
-                      <BecomeProviderPage />
-                    </ErrorBoundary>
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/query"
-                element={
-                  <ProtectedRoute>
-                    <QueryPage />
                   </ProtectedRoute>
                 }
               />
