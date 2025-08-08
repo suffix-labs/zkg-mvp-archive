@@ -55,8 +55,8 @@ func (c *AdminController) RegisterRoutes(router *gin.Engine) {
 // adminMiddleware checks if the user has admin privileges
 func (c *AdminController) adminMiddleware() gin.HandlerFunc {
 	return func(ctx *gin.Context) {
-		// Get email from auth middleware
-		emailInterface, exists := ctx.Get("email")
+		// Get admin status from auth middleware context
+		isAdminInterface, exists := ctx.Get("is_admin")
 		if !exists {
 			ctx.JSON(http.StatusUnauthorized, gin.H{
 				"error": "Authentication required",
@@ -65,33 +65,8 @@ func (c *AdminController) adminMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		email, ok := emailInterface.(string)
-		if !ok {
-			ctx.JSON(http.StatusForbidden, gin.H{
-				"error": "Access denied",
-			})
-			ctx.Abort()
-			return
-		}
-
-		// Admin emails - in production, store this in database or environment
-		adminEmails := []string{
-			"admin@zkgenomics.xyz",
-			"support@zkgenomics.xyz",
-			"thomas@zkgenomics.xyz",
-			"catherine@zkgenomics.xyz",
-			// Add more admin emails as needed
-		}
-
-		isAdmin := false
-		for _, adminEmail := range adminEmails {
-			if email == adminEmail {
-				isAdmin = true
-				break
-			}
-		}
-
-		if !isAdmin {
+		isAdmin, ok := isAdminInterface.(bool)
+		if !ok || !isAdmin {
 			ctx.JSON(http.StatusForbidden, gin.H{
 				"error": "Admin access required",
 			})

@@ -54,6 +54,7 @@ func AuthMiddleware(authService service.AuthServiceInterface) gin.HandlerFunc {
 		// Add user ID and other claims to the context
 		c.Set("userID", claims["sub"])
 		c.Set("email", claims["email"])
+		c.Set("is_admin", claims["is_admin"])
 		c.Set("claims", claims)
 
 		c.Next()

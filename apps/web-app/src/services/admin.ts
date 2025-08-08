@@ -64,13 +64,16 @@ class AdminService {
   };
 
   // Get beta signups with filtering and pagination
-  async getBetaSignups(filter: BetaSignupFilter = {}): Promise<BetaSignupsResponse> {
+  async getBetaSignups(
+    filter: BetaSignupFilter = {},
+  ): Promise<BetaSignupsResponse> {
     const params = new URLSearchParams();
-    
+
     if (filter.email) params.append("email", filter.email);
     if (filter.interest) params.append("interest", filter.interest);
     if (filter.organization) params.append("organization", filter.organization);
-    if (filter.newsletter !== undefined) params.append("newsletter", filter.newsletter.toString());
+    if (filter.newsletter !== undefined)
+      params.append("newsletter", filter.newsletter.toString());
     if (filter.start_date) params.append("start_date", filter.start_date);
     if (filter.end_date) params.append("end_date", filter.end_date);
     if (filter.limit) params.append("limit", filter.limit.toString());
@@ -78,8 +81,12 @@ class AdminService {
 
     const queryString = params.toString();
     const endpoint = `/api/admin/beta-signups${queryString ? `?${queryString}` : ""}`;
-    
-    return protectedApiRequest<BetaSignupsResponse>(endpoint, {}, this.getAuthHeaders);
+
+    return protectedApiRequest<BetaSignupsResponse>(
+      endpoint,
+      {},
+      this.getAuthHeaders,
+    );
   }
 
   // Get beta signup statistics
@@ -87,19 +94,23 @@ class AdminService {
     return protectedApiRequest<BetaSignupStats>(
       "/api/admin/beta-signups/stats",
       {},
-      this.getAuthHeaders
+      this.getAuthHeaders,
     );
   }
 
   // Export beta signups
-  async exportBetaSignups(format: "csv" | "json" = "csv", filter: BetaSignupFilter = {}): Promise<Blob> {
+  async exportBetaSignups(
+    format: "csv" | "json" = "csv",
+    filter: BetaSignupFilter = {},
+  ): Promise<Blob> {
     const params = new URLSearchParams();
     params.append("format", format);
-    
+
     if (filter.email) params.append("email", filter.email);
     if (filter.interest) params.append("interest", filter.interest);
     if (filter.organization) params.append("organization", filter.organization);
-    if (filter.newsletter !== undefined) params.append("newsletter", filter.newsletter.toString());
+    if (filter.newsletter !== undefined)
+      params.append("newsletter", filter.newsletter.toString());
     if (filter.start_date) params.append("start_date", filter.start_date);
     if (filter.end_date) params.append("end_date", filter.end_date);
 
@@ -112,9 +123,12 @@ class AdminService {
       headers.Authorization = `Bearer ${token}`;
     }
 
-    const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8080"}${endpoint}`, {
-      headers,
-    });
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL || "http://localhost:8080"}${endpoint}`,
+      {
+        headers,
+      },
+    );
 
     if (!response.ok) {
       throw new Error(`Export failed: ${response.statusText}`);
@@ -136,7 +150,11 @@ class AdminService {
   }
 
   // Send email to selected users
-  async sendEmail(userIds: string[], subject: string, body: string): Promise<void> {
+  async sendEmail(
+    userIds: string[],
+    subject: string,
+    body: string,
+  ): Promise<void> {
     const payload = {
       user_ids: userIds,
       subject,
@@ -150,7 +168,7 @@ class AdminService {
         body: JSON.stringify(payload),
         headers: { "Content-Type": "application/json" },
       },
-      this.getAuthHeaders
+      this.getAuthHeaders,
     );
   }
 }

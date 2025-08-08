@@ -57,15 +57,6 @@ export const DashboardPage: React.FC = () => {
     processingProofs: 0, // No processing status in current API response
   };
 
-  const getUserInitials = (name: string): string => {
-    return name
-      .split(" ")
-      .map((part) => part.charAt(0))
-      .join("")
-      .toUpperCase()
-      .slice(0, 2);
-  };
-
   const formatDate = (dateString: string): string => {
     return new Date(dateString).toLocaleDateString();
   };
@@ -136,15 +127,6 @@ export const DashboardPage: React.FC = () => {
               Securely analyze and provide genomic data with zero-knowledge
               proofs
             </p>
-          </div>
-          <div className="bg-white p-4 rounded-lg shadow-md flex items-center space-x-4">
-            <div className="bg-blue-600 rounded-full h-12 w-12 flex items-center justify-center text-white font-bold">
-              {user?.name ? getUserInitials(user.name) : "?"}
-            </div>
-            <div>
-              <p className="text-sm text-gray-500">Logged in as</p>
-              <p className="text-sm text-gray-600 mt-1">{user?.email}</p>
-            </div>
           </div>
         </div>
 

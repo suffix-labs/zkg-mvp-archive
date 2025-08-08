@@ -44,7 +44,7 @@ export async function apiRequest<T>(
   endpoint: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const url = `${API_CONFIG.BASE_URL.replace(/\/$/, '')}${endpoint}`;
+  const url = `${API_CONFIG.BASE_URL.replace(/\/$/, "")}${endpoint}`;
 
   const config: RequestInit = {
     headers: {

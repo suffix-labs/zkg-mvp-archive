@@ -15,6 +15,7 @@ type User struct {
 	Email        string    `bun:"email,unique,notnull" json:"email"`
 	Name         string    `bun:"name,notnull" json:"name"`
 	PasswordHash string    `bun:"password_hash,notnull" json:"-"` // Exclude from JSON for security
+	IsAdmin      bool      `bun:"is_admin,notnull,default:false" json:"is_admin"`
 	CreatedAt    time.Time `bun:"created_at,notnull,default:current_timestamp" json:"created_at"`
 	UpdatedAt    time.Time `bun:"updated_at,notnull,default:current_timestamp" json:"updated_at"`
 
