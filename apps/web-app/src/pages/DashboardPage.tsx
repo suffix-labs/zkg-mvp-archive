@@ -1,39 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../hooks/useAuth";
 import { AppLayout } from "../components/AppLayout";
-import { healthDataService } from "../services/health";
-import { DOCUMENT_TYPES } from "../utils/textProcessing";
-import type { TextBasedDocument, PDFReport, CSVFile, TXTFile } from "../types/health";
 
 export const DashboardPage: React.FC = () => {
   const { user } = useAuth();
-
-  // Fetch user's uploaded files
-  const { data: uploadedFiles = [], isLoading: isLoadingFiles } = useQuery({
-    queryKey: ["uploaded-files"],
-    queryFn: () => healthDataService.getUploadedFiles(),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-  });
-
-  // Fetch user's chat sessions
-  const { data: chatSessions = [], isLoading: isLoadingSessions } = useQuery({
-    queryKey: ["chat-sessions"],
-    queryFn: () => healthDataService.getChatSessions(),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-  });
-
-  const readyFiles = uploadedFiles.filter(f => f.status === "ready");
-  const recentChats = chatSessions.slice(0, 3);
-
-  const formatDate = (dateString: string): string => {
-    return new Date(dateString).toLocaleDateString();
-  };
-
-  const formatFileSize = (bytes: number): string => {
-    return healthDataService.formatFileSize(bytes);
-  };
 
   return (
     <AppLayout>
@@ -44,235 +15,124 @@ export const DashboardPage: React.FC = () => {
             Welcome back{user?.name ? `, ${user.name}` : ""}
           </h1>
           <p className="text-gray-600 mt-2">
-            Upload your health data and chat with AI to understand your genetic information
+            Your personal health data platform is being built. Get ready to upload and analyze your health information with AI.
           </p>
+        </div>
+
+        {/* Quick Stats - Static Preview */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
+            <h3 className="text-gray-500 text-sm uppercase font-semibold">
+              Files Ready
+            </h3>
+            <div className="flex items-baseline">
+              <p className="text-3xl font-bold text-gray-400">0</p>
+              <span className="ml-2 text-sm text-gray-400">files uploaded</span>
+            </div>
+            <p className="text-gray-500 text-sm mt-2">
+              Upload feature coming soon
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+            <h3 className="text-gray-500 text-sm uppercase font-semibold">
+              AI Chats
+            </h3>
+            <div className="flex items-baseline">
+              <p className="text-3xl font-bold text-gray-400">0</p>
+              <span className="ml-2 text-sm text-gray-400">conversations</span>
+            </div>
+            <p className="text-gray-500 text-sm mt-2">
+              Chat feature in development
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500">
+            <h3 className="text-gray-500 text-sm uppercase font-semibold">
+              Health Insights
+            </h3>
+            <div className="flex items-baseline">
+              <p className="text-3xl font-bold text-gray-400">0</p>
+              <span className="ml-2 text-sm text-gray-400">insights generated</span>
+            </div>
+            <p className="text-gray-500 text-sm mt-2">
+              AI analysis coming soon
+            </p>
+          </div>
         </div>
 
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-          {/* Recent Files */}
+          {/* Recent Files - Coming Soon */}
           <div className="bg-white rounded-lg shadow-md overflow-hidden">
             <div className="px-6 py-4 bg-blue-600 text-white flex justify-between items-center">
-              <h2 className="text-xl font-semibold">Recent Files</h2>
+              <h2 className="text-xl font-semibold">Your Health Files</h2>
               <Link
                 to="/upload"
                 className="text-sm text-blue-100 hover:text-white underline"
               >
-                View All
+                Upload Files
               </Link>
             </div>
-
-            {isLoadingFiles ? (
-              <div className="p-4">
-                <div className="animate-pulse space-y-3">
-                  {[...Array(3)].map((_, i) => (
-                    <div key={i} className="flex justify-between items-center py-2">
-                      <div className="flex-1">
-                        <div className="h-4 bg-gray-200 rounded mb-2"></div>
-                        <div className="h-3 bg-gray-200 rounded w-2/3"></div>
-                      </div>
-                      <div className="h-6 bg-gray-200 rounded w-16"></div>
-                    </div>
-                  ))}
-                </div>
+            
+            <div className="p-6 text-center">
+              <div className="w-16 h-16 mx-auto mb-4 text-gray-300">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                  />
+                </svg>
               </div>
-            ) : uploadedFiles.length === 0 ? (
-              <div className="p-6 text-center">
-                <div className="w-12 h-12 mx-auto mb-4 text-gray-300">
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                    />
-                  </svg>
-                </div>
-                <p className="text-gray-500 mb-3">No files uploaded yet</p>
-                <Link
-                  to="/upload"
-                  className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
-                >
-                  Upload Your First File
-                </Link>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">No files uploaded yet</h3>
+              <p className="text-gray-500 mb-4">
+                Upload your health data files to get started with AI analysis
+              </p>
+              <div className="space-y-2 text-sm text-gray-600">
+                <p>📄 PDF medical reports</p>
+                <p>🧬 VCF genetic data files</p>
+                <p>📊 CSV lab results</p>
+                <p>📝 TXT clinical notes</p>
               </div>
-            ) : (
-              <div className="p-4">
-                <div className="space-y-3">
-                  {uploadedFiles.slice(0, 3).map((file) => (
-                    <div
-                      key={file.id}
-                      className="flex justify-between items-center p-3 border border-gray-200 rounded-lg hover:shadow-sm transition-shadow"
-                    >
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">
-                          {file.name}
-                        </p>
-                        <p className="text-xs text-gray-500 mt-1">
-                          {formatFileSize(file.size)} • {formatDate(file.uploadDate)}
-                        </p>
-                        {file.fileType === 'vcf' && file.variantCount && (
-                          <p className="text-xs text-gray-400">
-                            {file.variantCount.toLocaleString()} variants
-                          </p>
-                        )}
-                        {(file.fileType === 'pdf' || file.fileType === 'csv' || file.fileType === 'txt') && (
-                          <p className="text-xs text-gray-400">
-                            {(() => {
-                              const textFile = file as TextBasedDocument;
-                              const docTypeInfo = DOCUMENT_TYPES[textFile.documentType];
-                              let details = '';
-                              
-                              if (file.fileType === 'pdf') {
-                                const pdfFile = file as PDFReport;
-                                details = pdfFile.pageCount ? ` • ${pdfFile.pageCount} pages` : '';
-                              } else if (file.fileType === 'csv') {
-                                const csvFile = file as CSVFile;
-                                details = csvFile.rowCount ? ` • ${csvFile.rowCount} rows` : '';
-                              } else if (file.fileType === 'txt') {
-                                const txtFile = file as TXTFile;
-                                details = txtFile.lineCount ? ` • ${txtFile.lineCount} lines` : '';
-                              }
-                              
-                              return (
-                                <>
-                                  {docTypeInfo?.icon}{' '}
-                                  {docTypeInfo?.label || `${file.fileType.toUpperCase()} Document`}
-                                  {details}
-                                </>
-                              );
-                            })()}
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <span
-                          className={`px-2 py-1 rounded-full text-xs font-medium ${
-                            file.status === "ready"
-                              ? "bg-green-100 text-green-800"
-                              : file.status === "processing"
-                              ? "bg-yellow-100 text-yellow-800"
-                              : file.status === "failed"
-                              ? "bg-red-100 text-red-800"
-                              : "bg-blue-100 text-blue-800"
-                          }`}
-                        >
-                          {file.status.charAt(0).toUpperCase() + file.status.slice(1)}
-                        </span>
-                        {file.status === "ready" && (
-                          <Link
-                            to={`/chat?file=${file.id}`}
-                            className="text-xs text-blue-600 hover:text-blue-800 font-medium"
-                          >
-                            Chat
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                {uploadedFiles.length > 3 && (
-                  <div className="mt-3 text-center">
-                    <Link
-                      to="/upload"
-                      className="text-blue-600 hover:underline text-sm"
-                    >
-                      View all {uploadedFiles.length} files
-                    </Link>
-                  </div>
-                )}
-              </div>
-            )}
+            </div>
           </div>
 
-          {/* Recent Chats */}
+          {/* Recent Chats - Coming Soon */}
           <div className="bg-white rounded-lg shadow-md overflow-hidden">
             <div className="px-6 py-4 bg-green-600 text-white flex justify-between items-center">
-              <h2 className="text-xl font-semibold">Recent Chats</h2>
+              <h2 className="text-xl font-semibold">AI Chat Sessions</h2>
               <Link
                 to="/chat"
                 className="text-sm text-green-100 hover:text-white underline"
               >
-                View All
+                Start Chat
               </Link>
             </div>
-
-            {isLoadingSessions ? (
-              <div className="p-4">
-                <div className="animate-pulse space-y-3">
-                  {[...Array(3)].map((_, i) => (
-                    <div key={i} className="flex justify-between items-center py-2">
-                      <div className="flex-1">
-                        <div className="h-4 bg-gray-200 rounded mb-2"></div>
-                        <div className="h-3 bg-gray-200 rounded w-2/3"></div>
-                      </div>
-                      <div className="h-6 bg-gray-200 rounded w-16"></div>
-                    </div>
-                  ))}
-                </div>
+            
+            <div className="p-6 text-center">
+              <div className="w-16 h-16 mx-auto mb-4 text-gray-300">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  />
+                </svg>
               </div>
-            ) : chatSessions.length === 0 ? (
-              <div className="p-6 text-center">
-                <div className="w-12 h-12 mx-auto mb-4 text-gray-300">
-                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                    />
-                  </svg>
-                </div>
-                <p className="text-gray-500 mb-3">No chat sessions yet</p>
-                {readyFiles.length > 0 ? (
-                  <Link
-                    to="/chat"
-                    className="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700"
-                  >
-                    Start Your First Chat
-                  </Link>
-                ) : (
-                  <p className="text-xs text-gray-400">Upload files first to start chatting</p>
-                )}
+              <h3 className="text-lg font-medium text-gray-900 mb-2">No chat sessions yet</h3>
+              <p className="text-gray-500 mb-4">
+                Chat with AI about your health data once you upload files
+              </p>
+              <div className="space-y-2 text-sm text-gray-600">
+                <p>💬 Ask questions about your data</p>
+                <p>🤖 Get AI-powered insights</p>
+                <p>📈 Understand trends and patterns</p>
+                <p>🔒 All conversations are private</p>
               </div>
-            ) : (
-              <div className="p-4">
-                <div className="space-y-3">
-                  {recentChats.map((session) => (
-                    <div
-                      key={session.id}
-                      className="p-3 border border-gray-200 rounded-lg hover:shadow-sm transition-shadow"
-                    >
-                      <div className="flex justify-between items-start mb-2">
-                        <p className="text-sm font-medium text-gray-900 truncate flex-1 mr-2">
-                          {session.name}
-                        </p>
-                        <Link
-                          to={`/chat`}
-                          className="text-xs text-green-600 hover:text-green-800 font-medium"
-                        >
-                          Open
-                        </Link>
-                      </div>
-                      <div className="flex justify-between items-center text-xs text-gray-500">
-                        <span>{session.messages.length} messages</span>
-                        <span>{formatDate(session.updatedAt)}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                {chatSessions.length > 3 && (
-                  <div className="mt-3 text-center">
-                    <Link
-                      to="/chat"
-                      className="text-green-600 hover:underline text-sm"
-                    >
-                      View all {chatSessions.length} chats
-                    </Link>
-                  </div>
-                )}
-              </div>
-            )}
+            </div>
           </div>
         </div>
 
@@ -297,10 +157,14 @@ export const DashboardPage: React.FC = () => {
                 />
               </svg>
             </div>
-            <h3 className="font-semibold text-gray-800">Upload Data</h3>
+            <h3 className="font-semibold text-gray-800">Upload Health Data</h3>
             <p className="text-sm text-gray-600">
               Upload VCF, PDF, CSV, or TXT files with your health data
             </p>
+            <div className="mt-2 inline-flex items-center text-xs text-blue-600">
+              <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-1"></div>
+              Coming Soon
+            </div>
           </Link>
 
           <Link
@@ -326,6 +190,10 @@ export const DashboardPage: React.FC = () => {
             <p className="text-sm text-gray-600">
               Ask questions about your health data and get insights
             </p>
+            <div className="mt-2 inline-flex items-center text-xs text-green-600">
+              <div className="w-1.5 h-1.5 bg-green-500 rounded-full mr-1"></div>
+              In Development
+            </div>
           </Link>
 
           <div className="bg-white p-6 rounded-lg shadow-md">
@@ -348,14 +216,18 @@ export const DashboardPage: React.FC = () => {
             <p className="text-sm text-gray-600">
               Learn how to use the platform and understand your data
             </p>
+            <div className="mt-2 inline-flex items-center text-xs text-gray-500">
+              <div className="w-1.5 h-1.5 bg-gray-400 rounded-full mr-1"></div>
+              Available Now
+            </div>
           </div>
         </div>
 
-        {/* Info Panel */}
-        <div className="mt-8 bg-blue-50 border border-blue-200 rounded-md p-6">
-          <div className="flex">
+        {/* Platform Overview */}
+        <div className="mt-8 bg-gradient-to-r from-blue-50 to-green-50 border border-blue-200 rounded-lg p-6">
+          <div className="flex items-center mb-4">
             <svg
-              className="h-5 w-5 text-blue-400"
+              className="h-6 w-6 text-blue-500 mr-3"
               viewBox="0 0 20 20"
               fill="currentColor"
             >
@@ -365,29 +237,35 @@ export const DashboardPage: React.FC = () => {
                 clipRule="evenodd"
               />
             </svg>
-            <div className="ml-3">
-              <h3 className="text-sm font-medium text-blue-800">
-                About Your Health Data Platform
-              </h3>
-              <div className="mt-2 text-sm text-blue-700">
-                <p>
-                  This platform helps you understand your genetic information through AI:
-                </p>
-                <ul className="mt-2 ml-4 list-disc space-y-1">
-                  <li>
-                    <strong>Upload Health Data</strong> - VCF files, medical PDFs, lab results (CSV/TXT)
-                  </li>
-                  <li>
-                    <strong>AI Analysis</strong> - Get insights and answers about your health data
-                  </li>
-                  <li>
-                    <strong>Privacy First</strong> - Your data stays secure and private
-                  </li>
-                  <li>
-                    <strong>Easy to Use</strong> - No technical expertise required
-                  </li>
-                </ul>
-              </div>
+            <h3 className="text-lg font-medium text-gray-800">
+              Your Personal Health Data Platform
+            </h3>
+          </div>
+          <div className="text-gray-700">
+            <p className="mb-4">
+              We're building a comprehensive platform that helps you understand your health through AI:
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <ul className="space-y-2">
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                  <strong>Secure File Upload</strong> - Multiple health data formats supported
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                  <strong>AI-Powered Analysis</strong> - Get insights from your data
+                </li>
+              </ul>
+              <ul className="space-y-2">
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                  <strong>Privacy First</strong> - Your data stays secure and private
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
+                  <strong>Easy to Use</strong> - No technical expertise required
+                </li>
+              </ul>
             </div>
           </div>
         </div>
