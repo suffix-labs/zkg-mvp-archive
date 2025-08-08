@@ -118,9 +118,24 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
                 >
                   <span id="button-text">Join Beta Waitlist</span>
                   <span id="button-spinner" class="hidden">
-                    <svg class="inline-block animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    <svg
+                      class="inline-block animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        class="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        stroke-width="4"></circle>
+                      <path
+                        class="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      ></path>
                     </svg>
                     Processing...
                   </span>
@@ -132,7 +147,7 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
             <div id="success-message" class="hidden text-center py-8">
               <div class="bg-green-50 border border-green-200 rounded-lg p-6">
                 <div class="flex items-center justify-center mb-4">
-                  <div class="w-8 h-8 text-green-500" set:html={checkIcon}></div>
+                  <div class="w-8 h-8 text-green-500" set:html={checkIcon} />
                 </div>
                 <h3 class="text-lg font-semibold text-green-900 mb-2">
                   Thank you for joining!
@@ -152,16 +167,20 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
             </div>
 
             <!-- Already Registered Message (Hidden by default) -->
-            <div id="already-registered-message" class="hidden text-center py-8">
+            <div
+              id="already-registered-message"
+              class="hidden text-center py-8"
+            >
               <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
                 <div class="flex items-center justify-center mb-4">
-                  <div class="w-8 h-8 text-blue-500" set:html={checkIcon}></div>
+                  <div class="w-8 h-8 text-blue-500" set:html={checkIcon} />
                 </div>
                 <h3 class="text-lg font-semibold text-blue-900 mb-2">
                   You're already on the list!
                 </h3>
                 <p class="text-blue-700">
-                  This email address is already registered for our beta program. We'll notify you as soon as beta access is available.
+                  This email address is already registered for our beta program.
+                  We'll notify you as soon as beta access is available.
                 </p>
                 <div class="mt-6">
                   <a
@@ -178,7 +197,10 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
             <div id="error-message" class="hidden text-center py-8">
               <div class="bg-red-50 border border-red-200 rounded-lg p-6">
                 <div class="flex items-center justify-center mb-4">
-                  <div class="w-8 h-8 text-red-500" set:html={alertTriangleIcon}></div>
+                  <div
+                    class="w-8 h-8 text-red-500"
+                    set:html={alertTriangleIcon}
+                  />
                 </div>
                 <h3 class="text-lg font-semibold text-red-900 mb-2">
                   Oops! Something went wrong
@@ -207,14 +229,17 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
         console.log("Using PUBLIC_API_URL:", import.meta.env.PUBLIC_API_URL);
         return import.meta.env.PUBLIC_API_URL;
       }
-      
+
       // Use production API URL if on production domain
       const currentHost = window.location.hostname;
-      if (currentHost === 'zkgenomics.com' || currentHost === 'www.zkgenomics.com') {
-        console.log("Using production API URL: https://api.zkgenomics.com");
-        return "https://api.zkgenomics.com";
+      if (
+        currentHost === "zkgenomics.xyz" ||
+        currentHost === "www.zkgenomics.xyz"
+      ) {
+        console.log("Using production API URL: https://api.zkgenomics.xyz");
+        return "https://api.zkgenomics.xyz";
       }
-      
+
       console.log("Using default API URL: http://localhost:8080");
       return "http://localhost:8080";
     };
@@ -234,7 +259,9 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
     // Form submission
     const form = document.getElementById("beta-form");
     const successMessage = document.getElementById("success-message");
-    const alreadyRegisteredMessage = document.getElementById("already-registered-message");
+    const alreadyRegisteredMessage = document.getElementById(
+      "already-registered-message",
+    );
     const errorMessage = document.getElementById("error-message");
     const errorText = document.getElementById("error-text");
     const submitButton = document.getElementById("submit-button");
@@ -339,13 +366,18 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
             console.log("Error response data:", errorData);
 
             // Handle specific error cases
-            if (response.status === 409 || errorData.error?.includes("already registered") || errorData.error?.includes("already exists")) {
+            if (
+              response.status === 409 ||
+              errorData.error?.includes("already registered") ||
+              errorData.error?.includes("already exists")
+            ) {
               // Show the friendly "already registered" message instead of an error
               setLoading(false);
               showAlreadyRegistered();
               return;
             } else {
-              errorMessage = errorData.error || errorData.message || errorMessage;
+              errorMessage =
+                errorData.error || errorData.message || errorMessage;
             }
           } catch (parseError) {
             console.error("Failed to parse error response:", parseError);
@@ -367,9 +399,14 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
 
         // Network or other errors
         if (error.message === "Failed to fetch") {
-          showError("Unable to connect to the server. Please check your internet connection and try again.");
+          showError(
+            "Unable to connect to the server. Please check your internet connection and try again.",
+          );
         } else {
-          showError(error.message || "An unexpected error occurred. Please try again later.");
+          showError(
+            error.message ||
+              "An unexpected error occurred. Please try again later.",
+          );
         }
       }
     });
