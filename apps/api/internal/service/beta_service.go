@@ -412,3 +412,34 @@ func (s *BetaService) exportToCSV(signups []BetaSignupWithStats) ([]byte, error)
 func (s *BetaService) exportToJSON(signups []BetaSignupWithStats) ([]byte, error) {
 	return json.MarshalIndent(signups, "", "  ")
 }
+
+// DeleteBetaSignup deletes a beta signup by ID
+func (s *BetaService) DeleteBetaSignup(ctx context.Context, signupID string) error {
+	// Validate input
+	if strings.TrimSpace(signupID) == "" {
+		return errors.New("signup ID is required")
+	}
+
+	// Check if the signup exists
+	var existingSignup models.BetaSignup
+	err := s.db.NewSelect().
+		Model(&existingSignup).
+		Where("id = ?", signupID).
+		Scan(ctx)
+
+	if err != nil {
+		return errors.New("beta signup not found")
+	}
+
+	// Delete the signup
+	_, err = s.db.NewDelete().
+		Model((*models.BetaSignup)(nil)).
+		Where("id = ?", signupID).
+		Exec(ctx)
+
+	if err != nil {
+		return fmt.Errorf("failed to delete beta signup: %w", err)
+	}
+
+	return nil
+}
