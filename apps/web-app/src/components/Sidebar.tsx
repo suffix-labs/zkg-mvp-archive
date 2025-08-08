@@ -10,6 +10,8 @@ export const Sidebar: React.FC = () => {
 
   const baseNavItems = [
     { path: "/dashboard", label: "Home" },
+    { path: "/upload", label: "Upload" },
+    { path: "/chat", label: "Chat" },
   ];
 
   // Add admin option if user is admin
