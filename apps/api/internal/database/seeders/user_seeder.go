@@ -3,6 +3,7 @@ package seeders
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/zkgenomics/zkgenomics-api/internal/database"
 	"github.com/zkgenomics/zkgenomics-api/internal/models"
@@ -17,6 +18,25 @@ type UserSeeder struct {
 // NewUserSeeder creates a new user seeder
 func NewUserSeeder(db *database.DB) *UserSeeder {
 	return &UserSeeder{db: db}
+}
+
+// getAdminEmails returns the list of admin emails (same as AuthService)
+func (s *UserSeeder) getAdminEmails() []string {
+	return []string{
+		"thomas@zkgenomics.xyz",
+		"catherine@zkgenomics.xyz",
+	}
+}
+
+// isAdminEmail checks if the given email should have admin privileges
+func (s *UserSeeder) isAdminEmail(email string) bool {
+	adminEmails := s.getAdminEmails()
+	for _, adminEmail := range adminEmails {
+		if strings.EqualFold(email, adminEmail) {
+			return true
+		}
+	}
+	return false
 }
 
 // Seed creates test users for development
@@ -68,11 +88,12 @@ func (s *UserSeeder) Seed(ctx context.Context) error {
 			return fmt.Errorf("failed to hash password for user %s: %w", userData.email, err)
 		}
 
-		// Create new user
+		// Create new user with automatic admin detection
 		user := models.User{
 			Email:        userData.email,
 			Name:         userData.name,
 			PasswordHash: string(hashedPassword),
+			IsAdmin:      s.isAdminEmail(userData.email),
 		}
 
 		_, err = s.db.NewInsert().
