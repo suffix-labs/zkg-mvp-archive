@@ -7,7 +7,7 @@ import {
   useSendEmailMutation,
   useDeleteBetaSignupMutation,
   useDeleteBetaSignupsMutation,
-} from "../queries";
+} from "../hooks";
 
 export const AdminDashboardPage: React.FC = () => {
   const [filter] = useState<BetaSignupFilter>({
