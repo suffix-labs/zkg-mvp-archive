@@ -48,6 +48,7 @@ func (c *AdminController) RegisterRoutes(router *gin.Engine) {
 			beta.GET("", c.GetBetaSignups)
 			beta.GET("/stats", c.GetBetaSignupStats)
 			beta.GET("/export", c.ExportBetaSignups)
+			beta.DELETE("/:id", c.DeleteBetaSignup)
 		}
 	}
 }
@@ -211,4 +212,34 @@ func (c *AdminController) ExportBetaSignups(ctx *gin.Context) {
 	ctx.Header("Content-Type", contentType)
 	ctx.Header("Content-Disposition", "attachment; filename="+filename)
 	ctx.Data(http.StatusOK, contentType, data)
+}
+
+// DeleteBetaSignup handles deleting a beta signup by ID
+func (c *AdminController) DeleteBetaSignup(ctx *gin.Context) {
+	signupID := ctx.Param("id")
+	if signupID == "" {
+		ctx.JSON(http.StatusBadRequest, gin.H{
+			"error": "Signup ID is required",
+		})
+		return
+	}
+
+	// Delete the signup
+	err := c.betaService.DeleteBetaSignup(ctx, signupID)
+	if err != nil {
+		if strings.Contains(err.Error(), "not found") {
+			ctx.JSON(http.StatusNotFound, gin.H{
+				"error": "Beta signup not found",
+			})
+			return
+		}
+
+		ctx.JSON(http.StatusInternalServerError, gin.H{
+			"error": "Failed to delete beta signup",
+		})
+		return
+	}
+
+	// Return success with no content
+	ctx.Status(http.StatusNoContent)
 }

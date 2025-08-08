@@ -240,6 +240,9 @@ type BetaServiceInterface interface {
 
 	// ExportBetaSignups exports beta signups in the specified format
 	ExportBetaSignups(ctx context.Context, filter BetaSignupFilter, format string) ([]byte, error)
+
+	// DeleteBetaSignup deletes a beta signup by ID
+	DeleteBetaSignup(ctx context.Context, signupID string) error
 }
 
 // BetaSignupRequest contains data needed for beta signup

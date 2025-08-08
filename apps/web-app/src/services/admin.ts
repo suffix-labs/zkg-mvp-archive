@@ -171,6 +171,24 @@ class AdminService {
       this.getAuthHeaders,
     );
   }
+
+  // Delete a single beta signup
+  async deleteBetaSignup(signupId: string): Promise<void> {
+    return protectedApiRequest<void>(
+      `/api/admin/beta-signups/${signupId}`,
+      {
+        method: "DELETE",
+      },
+      this.getAuthHeaders,
+    );
+  }
+
+  // Delete multiple beta signups
+  async deleteBetaSignups(signupIds: string[]): Promise<void> {
+    // Delete each signup individually
+    const deletePromises = signupIds.map((id) => this.deleteBetaSignup(id));
+    await Promise.all(deletePromises);
+  }
 }
 
 export const adminService = new AdminService();
