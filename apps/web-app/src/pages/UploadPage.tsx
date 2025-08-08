@@ -7,9 +7,12 @@ export const UploadPage: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Upload Health Data</h1>
+          <h1 className="text-3xl font-bold text-gray-900">
+            Upload Health Data
+          </h1>
           <p className="mt-2 text-gray-600">
-            Upload your health data files (VCF, PDF, CSV, TXT) to start analyzing with AI
+            Upload your health data files (VCF, PDF, CSV, TXT) to start
+            analyzing with AI
           </p>
         </div>
 
@@ -25,46 +28,56 @@ export const UploadPage: React.FC = () => {
               />
             </svg>
           </div>
-          
+
           <h2 className="text-2xl font-bold text-gray-900 mb-4">
             File Upload Coming Soon
           </h2>
-          
+
           <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-            We're building a powerful file upload system that will support VCF files for genetic data, 
-            PDF medical reports, CSV datasets, and TXT clinical notes. All your health data will be 
-            processed and made available for AI-powered analysis.
+            We're building a powerful file upload system that will support VCF
+            files for genetic data, PDF medical reports, CSV datasets, and TXT
+            clinical notes. All your health data will be processed and made
+            available for AI-powered analysis.
           </p>
 
           {/* Feature Preview */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div className="p-6 border border-gray-200 rounded-lg">
               <div className="text-3xl mb-3">🧬</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Genetic Data</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Genetic Data
+              </h3>
               <p className="text-sm text-gray-600">
-                Upload VCF files with your genetic variants for comprehensive genomic analysis
+                Upload VCF files with your genetic variants for comprehensive
+                genomic analysis
               </p>
             </div>
-            
+
             <div className="p-6 border border-gray-200 rounded-lg">
               <div className="text-3xl mb-3">📋</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Medical Reports</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Medical Reports
+              </h3>
               <p className="text-sm text-gray-600">
                 PDF lab reports, imaging results, and clinical documentation
               </p>
             </div>
-            
+
             <div className="p-6 border border-gray-200 rounded-lg">
               <div className="text-3xl mb-3">📊</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Structured Data</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Structured Data
+              </h3>
               <p className="text-sm text-gray-600">
                 CSV files with lab results, measurements, and health metrics
               </p>
             </div>
-            
+
             <div className="p-6 border border-gray-200 rounded-lg">
               <div className="text-3xl mb-3">📝</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Clinical Notes</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Clinical Notes
+              </h3>
               <p className="text-sm text-gray-600">
                 Text files with doctor notes, treatment plans, and observations
               </p>

@@ -18,14 +18,15 @@ export const ChatPage: React.FC = () => {
               />
             </svg>
           </div>
-          
+
           <h2 className="text-2xl font-bold text-gray-900 mb-4">
             AI Chat Coming Soon
           </h2>
-          
+
           <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-            We're developing an intelligent chat system that will let you ask questions about your health data. 
-            Upload your files first, then chat with AI to gain insights from your genetic data, medical reports, 
+            We're developing an intelligent chat system that will let you ask
+            questions about your health data. Upload your files first, then chat
+            with AI to gain insights from your genetic data, medical reports,
             and health records.
           </p>
 
@@ -33,23 +34,29 @@ export const ChatPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="p-6 border border-gray-200 rounded-lg">
               <div className="text-3xl mb-3">🤖</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Smart Analysis</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Smart Analysis
+              </h3>
               <p className="text-sm text-gray-600">
                 AI-powered insights from your genetic and health data
               </p>
             </div>
-            
+
             <div className="p-6 border border-gray-200 rounded-lg">
               <div className="text-3xl mb-3">💬</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Natural Conversation</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Natural Conversation
+              </h3>
               <p className="text-sm text-gray-600">
                 Ask questions in plain English about your health information
               </p>
             </div>
-            
+
             <div className="p-6 border border-gray-200 rounded-lg">
               <div className="text-3xl mb-3">🔒</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Private & Secure</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Private & Secure
+              </h3>
               <p className="text-sm text-gray-600">
                 Your health data stays private and secure at all times
               </p>
@@ -58,17 +65,31 @@ export const ChatPage: React.FC = () => {
 
           {/* Example Questions */}
           <div className="bg-gray-50 rounded-lg p-6 mb-8">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Example Questions You Could Ask:</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              Example Questions You Could Ask:
+            </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
               <div className="space-y-2">
-                <p className="text-sm text-gray-600">• "What do my recent lab results show?"</p>
-                <p className="text-sm text-gray-600">• "Are there any genetic variants I should know about?"</p>
-                <p className="text-sm text-gray-600">• "How have my health metrics changed over time?"</p>
+                <p className="text-sm text-gray-600">
+                  • "What do my recent lab results show?"
+                </p>
+                <p className="text-sm text-gray-600">
+                  • "Are there any genetic variants I should know about?"
+                </p>
+                <p className="text-sm text-gray-600">
+                  • "How have my health metrics changed over time?"
+                </p>
               </div>
               <div className="space-y-2">
-                <p className="text-sm text-gray-600">• "What should I discuss with my doctor?"</p>
-                <p className="text-sm text-gray-600">• "Are there any patterns in my health data?"</p>
-                <p className="text-sm text-gray-600">• "What preventive measures should I consider?"</p>
+                <p className="text-sm text-gray-600">
+                  • "What should I discuss with my doctor?"
+                </p>
+                <p className="text-sm text-gray-600">
+                  • "Are there any patterns in my health data?"
+                </p>
+                <p className="text-sm text-gray-600">
+                  • "What preventive measures should I consider?"
+                </p>
               </div>
             </div>
           </div>
@@ -81,7 +102,7 @@ export const ChatPage: React.FC = () => {
                 AI Chat Feature in Development
               </span>
             </div>
-            
+
             <div className="mt-6">
               <Link
                 to="/upload"

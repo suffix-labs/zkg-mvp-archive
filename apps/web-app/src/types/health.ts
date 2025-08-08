@@ -22,7 +22,15 @@ interface BaseTextDocument {
   status: "uploading" | "processing" | "extracting" | "ready" | "failed";
   progress?: number;
   error?: string;
-  documentType: "lab_report" | "imaging" | "clinical_notes" | "genetic_test" | "pathology" | "dataset" | "notes" | "other";
+  documentType:
+    | "lab_report"
+    | "imaging"
+    | "clinical_notes"
+    | "genetic_test"
+    | "pathology"
+    | "dataset"
+    | "notes"
+    | "other";
   extractedText?: string;
   textLength?: number;
 }
@@ -63,7 +71,15 @@ export interface VCFUploadRequest {
 
 export interface TextDocumentUploadRequest {
   file: File;
-  documentType: "lab_report" | "imaging" | "clinical_notes" | "genetic_test" | "pathology" | "dataset" | "notes" | "other";
+  documentType:
+    | "lab_report"
+    | "imaging"
+    | "clinical_notes"
+    | "genetic_test"
+    | "pathology"
+    | "dataset"
+    | "notes"
+    | "other";
   metadata?: {
     description?: string;
     reportDate?: string;
@@ -74,7 +90,9 @@ export interface TextDocumentUploadRequest {
 // Legacy type alias for compatibility
 export type PDFUploadRequest = TextDocumentUploadRequest;
 
-export type HealthDocumentUploadRequest = VCFUploadRequest | TextDocumentUploadRequest;
+export type HealthDocumentUploadRequest =
+  | VCFUploadRequest
+  | TextDocumentUploadRequest;
 
 export interface VCFUploadResponse {
   id: string;
@@ -95,7 +113,9 @@ export interface TextDocumentUploadResponse {
 // Legacy type alias for compatibility
 export type PDFUploadResponse = TextDocumentUploadResponse;
 
-export type HealthDocumentUploadResponse = VCFUploadResponse | TextDocumentUploadResponse;
+export type HealthDocumentUploadResponse =
+  | VCFUploadResponse
+  | TextDocumentUploadResponse;
 
 // Chat and LLM interaction types
 
@@ -170,7 +190,10 @@ export interface TXTProcessingResult {
   extractionQuality: "high" | "medium" | "low" | "failed";
 }
 
-export type TextProcessingResult = PDFProcessingResult | CSVProcessingResult | TXTProcessingResult;
+export type TextProcessingResult =
+  | PDFProcessingResult
+  | CSVProcessingResult
+  | TXTProcessingResult;
 
 export interface DocumentTypeInfo {
   label: string;

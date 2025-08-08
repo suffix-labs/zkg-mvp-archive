@@ -15,7 +15,8 @@ export const DashboardPage: React.FC = () => {
             Welcome back{user?.name ? `, ${user.name}` : ""}
           </h1>
           <p className="text-gray-600 mt-2">
-            Your personal health data platform is being built. Get ready to upload and analyze your health information with AI.
+            Your personal health data platform is being built. Get ready to
+            upload and analyze your health information with AI.
           </p>
         </div>
 
@@ -53,7 +54,9 @@ export const DashboardPage: React.FC = () => {
             </h3>
             <div className="flex items-baseline">
               <p className="text-3xl font-bold text-gray-400">0</p>
-              <span className="ml-2 text-sm text-gray-400">insights generated</span>
+              <span className="ml-2 text-sm text-gray-400">
+                insights generated
+              </span>
             </div>
             <p className="text-gray-500 text-sm mt-2">
               AI analysis coming soon
@@ -74,7 +77,7 @@ export const DashboardPage: React.FC = () => {
                 Upload Files
               </Link>
             </div>
-            
+
             <div className="p-6 text-center">
               <div className="w-16 h-16 mx-auto mb-4 text-gray-300">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -86,7 +89,9 @@ export const DashboardPage: React.FC = () => {
                   />
                 </svg>
               </div>
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No files uploaded yet</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">
+                No files uploaded yet
+              </h3>
               <p className="text-gray-500 mb-4">
                 Upload your health data files to get started with AI analysis
               </p>
@@ -110,7 +115,7 @@ export const DashboardPage: React.FC = () => {
                 Start Chat
               </Link>
             </div>
-            
+
             <div className="p-6 text-center">
               <div className="w-16 h-16 mx-auto mb-4 text-gray-300">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -122,7 +127,9 @@ export const DashboardPage: React.FC = () => {
                   />
                 </svg>
               </div>
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No chat sessions yet</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">
+                No chat sessions yet
+              </h3>
               <p className="text-gray-500 mb-4">
                 Chat with AI about your health data once you upload files
               </p>
@@ -243,23 +250,27 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div className="text-gray-700">
             <p className="mb-4">
-              We're building a comprehensive platform that helps you understand your health through AI:
+              We're building a comprehensive platform that helps you understand
+              your health through AI:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <ul className="space-y-2">
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                  <strong>Secure File Upload</strong> - Multiple health data formats supported
+                  <strong>Secure File Upload</strong> - Multiple health data
+                  formats supported
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
-                  <strong>AI-Powered Analysis</strong> - Get insights from your data
+                  <strong>AI-Powered Analysis</strong> - Get insights from your
+                  data
                 </li>
               </ul>
               <ul className="space-y-2">
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
-                  <strong>Privacy First</strong> - Your data stays secure and private
+                  <strong>Privacy First</strong> - Your data stays secure and
+                  private
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-orange-500 rounded-full mr-3"></span>
