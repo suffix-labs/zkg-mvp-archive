@@ -1,8 +1,8 @@
 // Authentication types
 export * from "./auth";
 
-// Genomic and proof types
-export * from "./genomic";
+// Health data and chat types
+export * from "./health";
 
 // API utility types
 export * from "./api";

@@ -9,8 +9,8 @@ export const Header: React.FC = () => {
 
   const baseNavItems = [
     { path: "/dashboard", label: "Home" },
-    { path: "/query", label: "Query Dashboard" },
-    { path: "/become-provider", label: "Provider Dashboard" },
+    { path: "/upload", label: "Upload" },
+    { path: "/chat", label: "Chat" },
   ];
 
   // Add admin option if user is admin
