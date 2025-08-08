@@ -151,6 +151,29 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
               </div>
             </div>
 
+            <!-- Already Registered Message (Hidden by default) -->
+            <div id="already-registered-message" class="hidden text-center py-8">
+              <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                <div class="flex items-center justify-center mb-4">
+                  <div class="w-8 h-8 text-blue-500" set:html={checkIcon}></div>
+                </div>
+                <h3 class="text-lg font-semibold text-blue-900 mb-2">
+                  You're already on the list!
+                </h3>
+                <p class="text-blue-700">
+                  This email address is already registered for our beta program. We'll notify you as soon as beta access is available.
+                </p>
+                <div class="mt-6">
+                  <a
+                    href="/"
+                    class="bg-blue-900 hover:bg-blue-800 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+                  >
+                    Back to Home
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <!-- Error Message (Hidden by default) -->
             <div id="error-message" class="hidden text-center py-8">
               <div class="bg-red-50 border border-red-200 rounded-lg p-6">
@@ -184,6 +207,14 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
         console.log("Using PUBLIC_API_URL:", import.meta.env.PUBLIC_API_URL);
         return import.meta.env.PUBLIC_API_URL;
       }
+      
+      // Use production API URL if on production domain
+      const currentHost = window.location.hostname;
+      if (currentHost === 'zkgenomics.com' || currentHost === 'www.zkgenomics.com') {
+        console.log("Using production API URL: https://api.zkgenomics.com");
+        return "https://api.zkgenomics.com";
+      }
+      
       console.log("Using default API URL: http://localhost:8080");
       return "http://localhost:8080";
     };
@@ -203,6 +234,7 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
     // Form submission
     const form = document.getElementById("beta-form");
     const successMessage = document.getElementById("success-message");
+    const alreadyRegisteredMessage = document.getElementById("already-registered-message");
     const errorMessage = document.getElementById("error-message");
     const errorText = document.getElementById("error-text");
     const submitButton = document.getElementById("submit-button");
@@ -213,6 +245,7 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
     // Retry button handler
     retryButton?.addEventListener("click", () => {
       errorMessage.classList.add("hidden");
+      alreadyRegisteredMessage.classList.add("hidden");
       form.style.display = "block";
     });
 
@@ -237,12 +270,21 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
       setLoading(false);
     };
 
+    // Function to show already registered message
+    const showAlreadyRegistered = () => {
+      console.log("Showing already registered message");
+      form.style.display = "none";
+      alreadyRegisteredMessage.classList.remove("hidden");
+      setLoading(false);
+    };
+
     form?.addEventListener("submit", async (e) => {
       e.preventDefault();
       console.log("Form submitted");
 
       // Hide any previous messages
       successMessage.classList.add("hidden");
+      alreadyRegisteredMessage.classList.add("hidden");
       errorMessage.classList.add("hidden");
 
       setLoading(true);
@@ -297,8 +339,11 @@ import alertTriangleIcon from "../assets/icons/alert-triangle.svg?raw";
             console.log("Error response data:", errorData);
 
             // Handle specific error cases
-            if (response.status === 409 || errorData.error?.includes("already exists")) {
-              errorMessage = "This email address is already registered for the beta program.";
+            if (response.status === 409 || errorData.error?.includes("already registered") || errorData.error?.includes("already exists")) {
+              // Show the friendly "already registered" message instead of an error
+              setLoading(false);
+              showAlreadyRegistered();
+              return;
             } else {
               errorMessage = errorData.error || errorData.message || errorMessage;
             }
