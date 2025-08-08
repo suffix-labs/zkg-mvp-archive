@@ -2,16 +2,11 @@ import { NavLink } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
 export const Sidebar: React.FC = () => {
-  const { logout, user } = useAuth();
+  const { user, logout } = useAuth();
 
   const handleLogout = () => {
     logout();
   };
-
-  // Check if user is admin (simple email check for now)
-  const isAdmin =
-    user?.email === "admin@zkgenomics.xyz" ||
-    user?.email === "support@zkgenomics.xyz";
 
   const baseNavItems = [
     { path: "/dashboard", label: "Home" },
@@ -19,7 +14,8 @@ export const Sidebar: React.FC = () => {
     { path: "/become-provider", label: "Provider Dashboard" },
   ];
 
-  const navItems = isAdmin
+  // Add admin option if user is admin
+  const navItems = user?.is_admin
     ? [...baseNavItems, { path: "/admin", label: "Admin Dashboard" }]
     : baseNavItems;
 

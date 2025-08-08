@@ -137,15 +137,6 @@ export const DashboardPage: React.FC = () => {
               proofs
             </p>
           </div>
-          <div className="bg-white p-4 rounded-lg shadow-md flex items-center space-x-4">
-            <div className="bg-blue-600 rounded-full h-12 w-12 flex items-center justify-center text-white font-bold">
-              {user?.name ? getUserInitials(user.name) : "?"}
-            </div>
-            <div>
-              <p className="text-sm text-gray-500">Logged in as</p>
-              <p className="text-sm text-gray-600 mt-1">{user?.email}</p>
-            </div>
-          </div>
         </div>
 
         {/* Stats Overview */}

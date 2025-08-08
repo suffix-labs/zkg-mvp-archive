@@ -124,11 +124,12 @@ func (s *AuthService) Login(ctx context.Context, req LoginRequest) (*AuthRespons
 // generateToken creates a new JWT token for a user
 func (s *AuthService) generateToken(user models.User) (string, error) {
 	claims := jwt.MapClaims{
-		"sub":   user.ID,
-		"exp":   time.Now().Add(s.jwtExpiry).Unix(),
-		"iat":   time.Now().Unix(),
-		"email": user.Email,
-		"name":  user.Name,
+		"sub":      user.ID,
+		"exp":      time.Now().Add(s.jwtExpiry).Unix(),
+		"iat":      time.Now().Unix(),
+		"email":    user.Email,
+		"name":     user.Name,
+		"is_admin": user.IsAdmin,
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import type { ReactNode } from "react";
@@ -8,62 +8,11 @@ interface AdminProtectedRouteProps {
 }
 
 export const AdminProtectedRoute: React.FC<AdminProtectedRouteProps> = ({ children }) => {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
-  const [isCheckingAdmin, setIsCheckingAdmin] = useState(true);
 
-  useEffect(() => {
-    if (!isAuthenticated || isLoading) {
-      setIsCheckingAdmin(false);
-      return;
-    }
-
-    // Check if user has admin access by trying to access admin stats endpoint
-    const checkAdminAccess = async () => {
-      try {
-        const token = localStorage.getItem("auth_token");
-        if (!token) {
-          setIsAdmin(false);
-          setIsCheckingAdmin(false);
-          return;
-        }
-
-        const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/admin/beta-signups/stats`, {
-          method: "GET",
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        });
-
-        if (response.status === 403) {
-          // User is authenticated but not admin
-          setIsAdmin(false);
-        } else if (response.status === 401) {
-          // Token expired/invalid
-          localStorage.removeItem("auth_token");
-          setIsAdmin(false);
-        } else if (response.ok) {
-          // User is admin
-          setIsAdmin(true);
-        } else {
-          // Other error, assume not admin for security
-          setIsAdmin(false);
-        }
-      } catch (error) {
-        console.error("Error checking admin access:", error);
-        setIsAdmin(false);
-      } finally {
-        setIsCheckingAdmin(false);
-      }
-    };
-
-    checkAdminAccess();
-  }, [isAuthenticated, isLoading]);
-
-  // Show loading spinner while checking authentication or admin status
-  if (isLoading || isCheckingAdmin) {
+  // Show loading spinner while checking authentication
+  if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
@@ -77,7 +26,7 @@ export const AdminProtectedRoute: React.FC<AdminProtectedRouteProps> = ({ childr
   }
 
   // Show access denied if not admin
-  if (isAdmin === false) {
+  if (!user?.is_admin) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-gray-50">
         <div className="max-w-md w-full mx-4">
