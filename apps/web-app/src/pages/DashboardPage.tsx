@@ -57,15 +57,6 @@ export const DashboardPage: React.FC = () => {
     processingProofs: 0, // No processing status in current API response
   };
 
-  const getUserInitials = (name: string): string => {
-    return name
-      .split(" ")
-      .map((part) => part.charAt(0))
-      .join("")
-      .toUpperCase()
-      .slice(0, 2);
-  };
-
   const formatDate = (dateString: string): string => {
     return new Date(dateString).toLocaleDateString();
   };
