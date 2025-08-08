@@ -108,13 +108,9 @@ Located in both `apps/api/internal/database/` and `libs/database/`:
 - Repository: `internal/repository/` - Data access patterns
 - Middleware: `internal/middleware/` - Auth, logging, etc.
 
-### Frontend Query Architecture (`apps/web-app`)
-Modern React Query (TanStack) pattern in `src/queries/`:
-- `queries.ts` - Query definitions
-- `mutations.ts` - Mutation definitions  
-- `hooks.ts` - Custom hooks
-- `prefetch.ts` - Prefetching utilities
-- `optimistic.ts` - Optimistic updates
+### Frontend Architecture (`apps/web-app`)
+Simple, flat structure:
+- `src/hooks/` - All React hooks including mutations (each hook in its own file)
 
 ## Testing Guidelines
 
