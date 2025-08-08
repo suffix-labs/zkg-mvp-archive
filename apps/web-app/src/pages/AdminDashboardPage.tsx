@@ -1,7 +1,13 @@
 import React, { useState, useMemo } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AppLayout } from "../components/AppLayout";
-import { adminService, type BetaSignupFilter } from "../services/admin";
+import type { BetaSignupFilter } from "../services/admin";
+import {
+  useBetaSignups,
+  useBetaSignupStats,
+  useSendEmailMutation,
+  useDeleteBetaSignupMutation,
+  useDeleteBetaSignupsMutation,
+} from "../queries";
 
 export const AdminDashboardPage: React.FC = () => {
   const [filter] = useState<BetaSignupFilter>({
@@ -14,23 +20,16 @@ export const AdminDashboardPage: React.FC = () => {
   const [emailBody, setEmailBody] = useState("");
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
 
-  const queryClient = useQueryClient();
+  // Use the new query hooks
+  const { data: signupsData, isLoading: isLoadingSignups } =
+    useBetaSignups(filter);
+  const { data: stats, isLoading: isLoadingStats } = useBetaSignupStats();
 
-  // Fetch beta signups
-  const { data: signupsData, isLoading: isLoadingSignups } = useQuery({
-    queryKey: ["admin-beta-signups", filter],
-    queryFn: () => adminService.getBetaSignups(filter),
-    staleTime: 2 * 60 * 1000, // 2 minutes
-  });
-
-  // Fetch beta signup stats
-  const { data: stats, isLoading: isLoadingStats } = useQuery({
-    queryKey: ["admin-beta-signup-stats"],
-    queryFn: () => adminService.getBetaSignupStats(),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-  });
+  // Use the new mutation hooks
+  const sendEmailMutation = useSendEmailMutation();
+  const deleteSignupMutation = useDeleteBetaSignupMutation();
+  const deleteSignupsMutation = useDeleteBetaSignupsMutation();
 
   // Filter signups based on local search
   const filteredSignups = useMemo(() => {
@@ -75,20 +74,18 @@ export const AdminDashboardPage: React.FC = () => {
     }
 
     try {
-      await adminService.sendEmail(
-        Array.from(selectedUsers),
-        emailSubject,
-        emailBody,
-      );
+      await sendEmailMutation.mutateAsync({
+        userIds: Array.from(selectedUsers),
+        subject: emailSubject,
+        body: emailBody,
+      });
 
       alert(`Email sent successfully to ${selectedUsers.size} users!`);
-
       setShowEmailModal(false);
       setSelectedUsers(new Set());
       setEmailSubject("");
       setEmailBody("");
-    } catch (error) {
-      console.error("Email send failed:", error);
+    } catch {
       alert("Failed to send email. Please try again.");
     }
   };
@@ -99,24 +96,13 @@ export const AdminDashboardPage: React.FC = () => {
       return;
     }
 
-    setIsDeleting(true);
     try {
-      await adminService.deleteBetaSignups(Array.from(selectedUsers));
-
-      // Refresh the data
-      await queryClient.invalidateQueries({ queryKey: ["admin-beta-signups"] });
-      await queryClient.invalidateQueries({
-        queryKey: ["admin-beta-signup-stats"],
-      });
-
+      await deleteSignupsMutation.mutateAsync(Array.from(selectedUsers));
       alert(`Successfully deleted ${selectedUsers.size} users!`);
       setSelectedUsers(new Set());
       setShowDeleteModal(false);
-    } catch (error) {
-      console.error("Delete failed:", error);
+    } catch {
       alert("Failed to delete users. Please try again.");
-    } finally {
-      setIsDeleting(false);
     }
   };
 
@@ -130,17 +116,9 @@ export const AdminDashboardPage: React.FC = () => {
     }
 
     try {
-      await adminService.deleteBetaSignup(userId);
-
-      // Refresh the data
-      await queryClient.invalidateQueries({ queryKey: ["admin-beta-signups"] });
-      await queryClient.invalidateQueries({
-        queryKey: ["admin-beta-signup-stats"],
-      });
-
+      await deleteSignupMutation.mutateAsync(userId);
       alert(`Successfully deleted ${userName}!`);
-    } catch (error) {
-      console.error("Delete failed:", error);
+    } catch {
       alert("Failed to delete user. Please try again.");
     }
   };
@@ -196,12 +174,14 @@ export const AdminDashboardPage: React.FC = () => {
                   <button
                     onClick={() => setShowEmailModal(true)}
                     className="px-3 py-1.5 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
+                    disabled={sendEmailMutation.isPending}
                   >
                     Send Email ({selectedUsers.size})
                   </button>
                   <button
                     onClick={() => setShowDeleteModal(true)}
                     className="px-3 py-1.5 bg-red-600 text-white text-sm rounded hover:bg-red-700"
+                    disabled={deleteSignupsMutation.isPending}
                   >
                     Delete ({selectedUsers.size})
                   </button>
@@ -297,6 +277,7 @@ export const AdminDashboardPage: React.FC = () => {
                           }
                           className="text-red-600 hover:text-red-800 text-sm font-medium"
                           title={`Delete ${signup.name}`}
+                          disabled={deleteSignupMutation.isPending}
                         >
                           Delete
                         </button>
@@ -320,7 +301,7 @@ export const AdminDashboardPage: React.FC = () => {
                 <button
                   onClick={() => setShowDeleteModal(false)}
                   className="text-gray-400 hover:text-gray-600"
-                  disabled={isDeleting}
+                  disabled={deleteSignupsMutation.isPending}
                 >
                   ✕
                 </button>
@@ -340,16 +321,18 @@ export const AdminDashboardPage: React.FC = () => {
                 <button
                   onClick={() => setShowDeleteModal(false)}
                   className="px-3 py-2 text-gray-700 border border-gray-300 rounded hover:bg-gray-50"
-                  disabled={isDeleting}
+                  disabled={deleteSignupsMutation.isPending}
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleDeleteUsers}
                   className="px-3 py-2 bg-red-600 text-white rounded hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
-                  disabled={isDeleting}
+                  disabled={deleteSignupsMutation.isPending}
                 >
-                  {isDeleting ? "Deleting..." : "Delete Users"}
+                  {deleteSignupsMutation.isPending
+                    ? "Deleting..."
+                    : "Delete Users"}
                 </button>
               </div>
             </div>
@@ -365,6 +348,7 @@ export const AdminDashboardPage: React.FC = () => {
                 <button
                   onClick={() => setShowEmailModal(false)}
                   className="text-gray-400 hover:text-gray-600"
+                  disabled={sendEmailMutation.isPending}
                 >
                   ✕
                 </button>
@@ -385,6 +369,7 @@ export const AdminDashboardPage: React.FC = () => {
                     onChange={(e) => setEmailSubject(e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
                     placeholder="Email subject..."
+                    disabled={sendEmailMutation.isPending}
                   />
                 </div>
 
@@ -398,6 +383,7 @@ export const AdminDashboardPage: React.FC = () => {
                     rows={6}
                     className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
                     placeholder="Email message..."
+                    disabled={sendEmailMutation.isPending}
                   />
                 </div>
               </div>
@@ -406,14 +392,16 @@ export const AdminDashboardPage: React.FC = () => {
                 <button
                   onClick={() => setShowEmailModal(false)}
                   className="px-3 py-2 text-gray-700 border border-gray-300 rounded hover:bg-gray-50"
+                  disabled={sendEmailMutation.isPending}
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSendEmail}
-                  className="px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+                  className="px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                  disabled={sendEmailMutation.isPending}
                 >
-                  Send Email
+                  {sendEmailMutation.isPending ? "Sending..." : "Send Email"}
                 </button>
               </div>
             </div>
