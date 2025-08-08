@@ -1,0 +1,60 @@
+domains:
+- domain: api.zkgenomics.xyz
+  type: PRIMARY
+  zone: zkgenomics.xyz
+envs:
+- key: DATABASE_DSN
+  scope: RUN_AND_BUILD_TIME
+  value: postgresql://doadmin:AVNS_qe319yAOxt-TPxvwj-l@db-postgresql-nyc3-89221-do-user-18607661-0.h.db.ondigitalocean.com:25060/defaultdb?sslmode=require
+- key: SERVER_ENV
+  scope: RUN_AND_BUILD_TIME
+  value: production
+- key: SERVER_HOST
+  scope: RUN_AND_BUILD_TIME
+  value: 0.0.0.0
+- key: SERVER_PORT
+  scope: RUN_AND_BUILD_TIME
+  value: "8080"
+ingress:
+  rules:
+  - component:
+      name: api
+    match:
+      path:
+        prefix: /
+name: zkgenomics-api
+region: nyc
+services:
+- build_command: |
+    cd apps/api
+    go work sync
+    go build -o bin/api main.go
+  environment_slug: go
+  envs:
+  - key: PORT
+    scope: RUN_AND_BUILD_TIME
+    value: "8080"
+  - key: SERVER_ENV
+    scope: RUN_AND_BUILD_TIME
+    value: production
+  - key: DATABASE_URL
+    scope: RUN_AND_BUILD_TIME
+    value: postgresql://doadmin:AVNS_qe319yAOxt-TPxvwj-l@db-postgresql-nyc3-89221-do-user-18607661-0.h.db.ondigitalocean.com:25060/defaultdb?sslmode=require
+  - key: JWT_SECRET
+    scope: RUN_AND_BUILD_TIME
+    value: nWIm7DGuuH+MPjHJt1m90l/hsNAXA31P/rdmh6HfxCQ=
+  - key: APP_ENV
+    scope: RUN_AND_BUILD_TIME
+    value: production
+  github:
+    branch: main
+    deploy_on_push: true
+    repo: ZKGenomics/zkgenomics
+  health_check:
+    http_path: /health
+  http_port: 8080
+  instance_count: 1
+  instance_size_slug: basic-xxs
+  name: api
+  run_command: ./apps/api/bin/api
+  source_dir: /
