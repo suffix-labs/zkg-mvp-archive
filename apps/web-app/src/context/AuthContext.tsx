@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { authService } from "../services/auth";
+import { useToastContext } from "./ToastContext";
 import type { User, LoginRequest, RegisterRequest } from "../types";
 import type { AuthContextType } from "./AuthContext.types";
 import { AuthContext } from "./createAuthContext";
@@ -14,6 +15,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const queryClient = useQueryClient();
+  const toast = useToastContext();
 
   // Login mutation
   const loginMutation = useMutation({
@@ -22,9 +24,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setUser(data.user);
       // Invalidate any cached queries that depend on auth state
       queryClient.invalidateQueries({ queryKey: ["user"] });
+      toast.success("Welcome back!", `Logged in as ${data.user.name || data.user.email}`);
     },
     onError: (error) => {
       console.error("Login failed:", error);
+      const message = error instanceof Error ? error.message : "Login failed. Please try again.";
+      toast.error("Login Failed", message);
     },
   });
 
@@ -35,9 +40,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setUser(data.user);
       // Invalidate any cached queries that depend on auth state
       queryClient.invalidateQueries({ queryKey: ["user"] });
+      toast.success("Account Created!", `Welcome to ZKGenomics, ${data.user.name || data.user.email}`);
     },
     onError: (error) => {
       console.error("Registration failed:", error);
+      const message = error instanceof Error ? error.message : "Registration failed. Please try again.";
+      toast.error("Registration Failed", message);
     },
   });
 

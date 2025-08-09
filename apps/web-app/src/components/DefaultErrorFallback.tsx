@@ -4,7 +4,7 @@ import type { ErrorBoundaryState } from "./ErrorBoundary.types";
 export const DefaultErrorFallback: React.FC<ErrorBoundaryState> = ({
   error,
 }) => (
-  <div className="p-8 bg-gray-50 min-h-full">
+  <div className="p-8 bg-gray-50 min-h-full" role="alert" aria-live="assertive">
     <div className="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
       <div className="text-center">
         <div className="text-red-500 mb-4">
@@ -13,6 +13,7 @@ export const DefaultErrorFallback: React.FC<ErrorBoundaryState> = ({
             fill="none"
             stroke="currentColor"
             viewBox="0 0 48 48"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
@@ -22,9 +23,9 @@ export const DefaultErrorFallback: React.FC<ErrorBoundaryState> = ({
             />
           </svg>
         </div>
-        <h3 className="text-lg font-medium text-gray-900 mb-2">
+        <h1 className="text-lg font-medium text-gray-900 mb-2">
           Something went wrong
-        </h3>
+        </h1>
         <p className="text-gray-600 mb-4">
           We encountered an error while loading this page. Please try refreshing
           or contact support if the problem persists.
@@ -34,15 +35,28 @@ export const DefaultErrorFallback: React.FC<ErrorBoundaryState> = ({
             <summary className="cursor-pointer font-semibold">
               Error Details
             </summary>
-            <pre className="mt-2 whitespace-pre-wrap">{error.message}</pre>
+            <pre className="mt-2 whitespace-pre-wrap break-words">{error.message}</pre>
+            {error.stack && (
+              <pre className="mt-2 text-xs text-gray-400 break-words overflow-x-auto">
+                {error.stack}
+              </pre>
+            )}
           </details>
         )}
-        <button
-          onClick={() => window.location.reload()}
-          className="mt-4 bg-blue-600 text-white px-4 py-2 rounded text-sm font-medium hover:bg-blue-700"
-        >
-          Refresh Page
-        </button>
+        <div className="flex flex-col sm:flex-row gap-2 justify-center mt-4">
+          <button
+            onClick={() => window.location.reload()}
+            className="bg-blue-600 text-white px-4 py-2 rounded text-sm font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          >
+            Refresh Page
+          </button>
+          <button
+            onClick={() => window.history.back()}
+            className="bg-gray-500 text-white px-4 py-2 rounded text-sm font-medium hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
+          >
+            Go Back
+          </button>
+        </div>
       </div>
     </div>
   </div>
