@@ -8,9 +8,17 @@ export interface UseToastReturn {
   addToast: (toast: Omit<Toast, "id">) => string;
   dismissToast: (id: string) => void;
   clearAllToasts: () => void;
-  success: (title: string, message?: string, options?: Partial<Toast>) => string;
+  success: (
+    title: string,
+    message?: string,
+    options?: Partial<Toast>,
+  ) => string;
   error: (title: string, message?: string, options?: Partial<Toast>) => string;
-  warning: (title: string, message?: string, options?: Partial<Toast>) => string;
+  warning: (
+    title: string,
+    message?: string,
+    options?: Partial<Toast>,
+  ) => string;
   info: (title: string, message?: string, options?: Partial<Toast>) => string;
 }
 
@@ -47,7 +55,7 @@ export const useToast = (): UseToastReturn => {
           message,
           ...options,
         }),
-    [addToast]
+    [addToast],
   );
 
   const success = createToastHelper("success");

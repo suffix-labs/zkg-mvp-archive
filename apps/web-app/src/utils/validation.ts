@@ -49,13 +49,19 @@ export const validationRules = {
     message,
   }),
 
-  custom: <T>(test: (value: T) => boolean, message: string): ValidationRule<T> => ({
+  custom: <T>(
+    test: (value: T) => boolean,
+    message: string,
+  ): ValidationRule<T> => ({
     test,
     message,
   }),
 };
 
-export function validateField<T>(value: T, rules: ValidationRule<T>[]): string | null {
+export function validateField<T>(
+  value: T,
+  rules: ValidationRule<T>[],
+): string | null {
   for (const rule of rules) {
     if (!rule.test(value)) {
       return rule.message;
@@ -66,7 +72,7 @@ export function validateField<T>(value: T, rules: ValidationRule<T>[]): string |
 
 export function validateForm<T extends Record<string, unknown>>(
   data: T,
-  schema: ValidationSchema<T>
+  schema: ValidationSchema<T>,
 ): ValidationResult {
   const errors: Record<string, string> = {};
   let firstError: string | undefined;
@@ -106,33 +112,39 @@ export interface UseFormValidationReturn<T> {
 }
 
 export function useFormValidation<T extends Record<string, unknown>>(
-  options: UseFormValidationOptions<T>
+  options: UseFormValidationOptions<T>,
 ): UseFormValidationReturn<T> {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const validate = useCallback((data: T): ValidationResult => {
-    const result = validateForm(data, options.schema);
-    setErrors(result.errors);
-    return result;
-  }, [options.schema]);
+  const validate = useCallback(
+    (data: T): ValidationResult => {
+      const result = validateForm(data, options.schema);
+      setErrors(result.errors);
+      return result;
+    },
+    [options.schema],
+  );
 
-  const validateFieldFn = useCallback((field: keyof T, value: T[keyof T]) => {
-    const fieldRules = options.schema[field];
-    if (fieldRules) {
-      const error = validateField(value, fieldRules);
-      setErrors(prev => ({
-        ...prev,
-        [field]: error || "",
-      }));
-    }
-  }, [options.schema]);
+  const validateFieldFn = useCallback(
+    (field: keyof T, value: T[keyof T]) => {
+      const fieldRules = options.schema[field];
+      if (fieldRules) {
+        const error = validateField(value, fieldRules);
+        setErrors((prev) => ({
+          ...prev,
+          [field]: error || "",
+        }));
+      }
+    },
+    [options.schema],
+  );
 
   const clearErrors = useCallback(() => {
     setErrors({});
   }, []);
 
   const clearFieldError = useCallback((field: keyof T) => {
-    setErrors(prev => {
+    setErrors((prev) => {
       const newErrors = { ...prev };
       delete newErrors[field as string];
       return newErrors;

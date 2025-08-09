@@ -17,13 +17,8 @@ export const LoginPage: React.FC = () => {
 
   const validation = useFormValidation<LoginFormData>({
     schema: {
-      email: [
-        validationRules.required("Email"),
-        validationRules.email(),
-      ],
-      password: [
-        validationRules.required("Password"),
-      ],
+      email: [validationRules.required("Email"), validationRules.email()],
+      password: [validationRules.required("Password")],
     },
   });
 
@@ -68,7 +63,8 @@ export const LoginPage: React.FC = () => {
     return null;
   };
 
-  const hasError = Object.keys(validation.errors).length > 0 || loginMutation.isError;
+  const hasError =
+    Object.keys(validation.errors).length > 0 || loginMutation.isError;
 
   return (
     <LoginLayout>
@@ -80,7 +76,7 @@ export const LoginPage: React.FC = () => {
               <h2 className="text-2xl mb-6">Login</h2>
 
               {hasError && (
-                <div 
+                <div
                   id="login-error"
                   className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded"
                   role="alert"
@@ -92,7 +88,10 @@ export const LoginPage: React.FC = () => {
 
               <div className="flex flex-col space-y-4">
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Email Address
                   </label>
                   <input
@@ -113,7 +112,10 @@ export const LoginPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="password"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Password
                   </label>
                   <input

@@ -35,7 +35,9 @@ export const DefaultErrorFallback: React.FC<ErrorBoundaryState> = ({
             <summary className="cursor-pointer font-semibold">
               Error Details
             </summary>
-            <pre className="mt-2 whitespace-pre-wrap break-words">{error.message}</pre>
+            <pre className="mt-2 whitespace-pre-wrap break-words">
+              {error.message}
+            </pre>
             {error.stack && (
               <pre className="mt-2 text-xs text-gray-400 break-words overflow-x-auto">
                 {error.stack}

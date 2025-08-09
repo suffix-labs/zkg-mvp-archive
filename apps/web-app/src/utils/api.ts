@@ -30,7 +30,7 @@ export const API_CONFIG = {
 export class ApiError extends Error {
   public statusCode?: number;
   public code?: string;
-  
+
   constructor(message: string, statusCode?: number, code?: string) {
     super(message);
     this.name = "ApiError";
@@ -51,7 +51,9 @@ export class ApiError extends Error {
   }
 
   get isClientError(): boolean {
-    return this.statusCode ? this.statusCode >= 400 && this.statusCode < 500 : false;
+    return this.statusCode
+      ? this.statusCode >= 400 && this.statusCode < 500
+      : false;
   }
 }
 
@@ -135,10 +137,12 @@ export async function apiRequest<T>(
     }
 
     // Network or other errors
-    if (error instanceof TypeError && error.message.includes('fetch')) {
-      throw new ApiError("Unable to connect to the server. Please check your internet connection and try again.");
+    if (error instanceof TypeError && error.message.includes("fetch")) {
+      throw new ApiError(
+        "Unable to connect to the server. Please check your internet connection and try again.",
+      );
     }
-    
+
     throw new ApiError(
       error instanceof Error ? error.message : "An unexpected error occurred",
     );

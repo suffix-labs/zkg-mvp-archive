@@ -24,11 +24,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setUser(data.user);
       // Invalidate any cached queries that depend on auth state
       queryClient.invalidateQueries({ queryKey: ["user"] });
-      toast.success("Welcome back!", `Logged in as ${data.user.name || data.user.email}`);
+      toast.success(
+        "Welcome back!",
+        `Logged in as ${data.user.name || data.user.email}`,
+      );
     },
     onError: (error) => {
       console.error("Login failed:", error);
-      const message = error instanceof Error ? error.message : "Login failed. Please try again.";
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Login failed. Please try again.";
       toast.error("Login Failed", message);
     },
   });
@@ -40,11 +46,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setUser(data.user);
       // Invalidate any cached queries that depend on auth state
       queryClient.invalidateQueries({ queryKey: ["user"] });
-      toast.success("Account Created!", `Welcome to ZKGenomics, ${data.user.name || data.user.email}`);
+      toast.success(
+        "Account Created!",
+        `Welcome to ZKGenomics, ${data.user.name || data.user.email}`,
+      );
     },
     onError: (error) => {
       console.error("Registration failed:", error);
-      const message = error instanceof Error ? error.message : "Registration failed. Please try again.";
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Registration failed. Please try again.";
       toast.error("Registration Failed", message);
     },
   });

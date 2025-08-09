@@ -21,13 +21,8 @@ export const RegisterPage: React.FC = () => {
 
   const validation = useFormValidation<RegisterFormData>({
     schema: {
-      name: [
-        validationRules.required("Full name"),
-      ],
-      email: [
-        validationRules.required("Email"),
-        validationRules.email(),
-      ],
+      name: [validationRules.required("Full name")],
+      email: [validationRules.required("Email"), validationRules.email()],
       password: [
         validationRules.required("Password"),
         validationRules.minLength(6, "Password"),
@@ -90,7 +85,8 @@ export const RegisterPage: React.FC = () => {
     return null;
   };
 
-  const hasError = Object.keys(validation.errors).length > 0 || registerMutation.isError;
+  const hasError =
+    Object.keys(validation.errors).length > 0 || registerMutation.isError;
 
   return (
     <LoginLayout>
@@ -102,7 +98,7 @@ export const RegisterPage: React.FC = () => {
               <h2 className="text-2xl mb-6">Create Account</h2>
 
               {hasError && (
-                <div 
+                <div
                   id="register-error"
                   className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded"
                   role="alert"
@@ -114,7 +110,10 @@ export const RegisterPage: React.FC = () => {
 
               <div className="flex flex-col space-y-4">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Full Name
                   </label>
                   <input
@@ -135,7 +134,10 @@ export const RegisterPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Email Address
                   </label>
                   <input
@@ -156,7 +158,10 @@ export const RegisterPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="password"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Password
                   </label>
                   <input
@@ -173,7 +178,11 @@ export const RegisterPage: React.FC = () => {
                     required
                     minLength={6}
                     disabled={registerMutation.isPending}
-                    aria-describedby={registerMutation.isError ? "register-error" : "password-help"}
+                    aria-describedby={
+                      registerMutation.isError
+                        ? "register-error"
+                        : "password-help"
+                    }
                     aria-invalid={registerMutation.isError}
                   />
                   <p id="password-help" className="mt-1 text-xs text-gray-500">
@@ -181,7 +190,10 @@ export const RegisterPage: React.FC = () => {
                   </p>
                 </div>
                 <div>
-                  <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label
+                    htmlFor="confirmPassword"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
                     Confirm Password
                   </label>
                   <input

@@ -12,14 +12,14 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
 
   if (isLoading) {
     return (
-      <div 
+      <div
         className="flex items-center justify-center min-h-screen"
         role="status"
         aria-live="polite"
         aria-label="Loading"
       >
         <div className="flex flex-col items-center">
-          <div 
+          <div
             className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"
             aria-hidden="true"
           ></div>
