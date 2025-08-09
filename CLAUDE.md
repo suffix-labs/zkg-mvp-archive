@@ -25,51 +25,51 @@ nix develop
 # Requires: Go 1.24.4+, Node.js 20+, pnpm 10.12.4+, golangci-lint
 
 # Install all dependencies
-pnpm install && go work sync
+nix develop --command bash -c "pnpm install && go work sync"
 ```
 
 ### Development
 ```bash
 # Start all applications in development mode
-pnpm dev
+nix develop --command pnpm dev
 
 # Start individual apps
-cd apps/web-app && pnpm dev        # React app at http://localhost:5173
-cd apps/marketing-site && pnpm dev # Astro site at http://localhost:4321
-cd apps/docs && pnpm dev          # Docusaurus at http://localhost:3000
-cd apps/api && pnpm dev           # Go API server
-cd apps/cli && go run main.go     # CLI tool
+nix develop --command bash -c "cd apps/web-app && pnpm dev"        # React app at http://localhost:5173
+nix develop --command bash -c "cd apps/marketing-site && pnpm dev" # Astro site at http://localhost:4321
+nix develop --command bash -c "cd apps/docs && pnpm dev"          # Docusaurus at http://localhost:3000
+nix develop --command bash -c "cd apps/api && pnpm dev"           # Go API server
+nix develop --command bash -c "cd apps/cli && go run main.go"     # CLI tool
 ```
 
 ### Build & Test
 ```bash
 # Build everything
-pnpm build
+nix develop --command pnpm build
 
 # Test (JS/TS + Go)
-pnpm test
+nix develop --command pnpm test
 
 # Test individual languages
-pnpm test:js  # TypeScript/JavaScript tests only
-pnpm test:go  # Go tests only
+nix develop --command pnpm test:js  # TypeScript/JavaScript tests only
+nix develop --command pnpm test:go  # Go tests only
 
 # Build specific apps/packages
-pnpm build --filter=zkgenomics-app           # Web app only
-pnpm build --filter=@zkgenomics/proofs       # Go ZK proofs package
-cd apps/api && go build -o bin/api main.go   # API server binary
+nix develop --command pnpm build --filter=zkgenomics-app           # Web app only
+nix develop --command pnpm build --filter=@zkgenomics/proofs       # Go ZK proofs package
+nix develop --command bash -c "cd apps/api && go build -o bin/api main.go"   # API server binary
 ```
 
 ### Code Quality
 ```bash
 # Lint and format everything
-pnpm lint && pnpm format
+nix develop --command bash -c "pnpm lint && pnpm format"
 
 # Type checking
-pnpm type-check
+nix develop --command pnpm type-check
 
 # Go-specific linting
-cd apps/api && golangci-lint run
-cd packages/proofs && golangci-lint run
+nix develop --command bash -c "cd apps/api && golangci-lint run"
+nix develop --command bash -c "cd packages/proofs && golangci-lint run"
 ```
 
 ## Key Architecture Patterns
@@ -116,7 +116,7 @@ Simple, flat structure:
 
 ### Go Testing
 - Tests located alongside source files (`*_test.go`)
-- Run workspace-wide: `go test ./...` from root
+- Run workspace-wide: `nix develop --command go test ./...` from root
 - ZK proof tests in `packages/proofs/*_test.go`
 
 ### TypeScript Testing
@@ -138,13 +138,13 @@ Simple, flat structure:
 1. Create in `libs/new-lib/`
 2. Add `go.mod` with module name `github.com/zkgenomics/new-lib`
 3. Add to `go.work` file
-4. Run `go work sync`
+4. Run `nix develop --command go work sync`
 
 ### Adding New TypeScript Package  
 1. Create in `packages/new-package/`
 2. Add `package.json` with name `@zkgenomics/new-package`
 3. Reference via `workspace:*` in consuming apps
-4. Run `pnpm install`
+4. Run `nix develop --command pnpm install`
 
 ### Database Changes
 1. Create migration files in `libs/database/migrations/`
