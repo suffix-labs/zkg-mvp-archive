@@ -67,12 +67,28 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const storedUser = authService.getUser();
       if (storedUser && authService.isAuthenticated()) {
         setUser(storedUser);
+      } else {
+        // Clear user state if token is expired or invalid
+        setUser(null);
       }
       setIsLoading(false);
     };
 
     checkAuth();
-  }, []);
+
+    // Set up periodic token validation (every 5 minutes)
+    const tokenCheckInterval = setInterval(
+      () => {
+        if (user && !authService.isAuthenticated()) {
+          setUser(null);
+          queryClient.clear();
+        }
+      },
+      5 * 60 * 1000,
+    );
+
+    return () => clearInterval(tokenCheckInterval);
+  }, [user, queryClient]);
 
   const logout = () => {
     authService.logout();

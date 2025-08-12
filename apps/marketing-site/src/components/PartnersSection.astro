@@ -1,8 +1,9 @@
 ---
 import PartnerCard from "./PartnerCard.astro";
-import GersteinLabSvg from "../../public/gerstein-lab.svg";
 import OpenCuresSvg from "../../public/opencures.svg";
 import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
+import yaleLogo from "../assets/yale-logo.png";
+import mitLogo from "../assets/MIT-logo.png";
 ---
 
 <!-- Partners Section -->
@@ -15,11 +16,19 @@ import StarknetFoundationSvg from "../../public/starknet-foundation.svg";
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
       <PartnerCard
-        name="Gerstein Lab"
-        description="Computational genomics research at Yale University"
-        svgComponent={GersteinLabSvg}
+        name="Yale University"
+        description="Leading institution in computational genomics and bioinformatics research"
+        imageImport={yaleLogo}
+        imageAlt="Yale University Logo"
+      />
+
+      <PartnerCard
+        name="MIT"
+        description="Pioneering research in computational biology and machine learning"
+        imageImport={mitLogo}
+        imageAlt="MIT Logo"
       />
 
       <PartnerCard

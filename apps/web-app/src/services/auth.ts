@@ -109,11 +109,38 @@ export class AuthService {
   }
 
   /**
-   * Check if user is authenticated
+   * Check if token is expired by decoding JWT payload
+   * @param token - JWT token string
+   * @returns boolean indicating if token is expired
+   */
+  private isTokenExpired(token: string): boolean {
+    try {
+      const parts = token.split(".");
+      if (parts.length !== 3) return true;
+
+      const payload = JSON.parse(atob(parts[1]));
+      const now = Math.floor(Date.now() / 1000);
+
+      return payload.exp ? payload.exp < now : true;
+    } catch {
+      return true;
+    }
+  }
+
+  /**
+   * Check if user is authenticated with valid token
    * @returns boolean indicating authentication status
    */
   isAuthenticated(): boolean {
-    return !!this.getToken();
+    const token = this.getToken();
+    if (!token) return false;
+
+    if (this.isTokenExpired(token)) {
+      this.logout();
+      return false;
+    }
+
+    return true;
   }
 
   /**
@@ -131,7 +158,11 @@ export class AuthService {
    */
   getAuthHeaders(): Record<string, string> {
     const token = this.getToken();
-    return token ? { Authorization: `Bearer ${token}` } : {};
+    if (!token || this.isTokenExpired(token)) {
+      this.logout();
+      return {};
+    }
+    return { Authorization: `Bearer ${token}` };
   }
 }
 
