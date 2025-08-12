@@ -1,4 +1,5 @@
 import { protectedApiRequest } from "../utils/api";
+import { authService } from "./auth";
 
 // Beta signup types
 export interface BetaSignup {
@@ -57,10 +58,9 @@ export interface BetaSignupStats {
 }
 
 class AdminService {
-  // Get auth headers with token
+  // Get auth headers with token validation
   private getAuthHeaders = (): Record<string, string> => {
-    const token = localStorage.getItem("auth_token");
-    return token ? { Authorization: `Bearer ${token}` } : {};
+    return authService.getAuthHeaders();
   };
 
   // Get beta signups with filtering and pagination
@@ -117,11 +117,7 @@ class AdminService {
     const queryString = params.toString();
     const endpoint = `/api/admin/beta-signups/export?${queryString}`;
 
-    const token = localStorage.getItem("auth_token");
-    const headers: Record<string, string> = {};
-    if (token) {
-      headers.Authorization = `Bearer ${token}`;
-    }
+    const headers = authService.getAuthHeaders();
 
     const response = await fetch(
       `${import.meta.env.VITE_API_URL || "http://localhost:8080"}${endpoint}`,
