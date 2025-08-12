@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image } from "astro:assets";
 
 export interface Props {
   name: string;
@@ -9,25 +9,33 @@ export interface Props {
   imageAlt?: string;
 }
 
-const { name, description, svgComponent: SvgComponent, imageImport, imageAlt } = Astro.props;
+const {
+  name,
+  description,
+  svgComponent: SvgComponent,
+  imageImport,
+  imageAlt,
+} = Astro.props;
 ---
 
 <div class="card text-center group hover:shadow-xl transition-all duration-300">
   <div class="h-16 w-full flex items-center justify-center mb-4 px-4">
-    {SvgComponent && (
-      <SvgComponent
-        class="h-full w-auto max-w-full opacity-70 group-hover:opacity-100 transition-opacity"
-      />
-    )}
-    {imageImport && (
-      <Image
-        src={imageImport}
-        alt={imageAlt || name}
-        class="h-full w-auto max-w-full opacity-70 group-hover:opacity-100 transition-opacity object-contain"
-        height={64}
-        width={200}
-      />
-    )}
+    {
+      SvgComponent && (
+        <SvgComponent class="h-full w-auto max-w-full opacity-70 group-hover:opacity-100 transition-opacity" />
+      )
+    }
+    {
+      imageImport && (
+        <Image
+          src={imageImport}
+          alt={imageAlt || name}
+          class="h-full w-auto max-w-full opacity-70 group-hover:opacity-100 transition-opacity object-contain"
+          height={64}
+          width={200}
+        />
+      )
+    }
   </div>
   <h3 class="font-semibold text-slate-800 mb-2">{name}</h3>
   <p class="text-sm text-slate-600 leading-relaxed">{description}</p>

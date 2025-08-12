@@ -115,12 +115,12 @@ export class AuthService {
    */
   private isTokenExpired(token: string): boolean {
     try {
-      const parts = token.split('.');
+      const parts = token.split(".");
       if (parts.length !== 3) return true;
-      
+
       const payload = JSON.parse(atob(parts[1]));
       const now = Math.floor(Date.now() / 1000);
-      
+
       return payload.exp ? payload.exp < now : true;
     } catch {
       return true;
@@ -134,12 +134,12 @@ export class AuthService {
   isAuthenticated(): boolean {
     const token = this.getToken();
     if (!token) return false;
-    
+
     if (this.isTokenExpired(token)) {
       this.logout();
       return false;
     }
-    
+
     return true;
   }
 
