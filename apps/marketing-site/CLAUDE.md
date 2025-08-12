@@ -79,7 +79,7 @@ src/
 
 - Hero section focuses on genetic data privacy and control
 - Three key value propositions highlighted with bullet points
-- Partner showcase section with SVG logos (Gerstein Lab, OpenCures, Starknet Foundation)
+- Partner showcase section with university logos (Yale, MIT) and organization SVGs (OpenCures, Starknet Foundation)
 - Call-to-action button leading to beta signup
 
 ## Important Notes
