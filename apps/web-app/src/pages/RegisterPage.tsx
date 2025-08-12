@@ -2,6 +2,14 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { LoginLayout } from "../components/LoginLayout";
+import { useFormValidation, validationRules } from "../utils/validation";
+
+interface RegisterFormData {
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
 
 export const RegisterPage: React.FC = () => {
   const [name, setName] = useState("");
@@ -10,6 +18,21 @@ export const RegisterPage: React.FC = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const { registerMutation, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+
+  const validation = useFormValidation<RegisterFormData>({
+    schema: {
+      name: [validationRules.required("Full name")],
+      email: [validationRules.required("Email"), validationRules.email()],
+      password: [
+        validationRules.required("Password"),
+        validationRules.minLength(6, "Password"),
+      ],
+      confirmPassword: [
+        validationRules.required("Password confirmation"),
+        validationRules.matches(password, "Passwords"),
+      ],
+    },
+  });
 
   // Redirect if already authenticated
   useEffect(() => {
@@ -20,73 +43,50 @@ export const RegisterPage: React.FC = () => {
 
   const clearError = () => {
     registerMutation.reset();
-  };
-
-  const validateForm = (): boolean => {
-    if (!name.trim()) {
-      return false;
-    }
-
-    if (!email.trim()) {
-      return false;
-    }
-
-    // Basic email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return false;
-    }
-
-    if (!password.trim()) {
-      return false;
-    }
-
-    if (password.length < 6) {
-      return false;
-    }
-
-    if (!confirmPassword.trim()) {
-      return false;
-    }
-
-    if (password !== confirmPassword) {
-      return false;
-    }
-
-    return true;
+    validation.clearErrors();
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateForm()) return;
-
-    registerMutation.mutate({
+    const formData = {
       name: name.trim(),
       email: email.trim(),
       password: password.trim(),
+      confirmPassword: confirmPassword.trim(),
+    };
+
+    const validationResult = validation.validate(formData);
+
+    if (!validationResult.isValid) {
+      return;
+    }
+
+    registerMutation.mutate({
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
     });
   };
 
   const getErrorMessage = (): string | null => {
-    if (!registerMutation.isError) return null;
+    // Show validation errors first
+    if (validation.firstError) {
+      return validation.firstError;
+    }
 
-    if (!name.trim()) return "Full name is required";
-    if (!email.trim()) return "Email is required";
+    // Then show API errors
+    if (registerMutation.isError) {
+      return registerMutation.error instanceof Error
+        ? registerMutation.error.message
+        : "Registration failed. Please try again.";
+    }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) return "Please enter a valid email address";
-
-    if (!password.trim()) return "Password is required";
-    if (password.length < 6)
-      return "Password must be at least 6 characters long";
-    if (!confirmPassword.trim()) return "Please confirm your password";
-    if (password !== confirmPassword) return "Passwords do not match";
-
-    return registerMutation.error instanceof Error
-      ? registerMutation.error.message
-      : "Registration failed. Please try again.";
+    return null;
   };
+
+  const hasError =
+    Object.keys(validation.errors).length > 0 || registerMutation.isError;
 
   return (
     <LoginLayout>
@@ -97,70 +97,122 @@ export const RegisterPage: React.FC = () => {
             <form onSubmit={handleSubmit} className="flex flex-col">
               <h2 className="text-2xl mb-6">Create Account</h2>
 
-              {registerMutation.isError && (
-                <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
+              {hasError && (
+                <div
+                  id="register-error"
+                  className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded"
+                  role="alert"
+                  aria-live="polite"
+                >
                   {getErrorMessage()}
                 </div>
               )}
 
               <div className="flex flex-col space-y-4">
-                <input
-                  id="name"
-                  type="text"
-                  name="name"
-                  placeholder="Full Name"
-                  value={name}
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    clearError();
-                  }}
-                  className="outline p-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                  required
-                  disabled={registerMutation.isPending}
-                />
-                <input
-                  id="email"
-                  type="email"
-                  name="email"
-                  placeholder="Email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    clearError();
-                  }}
-                  className="outline p-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                  required
-                  disabled={registerMutation.isPending}
-                />
-
-                <input
-                  id="password"
-                  type="password"
-                  name="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    clearError();
-                  }}
-                  className="outline p-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                  required
-                  disabled={registerMutation.isPending}
-                />
-                <input
-                  id="confirmPassword"
-                  type="password"
-                  name="confirmPassword"
-                  placeholder="Confirm Password"
-                  value={confirmPassword}
-                  onChange={(e) => {
-                    setConfirmPassword(e.target.value);
-                    clearError();
-                  }}
-                  className="outline p-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                  required
-                  disabled={registerMutation.isPending}
-                />
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Full Name
+                  </label>
+                  <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    placeholder="Enter your full name"
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      clearError();
+                    }}
+                    className="w-full p-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                    required
+                    disabled={registerMutation.isPending}
+                    aria-describedby={hasError ? "register-error" : undefined}
+                    aria-invalid={hasError}
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Email Address
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      clearError();
+                    }}
+                    className="w-full p-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                    required
+                    disabled={registerMutation.isPending}
+                    aria-describedby={hasError ? "register-error" : undefined}
+                    aria-invalid={hasError}
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="password"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Password
+                  </label>
+                  <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    placeholder="Create a password (min. 6 characters)"
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      clearError();
+                    }}
+                    className="w-full p-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                    required
+                    minLength={6}
+                    disabled={registerMutation.isPending}
+                    aria-describedby={
+                      registerMutation.isError
+                        ? "register-error"
+                        : "password-help"
+                    }
+                    aria-invalid={registerMutation.isError}
+                  />
+                  <p id="password-help" className="mt-1 text-xs text-gray-500">
+                    Must be at least 6 characters long
+                  </p>
+                </div>
+                <div>
+                  <label
+                    htmlFor="confirmPassword"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Confirm Password
+                  </label>
+                  <input
+                    id="confirmPassword"
+                    type="password"
+                    name="confirmPassword"
+                    placeholder="Confirm your password"
+                    value={confirmPassword}
+                    onChange={(e) => {
+                      setConfirmPassword(e.target.value);
+                      clearError();
+                    }}
+                    className="w-full p-2 rounded border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                    required
+                    disabled={registerMutation.isPending}
+                    aria-describedby={hasError ? "register-error" : undefined}
+                    aria-invalid={hasError}
+                  />
+                </div>
               </div>
 
               <p className="w-full text-center mt-4 text-sm">
@@ -186,6 +238,7 @@ export const RegisterPage: React.FC = () => {
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
                         viewBox="0 0 24 24"
+                        aria-hidden="true"
                       >
                         <circle
                           className="opacity-25"
@@ -201,7 +254,7 @@ export const RegisterPage: React.FC = () => {
                           d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                         ></path>
                       </svg>
-                      Creating account...
+                      <span aria-live="polite">Creating account...</span>
                     </span>
                   ) : (
                     "Create Account"

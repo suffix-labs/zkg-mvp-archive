@@ -28,9 +28,32 @@ export const API_CONFIG = {
 };
 
 export class ApiError extends Error {
-  constructor(message: string) {
+  public statusCode?: number;
+  public code?: string;
+
+  constructor(message: string, statusCode?: number, code?: string) {
     super(message);
     this.name = "ApiError";
+    this.statusCode = statusCode;
+    this.code = code;
+  }
+
+  get isNetworkError(): boolean {
+    return !this.statusCode;
+  }
+
+  get isAuthError(): boolean {
+    return this.statusCode === 401 || this.statusCode === 403;
+  }
+
+  get isServerError(): boolean {
+    return this.statusCode ? this.statusCode >= 500 : false;
+  }
+
+  get isClientError(): boolean {
+    return this.statusCode
+      ? this.statusCode >= 400 && this.statusCode < 500
+      : false;
   }
 }
 
@@ -60,6 +83,7 @@ export async function apiRequest<T>(
     // Handle HTTP errors
     if (!response.ok) {
       let errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+      let errorCode: string | undefined;
       let errorData: unknown = null;
 
       try {
@@ -73,6 +97,7 @@ export async function apiRequest<T>(
                 (errorObj.message as string) ||
                 (errorObj.error as string) ||
                 errorMessage;
+              errorCode = errorObj.code as string;
             }
           } catch {
             errorMessage = errorBody || errorMessage;
@@ -82,7 +107,20 @@ export async function apiRequest<T>(
         // If we can't read the error body, use the default message
       }
 
-      throw new ApiError(errorMessage);
+      // Provide user-friendly error messages based on status code
+      if (response.status === 401) {
+        errorMessage = "Your session has expired. Please log in again.";
+      } else if (response.status === 403) {
+        errorMessage = "You don't have permission to access this resource.";
+      } else if (response.status === 404) {
+        errorMessage = "The requested resource was not found.";
+      } else if (response.status === 429) {
+        errorMessage = "Too many requests. Please wait a moment and try again.";
+      } else if (response.status >= 500) {
+        errorMessage = "Server error. Please try again later.";
+      }
+
+      throw new ApiError(errorMessage, response.status, errorCode);
     }
 
     // Handle empty responses
@@ -99,6 +137,12 @@ export async function apiRequest<T>(
     }
 
     // Network or other errors
+    if (error instanceof TypeError && error.message.includes("fetch")) {
+      throw new ApiError(
+        "Unable to connect to the server. Please check your internet connection and try again.",
+      );
+    }
+
     throw new ApiError(
       error instanceof Error ? error.message : "An unexpected error occurred",
     );

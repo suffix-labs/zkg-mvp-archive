@@ -20,50 +20,6 @@ export const DashboardPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Quick Stats - Static Preview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
-            <h3 className="text-gray-500 text-sm uppercase font-semibold">
-              Files Ready
-            </h3>
-            <div className="flex items-baseline">
-              <p className="text-3xl font-bold text-gray-400">0</p>
-              <span className="ml-2 text-sm text-gray-400">files uploaded</span>
-            </div>
-            <p className="text-gray-500 text-sm mt-2">
-              Upload feature coming soon
-            </p>
-          </div>
-
-          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
-            <h3 className="text-gray-500 text-sm uppercase font-semibold">
-              AI Chats
-            </h3>
-            <div className="flex items-baseline">
-              <p className="text-3xl font-bold text-gray-400">0</p>
-              <span className="ml-2 text-sm text-gray-400">conversations</span>
-            </div>
-            <p className="text-gray-500 text-sm mt-2">
-              Chat feature in development
-            </p>
-          </div>
-
-          <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500">
-            <h3 className="text-gray-500 text-sm uppercase font-semibold">
-              Health Insights
-            </h3>
-            <div className="flex items-baseline">
-              <p className="text-3xl font-bold text-gray-400">0</p>
-              <span className="ml-2 text-sm text-gray-400">
-                insights generated
-              </span>
-            </div>
-            <p className="text-gray-500 text-sm mt-2">
-              AI analysis coming soon
-            </p>
-          </div>
-        </div>
-
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {/* Recent Files - Coming Soon */}
