@@ -13,10 +13,11 @@ import (
 
 // Config holds all application configurations
 type Config struct {
-	Database DatabaseConfig `mapstructure:"database"`
-	Server   ServerConfig   `mapstructure:"server"`
-	Auth     AuthConfig     `mapstructure:"auth"`
-	Logging  LoggingConfig  `mapstructure:"logging"`
+	Database     DatabaseConfig     `mapstructure:"database"`
+	Server       ServerConfig       `mapstructure:"server"`
+	Auth         AuthConfig         `mapstructure:"auth"`
+	Logging      LoggingConfig      `mapstructure:"logging"`
+	DigitalOcean DigitalOceanConfig `mapstructure:"digitalocean"`
 }
 
 // DatabaseConfig holds database connection configuration
@@ -53,6 +54,38 @@ type LoggingConfig struct {
 	Level      string `mapstructure:"level"`
 	Format     string `mapstructure:"format"`
 	OutputPath string `mapstructure:"output_path"`
+}
+
+// DigitalOceanConfig holds Digital Ocean Gradient Platform Agent configuration
+type DigitalOceanConfig struct {
+	AgentAccessKey string `mapstructure:"agent_access_key"` // Agent-specific access key (not DO API token)
+	AgentEndpoint  string `mapstructure:"agent_endpoint"`   // Agent's standalone endpoint URL
+}
+
+// IsConfigured returns true if Digital Ocean agent is properly configured
+func (c *DigitalOceanConfig) IsConfigured() bool {
+	return c.AgentAccessKey != "" && c.AgentEndpoint != ""
+}
+
+// Validate validates the Digital Ocean configuration
+func (c *DigitalOceanConfig) Validate() error {
+	if !c.IsConfigured() {
+		return nil // Not configured is valid
+	}
+
+	if c.AgentAccessKey == "" {
+		return fmt.Errorf("agent access key is required")
+	}
+
+	if c.AgentEndpoint == "" {
+		return fmt.Errorf("agent endpoint is required")
+	}
+
+	if !strings.Contains(c.AgentEndpoint, "http") {
+		return fmt.Errorf("agent endpoint must be a valid URL")
+	}
+
+	return nil
 }
 
 // GetDSN returns the PostgreSQL data source name (connection string)
@@ -171,6 +204,8 @@ func setDefaults(v *viper.Viper) {
 		v.SetDefault("logging.format", "text")
 	}
 	v.SetDefault("logging.output_path", "stdout")
+
+	// Digital Ocean defaults - none needed (agent-specific config)
 }
 
 // Helper to set up config sources
@@ -232,6 +267,22 @@ func validateProductionConfig(v *viper.Viper) error {
 
 	if strings.Contains(dsn, "postgres:postgres@") {
 		return fmt.Errorf("default database credentials not allowed in production")
+	}
+
+	// Validate Digital Ocean configuration if provided
+	doAgentAccessKey := v.GetString("digitalocean.agent_access_key")
+	doAgentEndpoint := v.GetString("digitalocean.agent_endpoint")
+
+	if doAgentAccessKey != "" || doAgentEndpoint != "" {
+		if doAgentAccessKey == "" {
+			return fmt.Errorf("DIGITALOCEAN_AGENT_ACCESS_KEY is required when Digital Ocean agent is configured")
+		}
+		if doAgentEndpoint == "" {
+			return fmt.Errorf("DIGITALOCEAN_AGENT_ENDPOINT is required when Digital Ocean agent is configured")
+		}
+		if !strings.Contains(doAgentEndpoint, "http") {
+			return fmt.Errorf("DIGITALOCEAN_AGENT_ENDPOINT must be a valid URL")
+		}
 	}
 
 	return nil

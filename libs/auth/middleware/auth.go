@@ -6,7 +6,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/zkgenomics/zkgenomics-api/internal/service"
+	"github.com/zkgenomics/zkgenomics-api/inernal/service"
 )
 
 // AuthMiddleware creates a Gin middleware for JWT authentication

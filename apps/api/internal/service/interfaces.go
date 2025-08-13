@@ -313,3 +313,21 @@ type DailySignupTrend struct {
 	Date  string `json:"date"`
 	Count int    `json:"count"`
 }
+
+// AgentServiceInterface defines the interface for AI agent operations
+type AgentServiceInterface interface {
+	// ProcessMessage handles a user's message and returns an AI-powered response
+	ProcessMessage(ctx context.Context, req AgentRequest) (*AgentResponse, error)
+}
+
+// AgentRequest contains data needed for agent processing
+type AgentRequest struct {
+	Message string    `json:"message"`
+	UserID  uuid.UUID `json:"user_id"`
+}
+
+// AgentResponse is returned after processing a message
+type AgentResponse struct {
+	Response  string `json:"response"`
+	ProofUsed bool   `json:"proof_used"`
+}
