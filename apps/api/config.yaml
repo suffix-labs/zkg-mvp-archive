@@ -28,3 +28,8 @@ logging:
   level: debug # Options: debug, info, warn, error
   format: json # Options: json, text
   output_path: stdout # Options: stdout, stderr, or a file path
+
+# Digital Ocean Agent settings
+digitalocean:
+  agent_access_key: dop_v1_b9ae98d5c10ca56d91c6e800a50d7cd8d134590de7ed6a13259cf98ab03cbcb2
+  agent_endpoint: https://zxlq34c4hmf2bssizhxxvy2o.agents.do-ai.run
