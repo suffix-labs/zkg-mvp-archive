@@ -1,4 +1,4 @@
-import { apiRequest } from '../utils/api';
+import { apiRequest } from "../utils/api";
 
 export interface ChatRequest {
   message: string;
@@ -19,11 +19,11 @@ export const agentService = {
       data: ChatResponse;
       message: string;
       success: boolean;
-    }>('/api/agent/chat', {
-      method: 'POST',
+    }>("/api/agent/chat", {
+      method: "POST",
       body: JSON.stringify(request),
     });
-    
+
     return response.data;
   },
 };

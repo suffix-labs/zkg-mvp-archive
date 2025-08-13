@@ -20,7 +20,7 @@ export const ChatPage: React.FC = () => {
 
     // Add user message
     const userMessage: Message = { role: "user", content: input };
-    setMessages(prev => [...prev, userMessage]);
+    setMessages((prev) => [...prev, userMessage]);
 
     // Send to backend
     chatMutation.mutate(
@@ -35,16 +35,17 @@ export const ChatPage: React.FC = () => {
             content: response.response,
             proof_used: response.proof_used,
           };
-          setMessages(prev => [...prev, agentMessage]);
+          setMessages((prev) => [...prev, agentMessage]);
         },
         onError: () => {
           const errorMessage: Message = {
             role: "agent",
-            content: "I encountered an error processing your message. Please try again.",
+            content:
+              "I encountered an error processing your message. Please try again.",
           };
-          setMessages(prev => [...prev, errorMessage]);
+          setMessages((prev) => [...prev, errorMessage]);
         },
-      }
+      },
     );
 
     setInput("");
@@ -65,7 +66,8 @@ export const ChatPage: React.FC = () => {
           <div className="border-b border-gray-200 p-4">
             <h2 className="text-xl font-bold text-gray-900">ZK Agent</h2>
             <p className="text-sm text-gray-600">
-              Ask questions about your genetic data. All responses are backed by zero-knowledge proofs.
+              Ask questions about your genetic data. All responses are backed by
+              zero-knowledge proofs.
             </p>
           </div>
 
@@ -83,7 +85,9 @@ export const ChatPage: React.FC = () => {
                     />
                   </svg>
                 </div>
-                <p>Start a conversation! Try asking: "Do I have BRCA1 variants?"</p>
+                <p>
+                  Start a conversation! Try asking: "Do I have BRCA1 variants?"
+                </p>
               </div>
             )}
 
@@ -104,7 +108,9 @@ export const ChatPage: React.FC = () => {
                       <strong className="text-sm">
                         {msg.role === "user" ? "You" : "ZK Agent"}
                       </strong>
-                      <div className="mt-1 whitespace-pre-wrap">{msg.content}</div>
+                      <div className="mt-1 whitespace-pre-wrap">
+                        {msg.content}
+                      </div>
                     </div>
                   </div>
                   {msg.proof_used && (
@@ -148,7 +154,8 @@ export const ChatPage: React.FC = () => {
               </button>
             </div>
             <p className="text-xs text-gray-500 mt-2">
-              Currently supports BRCA1 analysis. Your raw genetic data never leaves our secure environment.
+              Currently supports BRCA1 analysis. Your raw genetic data never
+              leaves our secure environment.
             </p>
           </div>
         </div>
