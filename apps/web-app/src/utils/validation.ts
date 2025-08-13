@@ -5,8 +5,8 @@ export interface ValidationRule<T = string> {
   message: string;
 }
 
-export type ValidationSchema<T> = {
-  [K in keyof T]: ValidationRule<T[K]>[];
+export type ValidationSchema<T extends Record<string, unknown>> = {
+  [K in keyof T]: ValidationRule<any>[];
 };
 
 export interface ValidationResult {
@@ -60,7 +60,7 @@ export const validationRules = {
 
 export function validateField<T>(
   value: T,
-  rules: ValidationRule<T>[],
+  rules: ValidationRule<any>[],
 ): string | null {
   for (const rule of rules) {
     if (!rule.test(value)) {
@@ -96,15 +96,16 @@ export function validateForm<T extends Record<string, unknown>>(
   };
 }
 
-export interface UseFormValidationOptions<T> {
+export interface UseFormValidationOptions<T extends Record<string, unknown>> {
   schema: ValidationSchema<T>;
   validateOnChange?: boolean;
   validateOnBlur?: boolean;
 }
 
-export interface UseFormValidationReturn<T> {
+export interface UseFormValidationReturn<T extends Record<string, unknown>> {
   errors: Record<string, string>;
   isValid: boolean;
+  firstError?: string;
   validate: (data: T) => ValidationResult;
   validateField: (field: keyof T, value: T[keyof T]) => void;
   clearErrors: () => void;
@@ -151,9 +152,12 @@ export function useFormValidation<T extends Record<string, unknown>>(
     });
   }, []);
 
+  const firstError = Object.values(errors).find(error => error && error.trim() !== "");
+
   return {
     errors,
     isValid: Object.keys(errors).length === 0,
+    firstError,
     validate,
     validateField: validateFieldFn,
     clearErrors,

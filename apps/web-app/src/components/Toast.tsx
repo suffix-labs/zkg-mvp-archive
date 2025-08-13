@@ -16,7 +16,7 @@ interface ToastProps extends Toast {
   onDismiss: (id: string) => void;
 }
 
-const toastIcons: Record<ToastType, JSX.Element> = {
+const toastIcons: Record<ToastType, React.ReactElement> = {
   success: (
     <svg
       className="w-5 h-5"

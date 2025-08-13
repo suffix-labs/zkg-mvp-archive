@@ -4,7 +4,7 @@ import { useAuth } from "../hooks/useAuth";
 import { LoginLayout } from "../components/LoginLayout";
 import { useFormValidation, validationRules } from "../utils/validation";
 
-interface RegisterFormData {
+interface RegisterFormData extends Record<string, unknown> {
   name: string;
   email: string;
   password: string;
