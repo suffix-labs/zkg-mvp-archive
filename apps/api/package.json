@@ -5,7 +5,7 @@
   "description": "ZKGenomics REST API server",
   "scripts": {
     "build": "go build -o bin/api main.go",
-    "dev": "go run main.go",
+    "dev": "source ./.env && go run main.go",
     "test": "go test ./...",
     "clean": "rm -rf bin/",
     "lint": "golangci-lint run",
