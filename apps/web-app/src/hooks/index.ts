@@ -5,3 +5,4 @@ export * from "./useDeleteBetaSignupMutation";
 export * from "./useDeleteBetaSignupsMutation";
 export * from "./useExportBetaSignupsMutation";
 export * from "./useSendEmailMutation";
+export * from "./useFileUpload";

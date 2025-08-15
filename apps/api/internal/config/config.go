@@ -61,11 +61,24 @@ type LoggingConfig struct {
 type DigitalOceanConfig struct {
 	AgentAccessKey string `mapstructure:"agent_access_key"` // Agent-specific access key (not DO API token)
 	AgentEndpoint  string `mapstructure:"agent_endpoint"`   // Agent's standalone endpoint URL
+	
+	// Spaces configuration for file storage
+	SpacesAccessKey string `mapstructure:"spaces_access_key"` // DO Spaces access key
+	SpacesSecretKey string `mapstructure:"spaces_secret_key"` // DO Spaces secret key
+	SpacesRegion    string `mapstructure:"spaces_region"`     // DO Spaces region (e.g., nyc3, fra1)
+	SpacesBucket    string `mapstructure:"spaces_bucket"`     // DO Spaces bucket name
+	SpacesEndpoint  string `mapstructure:"spaces_endpoint"`   // DO Spaces endpoint URL
 }
 
 // IsConfigured returns true if Digital Ocean agent is properly configured
 func (c *DigitalOceanConfig) IsConfigured() bool {
 	return c.AgentAccessKey != "" && c.AgentEndpoint != ""
+}
+
+// IsSpacesConfigured returns true if Digital Ocean Spaces is properly configured
+func (c *DigitalOceanConfig) IsSpacesConfigured() bool {
+	return c.SpacesAccessKey != "" && c.SpacesSecretKey != "" && 
+		   c.SpacesRegion != "" && c.SpacesBucket != "" && c.SpacesEndpoint != ""
 }
 
 // Validate validates the Digital Ocean configuration
@@ -291,6 +304,37 @@ func validateProductionConfig(v *viper.Viper) error {
 		}
 		if !strings.Contains(doAgentEndpoint, "http") {
 			return fmt.Errorf("DIGITALOCEAN_AGENT_ENDPOINT must be a valid URL")
+		}
+	}
+
+	// Validate Digital Ocean Spaces configuration if provided
+	spacesAccessKey := v.GetString("digitalocean.spaces_access_key")
+	spacesSecretKey := v.GetString("digitalocean.spaces_secret_key")
+	spacesRegion := v.GetString("digitalocean.spaces_region")
+	spacesBucket := v.GetString("digitalocean.spaces_bucket")
+	spacesEndpoint := v.GetString("digitalocean.spaces_endpoint")
+
+	spacesConfigured := spacesAccessKey != "" || spacesSecretKey != "" || 
+						spacesRegion != "" || spacesBucket != "" || spacesEndpoint != ""
+
+	if spacesConfigured {
+		if spacesAccessKey == "" {
+			return fmt.Errorf("DIGITALOCEAN_SPACES_ACCESS_KEY is required when Digital Ocean Spaces is configured")
+		}
+		if spacesSecretKey == "" {
+			return fmt.Errorf("DIGITALOCEAN_SPACES_SECRET_KEY is required when Digital Ocean Spaces is configured")
+		}
+		if spacesRegion == "" {
+			return fmt.Errorf("DIGITALOCEAN_SPACES_REGION is required when Digital Ocean Spaces is configured")
+		}
+		if spacesBucket == "" {
+			return fmt.Errorf("DIGITALOCEAN_SPACES_BUCKET is required when Digital Ocean Spaces is configured")
+		}
+		if spacesEndpoint == "" {
+			return fmt.Errorf("DIGITALOCEAN_SPACES_ENDPOINT is required when Digital Ocean Spaces is configured")
+		}
+		if !strings.Contains(spacesEndpoint, "http") {
+			return fmt.Errorf("DIGITALOCEAN_SPACES_ENDPOINT must be a valid URL")
 		}
 	}
 
