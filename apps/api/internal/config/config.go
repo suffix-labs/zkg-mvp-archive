@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/joho/godotenv"
 	"github.com/spf13/viper"
 )
 
@@ -96,6 +97,14 @@ func (c *DatabaseConfig) GetDSN() string {
 // New creates a new Config using Viper
 func New() (*Config, error) {
 	log := slog.Default()
+	
+	// Load .env file if it exists (silently ignore if not found)
+	if err := godotenv.Load(); err != nil {
+		log.Debug("No .env file found or error loading it", "error", err)
+	} else {
+		log.Info("Loaded .env file successfully")
+	}
+	
 	v := viper.New()
 
 	// Set defaults
