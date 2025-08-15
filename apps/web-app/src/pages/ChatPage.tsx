@@ -64,7 +64,7 @@ const ChatPage: React.FC = () => {
         <div className="bg-white rounded-lg shadow-md h-[600px] flex flex-col">
           {/* Header */}
           <div className="border-b border-gray-200 p-4">
-            <h2 className="text-xl font-bold text-gray-900">ZK Agent</h2>
+            <h2 className="text-xl font-bold text-gray-900">Zeke</h2>
             <p className="text-sm text-gray-600">
               Ask questions about your genetic data. All responses are backed by
               zero-knowledge proofs.
@@ -106,7 +106,7 @@ const ChatPage: React.FC = () => {
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <strong className="text-sm">
-                        {msg.role === "user" ? "You" : "ZK Agent"}
+                        {msg.role === "user" ? "You" : "Zeke"}
                       </strong>
                       <div className="mt-1 whitespace-pre-wrap">
                         {msg.content}
@@ -127,7 +127,7 @@ const ChatPage: React.FC = () => {
                 <div className="bg-gray-100 text-gray-900 p-3 rounded-lg">
                   <div className="flex items-center space-x-2">
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-500"></div>
-                    <span>ZK Agent is thinking...</span>
+                    <span>Zeke is thinking...</span>
                   </div>
                 </div>
               </div>
