@@ -6,7 +6,7 @@ export interface ValidationRule<T = string> {
 }
 
 export type ValidationSchema<T extends Record<string, unknown>> = {
-  [K in keyof T]: ValidationRule<any>[];
+  [K in keyof T]: ValidationRule<T[K]>[];
 };
 
 export interface ValidationResult {
@@ -60,7 +60,7 @@ export const validationRules = {
 
 export function validateField<T>(
   value: T,
-  rules: ValidationRule<any>[],
+  rules: ValidationRule<T>[],
 ): string | null {
   for (const rule of rules) {
     if (!rule.test(value)) {
