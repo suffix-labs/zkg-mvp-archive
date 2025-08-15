@@ -9,7 +9,7 @@ interface Message {
   proof_used?: boolean;
 }
 
-export const ChatPage: React.FC = () => {
+const ChatPage: React.FC = () => {
   const { user } = useAuth();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -163,3 +163,5 @@ export const ChatPage: React.FC = () => {
     </AppLayout>
   );
 };
+
+export default ChatPage;

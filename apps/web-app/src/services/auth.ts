@@ -22,6 +22,19 @@ export type {
 
 // Authentication service class
 export class AuthService {
+  private tokenCache: {
+    token: string | null;
+    isExpired: boolean | null;
+    lastChecked: number;
+  } = {
+    token: null,
+    isExpired: null,
+    lastChecked: 0,
+  };
+
+  // Cache validity duration (5 minutes)
+  private readonly CACHE_DURATION = 5 * 60 * 1000;
+
   constructor() {
     // No need for baseUrl since we're using the API utility
   }
@@ -109,22 +122,51 @@ export class AuthService {
   }
 
   /**
-   * Check if token is expired by decoding JWT payload
+   * Check if token is expired by decoding JWT payload with caching
    * @param token - JWT token string
    * @returns boolean indicating if token is expired
    */
   private isTokenExpired(token: string): boolean {
+    const now = Date.now();
+    
+    // Check if we have a valid cache for this token
+    if (
+      this.tokenCache.token === token &&
+      this.tokenCache.isExpired !== null &&
+      now - this.tokenCache.lastChecked < this.CACHE_DURATION
+    ) {
+      return this.tokenCache.isExpired;
+    }
+
+    // Parse token and update cache
     try {
       const parts = token.split(".");
-      if (parts.length !== 3) return true;
+      if (parts.length !== 3) {
+        this.updateTokenCache(token, true, now);
+        return true;
+      }
 
       const payload = JSON.parse(atob(parts[1]));
-      const now = Math.floor(Date.now() / 1000);
-
-      return payload.exp ? payload.exp < now : true;
+      const currentTime = Math.floor(now / 1000);
+      const isExpired = payload.exp ? payload.exp < currentTime : true;
+      
+      this.updateTokenCache(token, isExpired, now);
+      return isExpired;
     } catch {
+      this.updateTokenCache(token, true, now);
       return true;
     }
+  }
+
+  /**
+   * Update token cache
+   */
+  private updateTokenCache(token: string, isExpired: boolean, timestamp: number): void {
+    this.tokenCache = {
+      token,
+      isExpired,
+      lastChecked: timestamp,
+    };
   }
 
   /**
@@ -150,6 +192,12 @@ export class AuthService {
     if (typeof window === "undefined") return;
     localStorage.removeItem("auth_token");
     localStorage.removeItem("user");
+    // Clear token cache
+    this.tokenCache = {
+      token: null,
+      isExpired: null,
+      lastChecked: 0,
+    };
   }
 
   /**

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { AppLayout } from "../components/AppLayout";
 
-export const DashboardPage: React.FC = () => {
+const DashboardPage: React.FC = () => {
   const { user } = useAuth();
 
   return (
@@ -240,3 +240,5 @@ export const DashboardPage: React.FC = () => {
     </AppLayout>
   );
 };
+
+export default DashboardPage;

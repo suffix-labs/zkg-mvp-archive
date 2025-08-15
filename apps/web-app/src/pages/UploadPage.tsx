@@ -1,7 +1,7 @@
 import React from "react";
 import { AppLayout } from "../components/AppLayout";
 
-export const UploadPage: React.FC = () => {
+const UploadPage: React.FC = () => {
   return (
     <AppLayout>
       <div className="max-w-4xl mx-auto px-4 py-8">
@@ -96,3 +96,5 @@ export const UploadPage: React.FC = () => {
     </AppLayout>
   );
 };
+
+export default UploadPage;

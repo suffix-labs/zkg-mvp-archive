@@ -9,7 +9,7 @@ import {
   useDeleteBetaSignupsMutation,
 } from "../hooks";
 
-export const AdminDashboardPage: React.FC = () => {
+const AdminDashboardPage: React.FC = () => {
   const [filter] = useState<BetaSignupFilter>({
     limit: 100,
     offset: 0,
@@ -21,7 +21,7 @@ export const AdminDashboardPage: React.FC = () => {
   const [showEmailModal, setShowEmailModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
-  // Use the new query hooks
+  // Lazy load admin data only when component mounts
   const { data: signupsData, isLoading: isLoadingSignups } =
     useBetaSignups(filter);
   const { data: stats, isLoading: isLoadingStats } = useBetaSignupStats();
@@ -411,3 +411,5 @@ export const AdminDashboardPage: React.FC = () => {
     </AppLayout>
   );
 };
+
+export default AdminDashboardPage;

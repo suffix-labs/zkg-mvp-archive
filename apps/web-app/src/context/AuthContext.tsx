@@ -75,8 +75,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     };
 
     checkAuth();
+  }, []);
 
-    // Set up periodic token validation (every 5 minutes)
+  useEffect(() => {
+    // Set up periodic token validation (every 15 minutes)
     const tokenCheckInterval = setInterval(
       () => {
         if (user && !authService.isAuthenticated()) {
@@ -84,7 +86,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           queryClient.clear();
         }
       },
-      5 * 60 * 1000,
+      15 * 60 * 1000,
     );
 
     return () => clearInterval(tokenCheckInterval);
