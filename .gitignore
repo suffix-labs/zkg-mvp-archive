@@ -23,7 +23,6 @@ out/
 .env.production.local
 .env.*.local
 config.json
-*config.yaml
 
 # IDE/Editor files
 .vscode/
