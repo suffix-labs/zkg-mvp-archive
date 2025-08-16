@@ -22,11 +22,11 @@ export const API_CONFIG = {
     RETRY_PROOF: "/proof/{id}/retry",
     GET_API_KEY: "/auth/api-key",
     // File management endpoints
-    UPLOAD_FILE: "/api/files/upload",
-    LIST_FILES: "/api/files/list",
-    DELETE_FILE: "/api/files/{filename}",
-    GET_FILE: "/api/files/{filename}",
-    PRESIGNED_UPLOAD: "/api/files/presigned-upload",
+    UPLOAD_FILE: "/files/upload",
+    LIST_FILES: "/files/list",
+    DELETE_FILE: "/files/{filename}",
+    GET_FILE: "/files/{filename}",
+    PRESIGNED_UPLOAD: "/files/presigned-upload",
   },
   HEADERS: {
     "Content-Type": "application/json",

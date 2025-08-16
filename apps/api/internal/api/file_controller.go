@@ -47,7 +47,7 @@ func NewFileController(p FileControllerParams) *FileController {
 // RegisterRoutes registers file upload routes
 func (c *FileController) RegisterRoutes(router *gin.Engine) {
 	// Create a protected group with auth middleware
-	files := router.Group("/api/files")
+	files := router.Group("/files")
 	protected := middleware.RequireAuth(files, c.authService)
 
 	// Protected routes
@@ -69,7 +69,7 @@ func (c *FileController) RegisterRoutes(router *gin.Engine) {
 // @Failure 400 {object} response.ErrorResponse
 // @Failure 401 {object} response.ErrorResponse
 // @Failure 500 {object} response.ErrorResponse
-// @Router /api/files/upload [post]
+// @Router /files/upload [post]
 func (c *FileController) UploadFile(ctx *gin.Context) {
 	c.log.Info("Received file upload request")
 
@@ -133,9 +133,9 @@ func (c *FileController) UploadFile(ctx *gin.Context) {
 		SpacesKey: fileInfo.Key,
 	}
 
-	c.log.Info("File uploaded successfully", 
-		"userID", userUUID.String(), 
-		"filename", header.Filename, 
+	c.log.Info("File uploaded successfully",
+		"userID", userUUID.String(),
+		"filename", header.Filename,
 		"size", header.Size,
 		"spacesKey", fileInfo.Key)
 
@@ -153,7 +153,7 @@ func (c *FileController) UploadFile(ctx *gin.Context) {
 // @Failure 400 {object} response.ErrorResponse
 // @Failure 401 {object} response.ErrorResponse
 // @Failure 500 {object} response.ErrorResponse
-// @Router /api/files/presigned-upload [post]
+// @Router /files/presigned-upload [post]
 func (c *FileController) GetPresignedUploadURL(ctx *gin.Context) {
 	c.log.Info("Received presigned upload URL request")
 
@@ -205,8 +205,8 @@ func (c *FileController) GetPresignedUploadURL(ctx *gin.Context) {
 		ExpiresAt: time.Now().Add(15 * time.Minute).Format(time.RFC3339),
 	}
 
-	c.log.Info("Generated presigned upload URL", 
-		"userID", userUUID.String(), 
+	c.log.Info("Generated presigned upload URL",
+		"userID", userUUID.String(),
 		"filename", req.Filename,
 		"spacesKey", spacesKey)
 
@@ -221,7 +221,7 @@ func (c *FileController) GetPresignedUploadURL(ctx *gin.Context) {
 // @Success 200 {object} models.FileListResponse
 // @Failure 401 {object} response.ErrorResponse
 // @Failure 500 {object} response.ErrorResponse
-// @Router /api/files/list [get]
+// @Router /files/list [get]
 func (c *FileController) ListFiles(ctx *gin.Context) {
 	c.log.Info("Received list files request")
 
@@ -285,7 +285,7 @@ func (c *FileController) ListFiles(ctx *gin.Context) {
 // @Failure 401 {object} response.ErrorResponse
 // @Failure 404 {object} response.ErrorResponse
 // @Failure 500 {object} response.ErrorResponse
-// @Router /api/files/{filename} [delete]
+// @Router /files/{filename} [delete]
 func (c *FileController) DeleteFile(ctx *gin.Context) {
 	filename := ctx.Param("filename")
 	if filename == "" {
@@ -332,7 +332,7 @@ func (c *FileController) DeleteFile(ctx *gin.Context) {
 // @Failure 401 {object} response.ErrorResponse
 // @Failure 404 {object} response.ErrorResponse
 // @Failure 500 {object} response.ErrorResponse
-// @Router /api/files/{filename} [get]
+// @Router /files/{filename} [get]
 func (c *FileController) GetFile(ctx *gin.Context) {
 	filename := ctx.Param("filename")
 	if filename == "" {
@@ -446,7 +446,7 @@ func (c *FileController) validateFileType(ext string) error {
 
 	ext = filepath.Ext(strings.ToLower(ext))
 	if !allowedTypes[ext] {
-		return errors.Newf(errors.ErrCodeInvalidInput, 
+		return errors.Newf(errors.ErrCodeInvalidInput,
 			"unsupported file type: %s. Allowed types: VCF, PDF, CSV, TXT, JSON, XML", ext)
 	}
 
@@ -456,13 +456,13 @@ func (c *FileController) validateFileType(ext string) error {
 // validateFileSize validates the file size
 func (c *FileController) validateFileSize(size int64) error {
 	const maxSize = 100 * 1024 * 1024 // 100MB limit
-	
+
 	if size <= 0 {
 		return errors.New(errors.ErrCodeInvalidInput, "file size must be greater than 0")
 	}
 
 	if size > maxSize {
-		return errors.Newf(errors.ErrCodeInvalidInput, 
+		return errors.Newf(errors.ErrCodeInvalidInput,
 			"file size %d bytes exceeds maximum allowed size of %d bytes (100MB)", size, maxSize)
 	}
 

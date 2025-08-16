@@ -51,10 +51,14 @@ export const filesService = {
       data: UploadedFile;
       message: string;
       success: boolean;
-    }>("/api/files/upload", {
-      method: "POST",
-      body: formData,
-    }, () => authService.getAuthHeaders());
+    }>(
+      "/files/upload",
+      {
+        method: "POST",
+        body: formData,
+      },
+      () => authService.getAuthHeaders(),
+    );
 
     return response.data;
   },
@@ -62,15 +66,21 @@ export const filesService = {
   /**
    * Get a presigned URL for direct upload to Spaces
    */
-  async getPresignedUploadURL(request: PresignedUploadRequest): Promise<PresignedUploadResponse> {
+  async getPresignedUploadURL(
+    request: PresignedUploadRequest,
+  ): Promise<PresignedUploadResponse> {
     const response = await protectedApiRequest<{
       data: PresignedUploadResponse;
       message: string;
       success: boolean;
-    }>("/api/files/presigned-upload", {
-      method: "POST",
-      body: JSON.stringify(request),
-    }, () => authService.getAuthHeaders());
+    }>(
+      "/files/presigned-upload",
+      {
+        method: "POST",
+        body: JSON.stringify(request),
+      },
+      () => authService.getAuthHeaders(),
+    );
 
     return response.data;
   },
@@ -83,9 +93,13 @@ export const filesService = {
       data: FileListResponse;
       message: string;
       success: boolean;
-    }>("/api/files/list", {
-      method: "GET",
-    }, () => authService.getAuthHeaders());
+    }>(
+      "/files/list",
+      {
+        method: "GET",
+      },
+      () => authService.getAuthHeaders(),
+    );
 
     return response.data;
   },
@@ -97,9 +111,13 @@ export const filesService = {
     await protectedApiRequest<{
       message: string;
       success: boolean;
-    }>(`/api/files/${encodeURIComponent(filename)}`, {
-      method: "DELETE",
-    }, () => authService.getAuthHeaders());
+    }>(
+      `/files/${encodeURIComponent(filename)}`,
+      {
+        method: "DELETE",
+      },
+      () => authService.getAuthHeaders(),
+    );
   },
 
   /**
@@ -107,7 +125,7 @@ export const filesService = {
    */
   async downloadFile(filename: string): Promise<Blob> {
     const authHeaders = authService.getAuthHeaders();
-    const response = await fetch(`/api/files/${encodeURIComponent(filename)}`, {
+    const response = await fetch(`/files/${encodeURIComponent(filename)}`, {
       method: "GET",
       headers: authHeaders,
     });
