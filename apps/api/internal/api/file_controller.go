@@ -240,7 +240,6 @@ func (c *FileController) ListFiles(ctx *gin.Context) {
 		return
 	}
 
-	// List files from Spaces
 	files, err := c.spacesService.ListUserFiles(ctx.Request.Context(), userUUID)
 	if err != nil {
 		c.log.Error("Failed to list user files", "error", err, "userID", userUUID.String())

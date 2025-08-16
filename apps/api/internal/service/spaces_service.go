@@ -27,13 +27,11 @@ type SpacesService struct {
 	logger *logger.Logger
 }
 
-
 // NewSpacesService creates a new Spaces service
 func NewSpacesService(cfg *config.Config, logger *logger.Logger) (*SpacesService, error) {
 	doConfig := &cfg.DigitalOcean
 	if !doConfig.IsSpacesConfigured() {
-		logger.Info("Digital Ocean Spaces not configured, returning nil service")
-		return nil, nil // Return nil without error to allow optional service
+		return nil, errors.New(errors.ErrCodeInternalError, "Digital Ocean Spaces configuration is required but missing")
 	}
 
 	// Configure AWS SDK to use Digital Ocean Spaces
@@ -68,10 +66,10 @@ func NewSpacesService(cfg *config.Config, logger *logger.Logger) (*SpacesService
 func (s *SpacesService) UploadFile(ctx context.Context, req UploadRequest) (*FileInfo, error) {
 	// Generate user-specific key path
 	key := s.generateUserFilePath(req.UserID, req.Filename)
-	
-	s.logger.Info("Uploading file to Spaces", 
-		"user_id", req.UserID.String(), 
-		"filename", req.Filename, 
+
+	s.logger.Info("Uploading file to Spaces",
+		"user_id", req.UserID.String(),
+		"filename", req.Filename,
 		"key", key,
 		"size", req.Size)
 
@@ -115,7 +113,6 @@ func (s *SpacesService) UploadFile(ctx context.Context, req UploadRequest) (*Fil
 // ListUserFiles lists all files in the user's knowledge store folder
 func (s *SpacesService) ListUserFiles(ctx context.Context, userID uuid.UUID) ([]FileInfo, error) {
 	prefix := s.generateUserFolderPath(userID)
-	
 	s.logger.Info("Listing user files", "user_id", userID.String(), "prefix", prefix)
 
 	listInput := &s3.ListObjectsV2Input{
@@ -137,7 +134,7 @@ func (s *SpacesService) ListUserFiles(ctx context.Context, userID uuid.UUID) ([]
 
 		// Extract filename from key
 		filename := filepath.Base(*obj.Key)
-		
+
 		size := int64(0)
 		if obj.Size != nil {
 			size = *obj.Size
@@ -161,7 +158,7 @@ func (s *SpacesService) ListUserFiles(ctx context.Context, userID uuid.UUID) ([]
 // DeleteFile deletes a file from the user's knowledge store
 func (s *SpacesService) DeleteFile(ctx context.Context, userID uuid.UUID, filename string) error {
 	key := s.generateUserFilePath(userID, filename)
-	
+
 	s.logger.Info("Deleting file from Spaces", "user_id", userID.String(), "key", key)
 
 	// Verify the file belongs to the user (security check)
@@ -186,7 +183,7 @@ func (s *SpacesService) DeleteFile(ctx context.Context, userID uuid.UUID, filena
 // GetFile downloads a file from the user's knowledge store
 func (s *SpacesService) GetFile(ctx context.Context, userID uuid.UUID, filename string) (io.ReadCloser, *FileInfo, error) {
 	key := s.generateUserFilePath(userID, filename)
-	
+
 	s.logger.Info("Getting file from Spaces", "user_id", userID.String(), "key", key)
 
 	// Verify the file belongs to the user (security check)
@@ -227,11 +224,11 @@ func (s *SpacesService) GetFile(ctx context.Context, userID uuid.UUID, filename 
 // GeneratePresignedUploadURL generates a presigned URL for direct client uploads
 func (s *SpacesService) GeneratePresignedUploadURL(ctx context.Context, userID uuid.UUID, filename string, contentType string) (string, string, error) {
 	key := s.generateUserFilePath(userID, filename)
-	
+
 	s.logger.Info("Generating presigned upload URL", "user_id", userID.String(), "key", key)
 
 	presignClient := s3.NewPresignClient(s.client)
-	
+
 	request, err := presignClient.PresignPutObject(ctx, &s3.PutObjectInput{
 		Bucket:      aws.String(s.config.SpacesBucket),
 		Key:         aws.String(key),
@@ -330,7 +327,7 @@ func (s *SpacesService) ValidateFileType(filename string) error {
 // ValidateFileSize validates that the file size is within limits
 func (s *SpacesService) ValidateFileSize(size int64) error {
 	const maxSize = 100 * 1024 * 1024 // 100MB limit
-	
+
 	if size <= 0 {
 		return errors.New(errors.ErrCodeInvalidInput, "file size must be greater than 0")
 	}
