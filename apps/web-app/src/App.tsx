@@ -13,7 +13,9 @@ import { RegisterPage } from "./pages/RegisterPage";
 const DashboardPage = React.lazy(() => import("./pages/DashboardPage"));
 const UploadPage = React.lazy(() => import("./pages/UploadPage"));
 const ChatPage = React.lazy(() => import("./pages/ChatPage"));
-const AdminDashboardPage = React.lazy(() => import("./pages/AdminDashboardPage"));
+const AdminDashboardPage = React.lazy(
+  () => import("./pages/AdminDashboardPage"),
+);
 
 // Create a client for TanStack Query
 const queryClient = new QueryClient({
@@ -61,7 +63,13 @@ function App() {
                     element={
                       <ProtectedRoute>
                         <ErrorBoundary>
-                          <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>}>
+                          <Suspense
+                            fallback={
+                              <div className="flex items-center justify-center min-h-screen">
+                                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                              </div>
+                            }
+                          >
                             <DashboardPage />
                           </Suspense>
                         </ErrorBoundary>
@@ -73,7 +81,13 @@ function App() {
                     element={
                       <ProtectedRoute>
                         <ErrorBoundary>
-                          <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>}>
+                          <Suspense
+                            fallback={
+                              <div className="flex items-center justify-center min-h-screen">
+                                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                              </div>
+                            }
+                          >
                             <UploadPage />
                           </Suspense>
                         </ErrorBoundary>
@@ -85,7 +99,13 @@ function App() {
                     element={
                       <ProtectedRoute>
                         <ErrorBoundary>
-                          <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>}>
+                          <Suspense
+                            fallback={
+                              <div className="flex items-center justify-center min-h-screen">
+                                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                              </div>
+                            }
+                          >
                             <ChatPage />
                           </Suspense>
                         </ErrorBoundary>
@@ -97,7 +117,13 @@ function App() {
                     element={
                       <AdminProtectedRoute>
                         <ErrorBoundary>
-                          <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>}>
+                          <Suspense
+                            fallback={
+                              <div className="flex items-center justify-center min-h-screen">
+                                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                              </div>
+                            }
+                          >
                             <AdminDashboardPage />
                           </Suspense>
                         </ErrorBoundary>

@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"io"
 	"strings"
 
 	"github.com/google/uuid"
@@ -13,14 +14,15 @@ import (
 )
 
 type AgentService struct {
-	proofRepo repository.ProofRepository
-	logger    *logger.Logger
-	doClient  *DigitalOceanAgentClient
-	config    *config.DigitalOceanConfig
+	proofRepo     repository.ProofRepository
+	logger        *logger.Logger
+	doClient      *DigitalOceanAgentClient
+	spacesService SpacesServiceInterface
+	config        *config.DigitalOceanConfig
 }
 
 // NewAgentService creates a new agent service
-func NewAgentService(proofRepo repository.ProofRepository, logger *logger.Logger, cfg *config.Config) AgentServiceInterface {
+func NewAgentService(proofRepo repository.ProofRepository, logger *logger.Logger, cfg *config.Config, spacesService SpacesServiceInterface) AgentServiceInterface {
 	var doClient *DigitalOceanAgentClient
 
 	// Initialize DO client if configured
@@ -36,10 +38,11 @@ func NewAgentService(proofRepo repository.ProofRepository, logger *logger.Logger
 	}
 
 	return &AgentService{
-		proofRepo: proofRepo,
-		logger:    logger,
-		doClient:  doClient,
-		config:    &cfg.DigitalOcean,
+		proofRepo:     proofRepo,
+		logger:        logger,
+		doClient:      doClient,
+		spacesService: spacesService,
+		config:        &cfg.DigitalOcean,
 	}
 }
 
@@ -52,17 +55,27 @@ func (s *AgentService) ProcessMessage(ctx context.Context, req AgentRequest) (*A
 		return nil, errors.ErrAgentNotConfigured
 	}
 
-	// Check if this is a BRCA1 query for ZK proof processing
-	if strings.Contains(strings.ToLower(req.Message), "brca") {
-		return s.handleBRCA1QueryWithDO(ctx, req.UserID, req.Message)
+	// Load user's knowledge files
+	knowledgeContext, err := s.loadUserKnowledgeFiles(ctx, req.UserID)
+	if err != nil {
+		s.logger.Error("Failed to load knowledge files for context", "user_id", req.UserID.String(), "error", err)
+		// Continue without knowledge files rather than failing
+		knowledgeContext = map[string]interface{}{
+			"knowledge_files_available": false,
+		}
 	}
 
-	// Use Digital Ocean agent for general queries
-	return s.handleWithDigitalOcean(ctx, req.Message, nil)
+	// Check if this is a BRCA1 query for ZK proof processing
+	if strings.Contains(strings.ToLower(req.Message), "brca") {
+		return s.handleBRCA1QueryWithDO(ctx, req.UserID, req.Message, knowledgeContext)
+	}
+
+	// Use Digital Ocean agent for general queries with knowledge context
+	return s.handleWithDigitalOcean(ctx, req.Message, knowledgeContext)
 }
 
 // handleBRCA1QueryWithDO processes BRCA1-specific queries with Digital Ocean agent enhancement
-func (s *AgentService) handleBRCA1QueryWithDO(ctx context.Context, userID uuid.UUID, message string) (*AgentResponse, error) {
+func (s *AgentService) handleBRCA1QueryWithDO(ctx context.Context, userID uuid.UUID, message string, knowledgeContext map[string]interface{}) (*AgentResponse, error) {
 	userIDStr := userID.String()
 	s.logger.Info("Handling BRCA1 query with DO enhancement", "user_id", userIDStr)
 
@@ -73,12 +86,14 @@ func (s *AgentService) handleBRCA1QueryWithDO(ctx context.Context, userID uuid.U
 		return nil, errors.Wrap(err, errors.ErrCodeDatabaseError, "failed to retrieve ZK proof data")
 	}
 
-	// Prepare context for Digital Ocean agent
-	context := map[string]interface{}{
-		"user_id":            userIDStr,
-		"query_type":         "brca1_analysis",
-		"zk_proof_available": len(proofs) > 0,
+	// Prepare context for Digital Ocean agent - merge with knowledge context
+	context := make(map[string]interface{})
+	for k, v := range knowledgeContext {
+		context[k] = v
 	}
+	context["user_id"] = userIDStr
+	context["query_type"] = "brca1_analysis"
+	context["zk_proof_available"] = len(proofs) > 0
 
 	if len(proofs) == 0 {
 		context["proof_status"] = "no_proof_found"
@@ -131,8 +146,14 @@ func (s *AgentService) handleWithDigitalOcean(ctx context.Context, message strin
 	}
 
 	contextData["system"] = "ZKGenomics platform"
-	contextData["capabilities"] = []string{"genetic analysis", "BRCA1 variants", "zero-knowledge proofs", "privacy-preserving genomics"}
-	contextData["instructions"] = "You are a specialized AI assistant for ZKGenomics, focused on genetic analysis and privacy-preserving genomic insights. Always emphasize the cryptographic verification and privacy aspects when ZK proofs are involved."
+	contextData["capabilities"] = []string{"genetic analysis", "BRCA1 variants", "zero-knowledge proofs", "privacy-preserving genomics", "knowledge file analysis"}
+
+	// Enhanced instructions that include knowledge file capabilities
+	instructions := "You are a specialized AI assistant for ZKGenomics, focused on genetic analysis and privacy-preserving genomic insights. Always emphasize the cryptographic verification and privacy aspects when ZK proofs are involved."
+	if contextData["knowledge_files_available"] == true {
+		instructions += " The user has uploaded knowledge files to their secure store. You can reference and analyze these files when providing insights. Available files are listed in the knowledge_files context."
+	}
+	contextData["instructions"] = instructions
 
 	response, err := s.doClient.SendMessage(ctx, message, contextData)
 	if err != nil {
@@ -144,4 +165,74 @@ func (s *AgentService) handleWithDigitalOcean(ctx context.Context, message strin
 		Response:  response.Choices[0].Message.Content,
 		ProofUsed: contextData["zk_proof_available"] == true && contextData["proof_status"] == "verified",
 	}, nil
+}
+
+// loadUserKnowledgeFiles loads the user's uploaded files to include in agent context
+func (s *AgentService) loadUserKnowledgeFiles(ctx context.Context, userID uuid.UUID) (map[string]interface{}, error) {
+	if s.spacesService == nil {
+		s.logger.Debug("Spaces service not available for knowledge loading")
+		return map[string]interface{}{
+			"knowledge_files_available": false,
+			"knowledge_files":           []interface{}{},
+		}, nil
+	}
+
+	// List user's files
+	files, err := s.spacesService.ListUserFiles(ctx, userID)
+	if err != nil {
+		s.logger.Error("Failed to load user knowledge files", "user_id", userID.String(), "error", err)
+		return map[string]interface{}{
+			"knowledge_files_available": false,
+			"knowledge_files_error":     "Failed to load knowledge files",
+		}, nil
+	}
+
+	// Prepare file metadata for context
+	var fileMetadata []map[string]interface{}
+	for _, file := range files {
+		metadata := map[string]interface{}{
+			"filename":      file.Filename,
+			"content_type":  file.ContentType,
+			"size":          file.Size,
+			"last_modified": file.LastModified.Format("2006-01-02 15:04:05"),
+		}
+
+		// For text files, include a preview of the content
+		if strings.HasSuffix(strings.ToLower(file.Filename), ".txt") ||
+			strings.HasSuffix(strings.ToLower(file.Filename), ".csv") {
+			if content, err := s.loadFilePreview(ctx, userID, file.Filename, 1000); err == nil {
+				metadata["content_preview"] = content
+			}
+		}
+
+		fileMetadata = append(fileMetadata, metadata)
+	}
+
+	return map[string]interface{}{
+		"knowledge_files_available": len(files) > 0,
+		"knowledge_files_count":     len(files),
+		"knowledge_files":           fileMetadata,
+	}, nil
+}
+
+// loadFilePreview loads a preview of a text file's content
+func (s *AgentService) loadFilePreview(ctx context.Context, userID uuid.UUID, filename string, maxBytes int) (string, error) {
+	reader, _, err := s.spacesService.GetFile(ctx, userID, filename)
+	if err != nil {
+		return "", err
+	}
+	defer func() {
+		if closeErr := reader.Close(); closeErr != nil {
+			s.logger.Error("Failed to close file reader", "error", closeErr)
+		}
+	}()
+
+	// Read limited content for preview
+	limited := io.LimitReader(reader, int64(maxBytes))
+	content, err := io.ReadAll(limited)
+	if err != nil {
+		return "", err
+	}
+
+	return string(content), nil
 }
