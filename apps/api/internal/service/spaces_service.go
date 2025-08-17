@@ -122,6 +122,11 @@ func (s *SpacesService) ListUserFiles(ctx context.Context, userID uuid.UUID) ([]
 
 	result, err := s.client.ListObjectsV2(ctx, listInput)
 	if err != nil {
+		// Handle case where user folder doesn't exist yet (empty bucket with prefix)
+		if strings.Contains(err.Error(), "NoSuchKey") || strings.Contains(err.Error(), "404") {
+			s.logger.Info("User folder not found, returning empty list", "prefix", prefix)
+			return []FileInfo{}, nil
+		}
 		s.logger.Error("Failed to list user files", "error", err, "prefix", prefix)
 		return nil, errors.Wrap(err, errors.ErrCodeServiceUnavailable, "failed to list user files")
 	}
