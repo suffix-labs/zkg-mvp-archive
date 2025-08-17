@@ -152,7 +152,9 @@ export function useFormValidation<T extends Record<string, unknown>>(
     });
   }, []);
 
-  const firstError = Object.values(errors).find(error => error && error.trim() !== "");
+  const firstError = Object.values(errors).find(
+    (error) => error && error.trim() !== "",
+  );
 
   return {
     errors,

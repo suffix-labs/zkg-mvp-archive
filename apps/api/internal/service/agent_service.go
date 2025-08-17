@@ -147,7 +147,7 @@ func (s *AgentService) handleWithDigitalOcean(ctx context.Context, message strin
 
 	contextData["system"] = "ZKGenomics platform"
 	contextData["capabilities"] = []string{"genetic analysis", "BRCA1 variants", "zero-knowledge proofs", "privacy-preserving genomics", "knowledge file analysis"}
-	
+
 	// Enhanced instructions that include knowledge file capabilities
 	instructions := "You are a specialized AI assistant for ZKGenomics, focused on genetic analysis and privacy-preserving genomic insights. Always emphasize the cryptographic verification and privacy aspects when ZK proofs are involved."
 	if contextData["knowledge_files_available"] == true {
@@ -173,7 +173,7 @@ func (s *AgentService) loadUserKnowledgeFiles(ctx context.Context, userID uuid.U
 		s.logger.Debug("Spaces service not available for knowledge loading")
 		return map[string]interface{}{
 			"knowledge_files_available": false,
-			"knowledge_files": []interface{}{},
+			"knowledge_files":           []interface{}{},
 		}, nil
 	}
 
@@ -183,7 +183,7 @@ func (s *AgentService) loadUserKnowledgeFiles(ctx context.Context, userID uuid.U
 		s.logger.Error("Failed to load user knowledge files", "user_id", userID.String(), "error", err)
 		return map[string]interface{}{
 			"knowledge_files_available": false,
-			"knowledge_files_error": "Failed to load knowledge files",
+			"knowledge_files_error":     "Failed to load knowledge files",
 		}, nil
 	}
 
@@ -198,8 +198,8 @@ func (s *AgentService) loadUserKnowledgeFiles(ctx context.Context, userID uuid.U
 		}
 
 		// For text files, include a preview of the content
-		if strings.HasSuffix(strings.ToLower(file.Filename), ".txt") || 
-		   strings.HasSuffix(strings.ToLower(file.Filename), ".csv") {
+		if strings.HasSuffix(strings.ToLower(file.Filename), ".txt") ||
+			strings.HasSuffix(strings.ToLower(file.Filename), ".csv") {
 			if content, err := s.loadFilePreview(ctx, userID, file.Filename, 1000); err == nil {
 				metadata["content_preview"] = content
 			}

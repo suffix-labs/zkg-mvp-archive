@@ -128,7 +128,7 @@ export class AuthService {
    */
   private isTokenExpired(token: string): boolean {
     const now = Date.now();
-    
+
     // Check if we have a valid cache for this token
     if (
       this.tokenCache.token === token &&
@@ -149,7 +149,7 @@ export class AuthService {
       const payload = JSON.parse(atob(parts[1]));
       const currentTime = Math.floor(now / 1000);
       const isExpired = payload.exp ? payload.exp < currentTime : true;
-      
+
       this.updateTokenCache(token, isExpired, now);
       return isExpired;
     } catch {
@@ -161,7 +161,11 @@ export class AuthService {
   /**
    * Update token cache
    */
-  private updateTokenCache(token: string, isExpired: boolean, timestamp: number): void {
+  private updateTokenCache(
+    token: string,
+    isExpired: boolean,
+    timestamp: number,
+  ): void {
     this.tokenCache = {
       token,
       isExpired,

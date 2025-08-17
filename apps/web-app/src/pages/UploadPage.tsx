@@ -2,7 +2,11 @@ import React, { useState, useCallback } from "react";
 import { useDropzone } from "react-dropzone";
 import { AppLayout } from "../components/AppLayout";
 import { useAuth } from "../hooks/useAuth";
-import { useFileUpload, useFileList, useFileDelete } from "../hooks/useFileUpload";
+import {
+  useFileUpload,
+  useFileList,
+  useFileDelete,
+} from "../hooks/useFileUpload";
 
 interface FileWithProgress {
   file: File;
@@ -14,77 +18,84 @@ interface FileWithProgress {
 const UploadPage: React.FC = () => {
   const { user } = useAuth();
   const [uploadingFiles, setUploadingFiles] = useState<FileWithProgress[]>([]);
-  
+
   const uploadMutation = useFileUpload();
-  const { data: fileListData, isLoading: isLoadingFiles, error: fileListError } = useFileList();
+  const {
+    data: fileListData,
+    isLoading: isLoadingFiles,
+    error: fileListError,
+  } = useFileList();
   const deleteMutation = useFileDelete();
 
-  const onDrop = useCallback(async (acceptedFiles: File[]) => {
-    if (!user) return;
+  const onDrop = useCallback(
+    async (acceptedFiles: File[]) => {
+      if (!user) return;
 
-    // Add files to uploading state
-    const newFiles: FileWithProgress[] = acceptedFiles.map(file => ({
-      file,
-      progress: 0,
-      status: "uploading" as const,
-    }));
+      // Add files to uploading state
+      const newFiles: FileWithProgress[] = acceptedFiles.map((file) => ({
+        file,
+        progress: 0,
+        status: "uploading" as const,
+      }));
 
-    setUploadingFiles(prev => [...prev, ...newFiles]);
+      setUploadingFiles((prev) => [...prev, ...newFiles]);
 
-    // Upload files one by one
-    for (let i = 0; i < acceptedFiles.length; i++) {
-      const file = acceptedFiles[i];
-      const fileIndex = uploadingFiles.length + i;
+      // Upload files one by one
+      for (let i = 0; i < acceptedFiles.length; i++) {
+        const file = acceptedFiles[i];
+        const fileIndex = uploadingFiles.length + i;
 
-      try {
-        // Update progress to show upload starting
-        setUploadingFiles(prev => 
-          prev.map((f, idx) => 
-            idx === fileIndex ? { ...f, progress: 10 } : f
-          )
-        );
+        try {
+          // Update progress to show upload starting
+          setUploadingFiles((prev) =>
+            prev.map((f, idx) =>
+              idx === fileIndex ? { ...f, progress: 10 } : f,
+            ),
+          );
 
-        await uploadMutation.mutateAsync(file);
+          await uploadMutation.mutateAsync(file);
 
-        // Update file status to completed
-        setUploadingFiles(prev => 
-          prev.map((f, idx) => 
-            idx === fileIndex 
-              ? { ...f, progress: 100, status: "completed" }
-              : f
-          )
-        );
+          // Update file status to completed
+          setUploadingFiles((prev) =>
+            prev.map((f, idx) =>
+              idx === fileIndex
+                ? { ...f, progress: 100, status: "completed" }
+                : f,
+            ),
+          );
+        } catch (error) {
+          const errorMessage =
+            error instanceof Error ? error.message : "Upload failed";
 
-      } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : "Upload failed";
-        
-        // Update file status to error
-        setUploadingFiles(prev => 
-          prev.map((f, idx) => 
-            idx === fileIndex 
-              ? { ...f, status: "error", error: errorMessage }
-              : f
-          )
-        );
+          // Update file status to error
+          setUploadingFiles((prev) =>
+            prev.map((f, idx) =>
+              idx === fileIndex
+                ? { ...f, status: "error", error: errorMessage }
+                : f,
+            ),
+          );
+        }
       }
-    }
 
-    // Clear uploading files after a delay
-    setTimeout(() => {
-      setUploadingFiles([]);
-    }, 3000);
-  }, [user, uploadMutation, uploadingFiles.length]);
+      // Clear uploading files after a delay
+      setTimeout(() => {
+        setUploadingFiles([]);
+      }, 3000);
+    },
+    [user, uploadMutation, uploadingFiles.length],
+  );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: {
-      'text/plain': ['.txt'],
-      'text/csv': ['.csv'],
-      'application/pdf': ['.pdf'],
-      'text/x-vcard': ['.vcf'],
-      'application/json': ['.json'],
-      'application/xml': ['.xml'],
-      'text/xml': ['.xml']
+      "text/plain": [".txt"],
+      "text/csv": [".csv"],
+      "application/pdf": [".pdf"],
+      "text/x-vcard": [".vcf"],
+      "application/json": [".json"],
+      "application/xml": [".xml"],
+      "text/xml": [".xml"],
     },
     maxSize: 100 * 1024 * 1024, // 100MB
     multiple: true,
@@ -115,7 +126,8 @@ const UploadPage: React.FC = () => {
             Upload Health Data
           </h1>
           <p className="mt-2 text-gray-600">
-            Upload your health data files to your secure knowledge store for AI analysis
+            Upload your health data files to your secure knowledge store for AI
+            analysis
           </p>
         </div>
 
@@ -158,10 +170,15 @@ const UploadPage: React.FC = () => {
         {/* Upload Progress */}
         {uploadingFiles.length > 0 && (
           <div className="mb-8">
-            <h3 className="text-lg font-medium text-gray-900 mb-4">Uploading Files</h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-4">
+              Uploading Files
+            </h3>
             <div className="space-y-3">
               {uploadingFiles.map((fileWithProgress, idx) => (
-                <div key={idx} className="bg-white p-4 rounded-lg border border-gray-200">
+                <div
+                  key={idx}
+                  className="bg-white p-4 rounded-lg border border-gray-200"
+                >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium text-gray-900">
                       {fileWithProgress.file.name}
@@ -170,28 +187,37 @@ const UploadPage: React.FC = () => {
                       {formatFileSize(fileWithProgress.file.size)}
                     </span>
                   </div>
-                  
+
                   {fileWithProgress.status === "uploading" && (
                     <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
+                      <div
                         className="bg-blue-600 h-2 rounded-full transition-all duration-300"
                         style={{ width: `${fileWithProgress.progress}%` }}
                       ></div>
                     </div>
                   )}
-                  
+
                   {fileWithProgress.status === "completed" && (
                     <div className="flex items-center text-green-600 text-sm">
-                      <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      <svg
+                        className="w-4 h-4 mr-1"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clipRule="evenodd"
+                        />
                       </svg>
                       Upload completed
                     </div>
                   )}
-                  
+
                   {fileWithProgress.status === "error" && (
                     <div className="text-red-600 text-sm">
-                      <span className="font-medium">Error:</span> {fileWithProgress.error}
+                      <span className="font-medium">Error:</span>{" "}
+                      {fileWithProgress.error}
                     </div>
                   )}
                 </div>
@@ -230,16 +256,28 @@ const UploadPage: React.FC = () => {
                   />
                 </svg>
               </div>
-              <p className="text-lg font-medium text-gray-900 mb-2">No files uploaded yet</p>
-              <p className="text-sm">Upload your first file to get started with AI analysis</p>
+              <p className="text-lg font-medium text-gray-900 mb-2">
+                No files uploaded yet
+              </p>
+              <p className="text-sm">
+                Upload your first file to get started with AI analysis
+              </p>
             </div>
           ) : (
             <div className="divide-y divide-gray-200">
               {fileListData.files.map((file) => (
-                <div key={file.id} className="p-6 flex items-center justify-between">
+                <div
+                  key={file.id}
+                  className="p-6 flex items-center justify-between"
+                >
                   <div className="flex items-center space-x-4">
                     <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg
+                        className="w-6 h-6 text-blue-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
                         <path
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -249,16 +287,19 @@ const UploadPage: React.FC = () => {
                       </svg>
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-gray-900">{file.filename}</p>
+                      <p className="text-sm font-medium text-gray-900">
+                        {file.filename}
+                      </p>
                       <p className="text-sm text-gray-500">
-                        {formatFileSize(file.size)} • {new Date(file.uploaded_at).toLocaleDateString()}
+                        {formatFileSize(file.size)} •{" "}
+                        {new Date(file.uploaded_at).toLocaleDateString()}
                       </p>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center space-x-2">
                     <button
-                      onClick={() => window.open(file.spaces_url, '_blank')}
+                      onClick={() => window.open(file.spaces_url, "_blank")}
                       className="px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded hover:bg-blue-200"
                     >
                       Download
@@ -279,27 +320,38 @@ const UploadPage: React.FC = () => {
 
         {/* File Type Info */}
         <div className="mt-8 bg-blue-50 rounded-lg p-6">
-          <h3 className="text-lg font-medium text-blue-900 mb-3">Supported File Types</h3>
+          <h3 className="text-lg font-medium text-blue-900 mb-3">
+            Supported File Types
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div className="flex items-center space-x-2">
               <span className="font-medium text-blue-800">VCF:</span>
-              <span className="text-blue-700">Variant Call Format (genetic data)</span>
+              <span className="text-blue-700">
+                Variant Call Format (genetic data)
+              </span>
             </div>
             <div className="flex items-center space-x-2">
               <span className="font-medium text-blue-800">PDF:</span>
-              <span className="text-blue-700">Medical reports and documents</span>
+              <span className="text-blue-700">
+                Medical reports and documents
+              </span>
             </div>
             <div className="flex items-center space-x-2">
               <span className="font-medium text-blue-800">CSV:</span>
-              <span className="text-blue-700">Lab results and structured data</span>
+              <span className="text-blue-700">
+                Lab results and structured data
+              </span>
             </div>
             <div className="flex items-center space-x-2">
               <span className="font-medium text-blue-800">TXT:</span>
-              <span className="text-blue-700">Clinical notes and text data</span>
+              <span className="text-blue-700">
+                Clinical notes and text data
+              </span>
             </div>
           </div>
           <p className="text-xs text-blue-600 mt-3">
-            Maximum file size: 100MB. All files are stored securely in your private knowledge store.
+            Maximum file size: 100MB. All files are stored securely in your
+            private knowledge store.
           </p>
         </div>
       </div>

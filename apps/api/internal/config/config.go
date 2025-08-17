@@ -61,7 +61,7 @@ type LoggingConfig struct {
 type DigitalOceanConfig struct {
 	AgentAccessKey string `mapstructure:"agent_access_key"` // Agent-specific access key (not DO API token)
 	AgentEndpoint  string `mapstructure:"agent_endpoint"`   // Agent's standalone endpoint URL
-	
+
 	// Spaces configuration for file storage
 	SpacesAccessKey string `mapstructure:"spaces_access_key"` // DO Spaces access key
 	SpacesSecretKey string `mapstructure:"spaces_secret_key"` // DO Spaces secret key
@@ -77,8 +77,8 @@ func (c *DigitalOceanConfig) IsConfigured() bool {
 
 // IsSpacesConfigured returns true if Digital Ocean Spaces is properly configured
 func (c *DigitalOceanConfig) IsSpacesConfigured() bool {
-	return c.SpacesAccessKey != "" && c.SpacesSecretKey != "" && 
-		   c.SpacesRegion != "" && c.SpacesBucket != "" && c.SpacesEndpoint != ""
+	return c.SpacesAccessKey != "" && c.SpacesSecretKey != "" &&
+		c.SpacesRegion != "" && c.SpacesBucket != "" && c.SpacesEndpoint != ""
 }
 
 // Validate validates the Digital Ocean configuration
@@ -110,14 +110,14 @@ func (c *DatabaseConfig) GetDSN() string {
 // New creates a new Config using Viper
 func New() (*Config, error) {
 	log := slog.Default()
-	
+
 	// Load .env file if it exists (silently ignore if not found)
 	if err := godotenv.Load(); err != nil {
 		log.Debug("No .env file found or error loading it", "error", err)
 	} else {
 		log.Info("Loaded .env file successfully")
 	}
-	
+
 	v := viper.New()
 
 	// Set defaults
@@ -314,8 +314,8 @@ func validateProductionConfig(v *viper.Viper) error {
 	spacesBucket := v.GetString("digitalocean.spaces_bucket")
 	spacesEndpoint := v.GetString("digitalocean.spaces_endpoint")
 
-	spacesConfigured := spacesAccessKey != "" || spacesSecretKey != "" || 
-						spacesRegion != "" || spacesBucket != "" || spacesEndpoint != ""
+	spacesConfigured := spacesAccessKey != "" || spacesSecretKey != "" ||
+		spacesRegion != "" || spacesBucket != "" || spacesEndpoint != ""
 
 	if spacesConfigured {
 		if spacesAccessKey == "" {
