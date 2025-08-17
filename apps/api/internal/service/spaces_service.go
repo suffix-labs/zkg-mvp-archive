@@ -113,20 +113,28 @@ func (s *SpacesService) UploadFile(ctx context.Context, req UploadRequest) (*Fil
 // ListUserFiles lists all files in the user's knowledge store folder
 func (s *SpacesService) ListUserFiles(ctx context.Context, userID uuid.UUID) ([]FileInfo, error) {
 	prefix := s.generateUserFolderPath(userID)
-	s.logger.Info("Listing user files", "user_id", userID.String(), "prefix", prefix)
+	s.logger.Info("Listing user files", "user_id", userID.String(), "prefix", prefix, "bucket", s.config.SpacesBucket, "endpoint", s.config.SpacesEndpoint)
 
-	listInput := &s3.ListObjectsV2Input{
+	// First try listing without prefix to test bucket access
+	testInput := &s3.ListObjectsInput{
+		Bucket:  aws.String(s.config.SpacesBucket),
+		MaxKeys: aws.Int32(1),
+	}
+	
+	_, testErr := s.client.ListObjects(ctx, testInput)
+	if testErr != nil {
+		s.logger.Error("Cannot access bucket at all", "error", testErr, "bucket", s.config.SpacesBucket)
+		return nil, errors.Wrap(testErr, errors.ErrCodeServiceUnavailable, "failed to access bucket")
+	}
+	
+	// Now try with prefix
+	listInput := &s3.ListObjectsInput{
 		Bucket: aws.String(s.config.SpacesBucket),
 		Prefix: aws.String(prefix),
 	}
 
-	result, err := s.client.ListObjectsV2(ctx, listInput)
+	result, err := s.client.ListObjects(ctx, listInput)
 	if err != nil {
-		// Handle case where user folder doesn't exist yet (empty bucket with prefix)
-		if strings.Contains(err.Error(), "NoSuchKey") || strings.Contains(err.Error(), "404") {
-			s.logger.Info("User folder not found, returning empty list", "prefix", prefix)
-			return []FileInfo{}, nil
-		}
 		s.logger.Error("Failed to list user files", "error", err, "prefix", prefix)
 		return nil, errors.Wrap(err, errors.ErrCodeServiceUnavailable, "failed to list user files")
 	}
