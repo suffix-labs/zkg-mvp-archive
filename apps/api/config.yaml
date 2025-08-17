@@ -1,0 +1,34 @@
+database:
+  dsn: "postgres://zkgenomics:zkgenomics_password@localhost:5433/zkgenomics?sslmode=disable"
+  pool_size: 10
+  min_idle_conns: 5
+  max_retries: 3
+  max_lifetime: 1h
+  idle_timeout: 10m
+
+server:
+  port: "8080"
+  host: "localhost"
+  env: "development"
+  allowed_origins: "*"
+  timeout: 30s
+  shutdown_time: 15s
+
+auth:
+  jwt_secret: "dev-secret-key-change-in-production"
+  jwt_expiration: 24h
+
+logging:
+  level: "debug"
+  format: "text"
+  output_path: "stdout"
+
+digitalocean:
+  agent_access_key: ""
+  agent_endpoint: ""
+  # Spaces configuration for file storage
+  spaces_access_key: ""
+  spaces_secret_key: ""
+  spaces_region: "nyc3"
+  spaces_bucket: "zkg-store-dev"
+  spaces_endpoint: "https://nyc3.digitaloceanspaces.com"
