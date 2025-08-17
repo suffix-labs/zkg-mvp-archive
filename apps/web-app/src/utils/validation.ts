@@ -1,12 +1,12 @@
 import { useState, useCallback } from "react";
 
-export interface ValidationRule<T = string> {
-  test: (value: T) => boolean;
+export interface ValidationRule {
+  test: (value: string) => boolean;
   message: string;
 }
 
 export type ValidationSchema<T extends Record<string, unknown>> = {
-  [K in keyof T]: ValidationRule<T[K]>[];
+  [K in keyof T]: ValidationRule[];
 };
 
 export interface ValidationResult {
@@ -49,18 +49,18 @@ export const validationRules = {
     message,
   }),
 
-  custom: <T>(
-    test: (value: T) => boolean,
+  custom: (
+    test: (value: string) => boolean,
     message: string,
-  ): ValidationRule<T> => ({
+  ): ValidationRule => ({
     test,
     message,
   }),
 };
 
-export function validateField<T>(
-  value: T,
-  rules: ValidationRule<T>[],
+export function validateField(
+  value: string,
+  rules: ValidationRule[],
 ): string | null {
   for (const rule of rules) {
     if (!rule.test(value)) {
@@ -79,7 +79,7 @@ export function validateForm<T extends Record<string, unknown>>(
 
   for (const field in schema) {
     if (schema[field]) {
-      const error = validateField(data[field], schema[field]);
+      const error = validateField(String(data[field]), schema[field]);
       if (error) {
         errors[field] = error;
         if (!firstError) {
@@ -130,7 +130,7 @@ export function useFormValidation<T extends Record<string, unknown>>(
     (field: keyof T, value: T[keyof T]) => {
       const fieldRules = options.schema[field];
       if (fieldRules) {
-        const error = validateField(value, fieldRules);
+        const error = validateField(String(value), fieldRules);
         setErrors((prev) => ({
           ...prev,
           [field]: error || "",
