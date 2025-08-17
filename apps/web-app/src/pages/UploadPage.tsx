@@ -265,9 +265,9 @@ const UploadPage: React.FC = () => {
             </div>
           ) : (
             <div className="divide-y divide-gray-200">
-              {fileListData.files.map((file) => (
+              {fileListData.files.map((file, index) => (
                 <div
-                  key={file.id}
+                  key={`${file.id}-${file.filename}-${index}`}
                   className="p-6 flex items-center justify-between"
                 >
                   <div className="flex items-center space-x-4">
