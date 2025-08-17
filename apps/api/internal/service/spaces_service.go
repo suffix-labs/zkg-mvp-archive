@@ -120,13 +120,13 @@ func (s *SpacesService) ListUserFiles(ctx context.Context, userID uuid.UUID) ([]
 		Bucket:  aws.String(s.config.SpacesBucket),
 		MaxKeys: aws.Int32(1),
 	}
-	
+
 	_, testErr := s.client.ListObjects(ctx, testInput)
 	if testErr != nil {
 		s.logger.Error("Cannot access bucket at all", "error", testErr, "bucket", s.config.SpacesBucket)
 		return nil, errors.Wrap(testErr, errors.ErrCodeServiceUnavailable, "failed to access bucket")
 	}
-	
+
 	// Now try with prefix
 	listInput := &s3.ListObjectsInput{
 		Bucket: aws.String(s.config.SpacesBucket),
