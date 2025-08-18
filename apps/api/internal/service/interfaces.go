@@ -2,6 +2,8 @@ package service
 
 import (
 	"context"
+	"io"
+	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
@@ -330,4 +332,44 @@ type AgentRequest struct {
 type AgentResponse struct {
 	Response  string `json:"response"`
 	ProofUsed bool   `json:"proof_used"`
+}
+
+// SpacesServiceInterface defines the interface for Digital Ocean Spaces operations
+type SpacesServiceInterface interface {
+	// UploadFile uploads a file to the user's knowledge store folder
+	UploadFile(ctx context.Context, req UploadRequest) (*FileInfo, error)
+
+	// ListUserFiles lists all files in the user's knowledge store folder
+	ListUserFiles(ctx context.Context, userID uuid.UUID) ([]FileInfo, error)
+
+	// DeleteFile deletes a file from the user's knowledge store
+	DeleteFile(ctx context.Context, userID uuid.UUID, filename string) error
+
+	// GetFile downloads a file from the user's knowledge store
+	GetFile(ctx context.Context, userID uuid.UUID, filename string) (io.ReadCloser, *FileInfo, error)
+
+	// GeneratePresignedUploadURL generates a presigned URL for direct client uploads
+	GeneratePresignedUploadURL(ctx context.Context, userID uuid.UUID, filename string, contentType string) (string, string, error)
+
+	// HealthCheck verifies connectivity to Digital Ocean Spaces
+	HealthCheck(ctx context.Context) error
+}
+
+// FileInfo represents metadata about an uploaded file
+type FileInfo struct {
+	Key          string    `json:"key"`
+	Filename     string    `json:"filename"`
+	Size         int64     `json:"size"`
+	ContentType  string    `json:"content_type"`
+	LastModified time.Time `json:"last_modified"`
+	URL          string    `json:"url"`
+}
+
+// UploadRequest represents a file upload request
+type UploadRequest struct {
+	UserID      uuid.UUID
+	Filename    string
+	ContentType string
+	Content     io.Reader
+	Size        int64
 }

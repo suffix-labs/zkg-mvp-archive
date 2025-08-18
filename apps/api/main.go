@@ -22,7 +22,7 @@ import (
 )
 
 // setupRouter initializes the Gin router with middleware and routes
-func setupRouter(lifecycle fx.Lifecycle, authController *api.AuthController, proofController *api.ProofController, queryController *api.QueryController, betaController *api.BetaController, adminController *api.AdminController, agentController *api.AgentController, db *database.DB, cfg *config.Config, log *logger.Logger) *gin.Engine {
+func setupRouter(lifecycle fx.Lifecycle, authController *api.AuthController, proofController *api.ProofController, queryController *api.QueryController, betaController *api.BetaController, adminController *api.AdminController, agentController *api.AgentController, fileController *api.FileController, db *database.DB, cfg *config.Config, log *logger.Logger) *gin.Engine {
 	// Set Gin mode based on environment
 	if cfg.Server.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
@@ -72,6 +72,7 @@ func setupRouter(lifecycle fx.Lifecycle, authController *api.AuthController, pro
 	betaController.RegisterRoutes(r)
 	adminController.RegisterRoutes(r)
 	agentController.RegisterRoutes(r)
+	fileController.RegisterRoutes(r)
 
 	// Health check endpoint with database connection check
 	r.GET("/health", func(c *gin.Context) {
@@ -184,6 +185,7 @@ func main() {
 			fx.Annotate(service.NewProofService, fx.As(new(service.ProofServiceInterface))),
 			fx.Annotate(service.NewQueryService, fx.As(new(service.QueryServiceInterface))),
 			fx.Annotate(service.NewBetaService, fx.As(new(service.BetaServiceInterface))),
+			fx.Annotate(service.NewSpacesService, fx.As(new(service.SpacesServiceInterface))),
 			fx.Annotate(service.NewAgentService, fx.As(new(service.AgentServiceInterface))),
 			// Controller layer
 			api.NewAuthController,
@@ -192,6 +194,7 @@ func main() {
 			api.NewBetaController,
 			api.NewAdminController,
 			api.NewAgentController,
+			api.NewFileController,
 			setupRouter,
 		),
 		// Register lifecycle hooks
