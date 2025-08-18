@@ -44,8 +44,8 @@ func setupRouter(lifecycle fx.Lifecycle, authController *api.AuthController, pro
 			c.Writer.Header().Set("Access-Control-Allow-Origin", "*")
 		} else {
 			// Check if the origin is in the allowed origins list
-			origins := strings.Split(allowedOrigins, ",")
-			for _, allowedOrigin := range origins {
+			origins := strings.SplitSeq(allowedOrigins, ",")
+			for allowedOrigin := range origins {
 				if strings.TrimSpace(allowedOrigin) == origin {
 					c.Writer.Header().Set("Access-Control-Allow-Origin", origin)
 					break
